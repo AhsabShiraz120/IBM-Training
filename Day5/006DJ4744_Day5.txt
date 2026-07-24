@@ -1,0 +1,286 @@
+Task 1: Wap to run 3 threads running simultaneously
+
+class MyTask implements Runnable {
+
+    String threadName;
+
+    MyTask(String name) {
+        threadName = name;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(threadName + " : " + i);
+        }
+    }
+}
+
+public class ThreeThreads {
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(new MyTask("Morning"));
+        Thread t2 = new Thread(new MyTask("Afternoon"));
+        Thread t3 = new Thread(new MyTask("Evening"));
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+Task 2:
+
+In the above program make 
+T1 → sleep for 2 sec
+T2 → sleep for 1 sec
+T3 → sleep for 0 sec
+
+class MyTask implements Runnable {
+
+    String threadName;
+
+    MyTask(String name) {
+        threadName = name;
+    }
+
+    public void run() {
+
+        try {
+            if (threadName.equals("Morning")) {
+                Thread.sleep(2000);   // 2 seconds
+            } else if (threadName.equals("Afternoon")) {
+                Thread.sleep(1000);   // 1 second
+            } else if (threadName.equals("Evening")) {
+                Thread.sleep(0);                  }
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(threadName + " : " + i);
+        }
+    }
+}
+
+public class ThreeThreadsTime {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(new MyTask("Morning"));
+        Thread t2 = new Thread(new MyTask("Afternoon"));
+        Thread t3 = new Thread(new MyTask("Evening"));
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+Task 3: In the same prog 
+Give the names as 
+T1 → Morning
+T2 → afternoon
+T3 → evening
+
+class MyTask implements Runnable {
+
+    String threadName;
+
+    MyTask(String name) {
+        threadName = name;
+    }
+
+    public void run() {
+
+        try {
+            if (threadName.equals("Morning")) {
+                Thread.sleep(2000);   // 2 seconds
+            } else if (threadName.equals("Afternoon")) {
+                Thread.sleep(1000);   // 1 second
+            } else if (threadName.equals("Evening")) {
+                Thread.sleep(0);      // No delay
+            }
+        } catch (InterruptedException e) {
+            System.out.println(e);
+        }
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(threadName + " : " + i);
+        }
+    }
+}
+
+public class ThreeThreadsTime {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(new MyTask("Morning"));
+        Thread t2 = new Thread(new MyTask("Afternoon"));
+        Thread t3 = new Thread(new MyTask("Evening"));
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+
+
+Task 4:
+In the same code 
+Set 
+T1 → max priority
+T2 → normal priority
+T3 → min priority
+
+class MyThread extends Thread {
+
+    MyThread(String name) {
+        super(name); 
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(getName() + " : " + i);
+        }
+    }
+}
+
+public class ThreadPriorityDemo {
+
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread("Thread 1");
+        MyThread t2 = new MyThread("Thread 2");
+        MyThread t3 = new MyThread("Thread 3");
+
+      
+        t1.setPriority(Thread.MIN_PRIORITY);   
+        t2.setPriority(Thread.NORM_PRIORITY);  
+        t3.setPriority(Thread.MAX_PRIORITY);   
+
+        t1.start();
+        t2.start();
+        t3.start();
+
+        System.out.println("Priority of Thread 1: " + t1.getPriority());
+        System.out.println("Priority of Thread 2: " + t2.getPriority());
+        System.out.println("Priority of Thread 3: " + t3.getPriority());
+    }
+}
+
+
+Task 5: Wap to run threads in a loop.. of 1 to 20..
+Print the dumpstack..
+
+class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);
+    }
+
+    public void run() {
+            System.out.println(getName() + " is running");
+            Thread.dumpStack();
+    }
+
+}
+
+public class ThreadLoop {
+    public static void main(String[] args) {
+        
+        for (int i = 1; i <= 5; i++) {
+            MyThread t = new MyThread("Thread " + i);
+            t.start();
+        }  
+    }
+}
+
+Task 6: Check for isalive status of a thread..
+class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);
+    }
+
+    public void run() {
+        System.out.println(getName() + " is running");
+        Thread.dumpStack();
+    }
+
+}
+
+public class ThreadLoop {
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 20; i++) {
+            MyThread t = new MyThread("Thread " + i);
+            System.out.println("Before start(): " + t.isAlive());
+            t.start();
+            System.out.println("After start(): " + t.isAlive());
+
+        }
+    }
+}
+
+Task 7:
+Check the same code with synchronized keyword
+class MyThread extends Thread {
+
+    MyThread(String name) {
+        super(name);
+    }
+
+    public synchronized void run() {
+        System.out.println(getName() + " is running");
+        Thread.dumpStack();
+    }
+}
+
+public class ThreadSynchronized {
+
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 20; i++) {
+            MyThread t = new MyThread("Thread " + i);
+
+            System.out.println("Before start(): " + t.isAlive());
+
+            t.start();
+
+            System.out.println("After start(): " + t.isAlive());
+        }
+    }
+}
+
+
+
+Task 8:
+
+Wap to display the exception handling concept..
+Try , catch , finally..
+
+class Mythread extends Thread {
+
+    public void run() {
+
+        try {
+            System.out.println("Thread is running...");
+            Thread.sleep(2000);
+            System.out.println("Thread finished.");
+        } catch (InterruptedException e) {
+            System.out.println("Exception caught.");
+        } finally {
+            System.out.println("Thread is exiting.");
+        }
+    }
+}
+
+public class ThreadTryCatch {
+
+    public static void main(String[] args) {
+
+        Mythread t = new Mythread();
+        t.start();
+    }
+}
+
+

@@ -1,0 +1,11 @@
+Ubuntu Commands
+installing: wsl --instal
+For current path : pwd 
+For specific path: cd mnt/path  Ex:cd /mnt/c/IBM/GIT/Day2
+mkdir folder_name → Create a folder
+touch file.txt → Create an empty text file
+ls → List files and folders
+cat file.txt → Display the file contents
+rm file.txt → Delete a file
+rmdir folder_name → Delete an empty folder
+echo "Text" > myfile.txt -> add text to the file

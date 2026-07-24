@@ -1,0 +1,334 @@
+Task 1:
+Wap to display a simple lambda exp to display “welcome”
+interface LamdaInterface {
+    void Print();
+}
+
+class Lamda {
+    public static void main(String[] args) {
+        LamdaInterface d = () -> System.out.println("Welcome");
+        d.Print();
+    }
+}
+
+Task 2:
+
+package org.example; in correct
+interface Prod{
+   int multiply(int a, int b);
+}
+public class Demo034_LambdaExp w{
+   public static void main(String[] args) {
+       Prod multiply = (a, b) -> a * b;
+
+
+       int result = Prod.multiply(10, 20);
+       System.out.println("prod is : " + result);
+
+
+   }
+}
+
+Rectified code
+package org.example;
+interface Math {
+   int compute(int a, int b);
+}
+public class Demo034_LambdaExp {
+   public static void main(String[] args) {
+       Math multiply = (a, b) -> a * b;
+       int result = multiply.compute(10, 20);
+       System.out.println("prod is : " + result);
+   }
+}
+
+
+
+Tasks 3: Wap to create a calc using lambda exp
+interface Calculator {
+    int operation(int a, int b);
+}
+
+class LamdaOperation {
+    public static void main(String[] args) {
+        Calculator add = (a, b) -> {
+            return a + b;
+        };
+        Calculator sub = (a, b) -> {
+            return a - b;
+        };
+        Calculator mul = (a, b) -> {
+            return a * b;
+        };
+        Calculator div = (a, b) -> {
+            return a / b;
+        };
+        System.out.println("Addition: " + add.operation(10, 5));
+        System.out.println("Subtraction: " + sub.operation(10, 5));
+        System.out.println("Multiplication: " + mul.operation(10, 5));
+        System.out.println("Division: " + div.operation(10, 5));
+    }
+}
+
+
+You need to create an interface
+-> With one abstract method (SAM) and 1 normal method
+→ can you create  2 normal methods ?
+→ can i have a method with abstract keyword
+
+@FunctionalInterface
+interface MyInterface {
+
+    // Abstract Method (SAM)
+    abstract void show();
+
+   
+    // abstract void print(); Just one abstract method is allowed
+   
+
+    // Default Method 1
+    default void display() {
+        System.out.println("This is Default Method 1");
+    }
+
+    // Default Method 2
+    default void message() {
+        System.out.println("This is Default Method 2");
+    }
+}
+
+public class LambdaAbstractNnormalMethod {
+
+    public static void main(String[] args) {
+
+        MyInterface obj = () -> {
+            System.out.println("This is Abstract Method using Lambda");
+        };
+
+        obj.show();         // Abstract method
+        obj.display();      // Default method 1
+        obj.message();      // Default method 2
+
+    }
+}
+
+
+Task 5: What is this code  snippet doing.. 
+Can i have a zero parameter lambda exp or not?
+
+Yes we can have the zero parameter lambda expression 
+
+@FunctionalInterface
+interface  OParameter{
+   void display();
+}
+public class Demo036_LambdaExp3 {
+   public static void main(String[] args) {
+       OParameter obj = ()
+               -> System.out.println(
+               "This is a zero-parameter lambda expression!");
+       obj.display();
+   }
+}
+
+Task 6:
+Wap to create an array list
+Use lambda exp in foreach 
+Check if the num is even or odd
+
+import java.util.ArrayList;
+
+public class LambdaEvenOdd {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(4);
+        list.add(6);
+        list.add(7);
+        list.add(9);
+
+        list.forEach(num -> {
+            if (num % 2 == 0)
+                System.out.print(num + " Is Even"+"\n");
+            else
+                System.out.print(num + " Is Odd"+"\n");
+        });
+    }
+}
+
+
+
+Task 6:Wap to create an array list
+Use lambda exp in foreach 
+Check if the num is even or odd
+
+import java.util.ArrayList;
+
+public class LambdaEvenOdd {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(4);
+        list.add(6);
+        list.add(7);
+        list.add(9);
+
+        list.forEach(num -> {
+            if (num % 2 == 0)
+                System.out.print(num + " Is Even"+"\n");
+            else
+                System.out.print(num + " Is Odd"+"\n");
+        });
+    }
+}
+
+Task 07:What is Junit 5?
+JUnit 5 is the latest version of the JUnit framework used for unit testing Java applications. It helps developers write and execute test cases to verify that methods and classes work correctly.
+
+Task 08:List down the annotations of Junit 5
+Unit 5 annotations include @Test, @BeforeEach, @AfterEach, @BeforeAll, @AfterAll, @Disabled, @DisplayName, @RepeatedTest, @ParameterizedTest, @Nested, and @Tag.
+
+Task 09: Difference between Junit 5 and Junit 4
+JUnit 5 is the latest version of JUnit. It introduces new annotations such as @BeforeEach and @AfterEach, provides better support for Java 8+, parameterized tests, nested tests, and a powerful extension model. JUnit 4 uses older annotations like @Before and @After and has fewer features compared to JUnit 5.
+
+Task 10:What is junit Test Suite?
+A JUnit Test Suite is a collection of multiple test classes or test cases that are executed together as a single unit.
+
+Task 11:What is Junit Vintage?
+JUnit Vintage is a compatibility layer in JUnit 5 that allows JUnit 3 and JUnit 4 test cases to run on the JUnit 5 Platform.
+
+Task 12:What are mock objects 
+Mock Objects are fake or dummy objects used in testing to simulate the behavior of real objects or external dependencies.
+
+Task 13:Write about Mockito?
+Mockito is a popular Java mocking framework used with JUnit to create mock objects for unit testing.
+
+Task 14:Define Functional Interface a java 8 feature
+A Functional Interface is an interface with exactly one abstract method. It was introduced in Java 8 and is mainly used with Lambda Expressions. It can also contain default and static methods.
+
+Task 15:What are default and static methods in interfaces?
+Default methods are methods with a body declared using the default keyword. They are inherited by implementing classes. Static methods belong to the interface and are called using the interface name. They are not inherited.
+
+
+Task 16:In Java 8 stream API
+Stream API is a Java 8 feature used to process collections using lambda expressions. It provides operations like filter(), map(), sorted(), count(), and forEach() to write clean, readable, and efficient code.
+
+Task 17:What is Optional class in Java 8?
+
+The Optional class was introduced in Java 8. It is a container object that may or may not contain a value.
+Its main purpose is to avoid NullPointerException.
+
+
+Task 18:What is error in the below Optional class – which is a feature of java 8?
+
+package org.example;
+
+import java.util.Optional;
+
+
+public class Demo040_Optional {
+   public static void main(String[] args) {
+       String user = "Prasunamba";
+       Optional.ofNullable(user).map(User::getName).orElse("Guest"); [1];
+   }
+}
+
+The error is that user is declared as a String, but the code uses User::getName, which is a method for a User object. Since String does not have a getName() method, the code causes a error. To fix it we have to either use orElse() directly with the String or change user to be an object of the User class.
+
+Task 19:What is the double colon :: operator ?
+
+The :: operator is called the Method Reference Operator. It is used to refer to an existing method, making the code shorter and more readable.
+
+
+
+Task 20:What is method Reference in java 8?
+
+Method Reference is a Java 8 feature that uses the :: operator to refer to an existing method or constructor. It is a shorter and cleaner alternative to lambda expressions.
+
+Task 21:There are different types of method reference
+
+· Types:
+o Static methods (Math::max)
+o Instance methods (String::toLowerCase)
+o Constructors (ArrayList::new)
+Wap to use the above types of methods and show the use of each type
+
+Task 21: here are different types of method reference
+
+· Types:
+o Static methods (Math::max)
+o Instance methods (String::toLowerCase)
+o Constructors (ArrayList::new)
+Wap to use the above types of methods and show the use of each type
+
+
+import java.util.ArrayList;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public class MethodReferenceDemo {
+
+    public static void main(String[] args) {
+
+        // 1. Static Method Reference
+        BiFunction<Integer, Integer, Integer> max = Math::max;
+        System.out.println("Maximum = " + max.apply(10, 20));
+
+        // 2. Instance Method Reference
+        Function<String, String> lower = String::toLowerCase;
+        System.out.println("Lowercase = " + lower.apply("HELLO JAVA"));
+
+        // 3. Constructor Method Reference
+        Supplier<ArrayList<String>> list = ArrayList::new;
+        ArrayList<String> names = list.get();
+
+        names.add("Sam");
+        names.add("IBM");
+
+        System.out.println("ArrayList = " + names);
+    }
+}
+
+Task 22:Java 8 one more feature is date and time api
+
+Modern date and time 
+localDate(date) ,
+localTime(time),
+localDateTime(both)
+ZoneDateTime(timezone)
+
+Don't use  legacy..
+Java.util.Date;
+java.util.Calender;   
+ 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
+
+public class DateTimeDemo {
+
+    public static void main(String[] args) {
+
+        LocalDate date = LocalDate.now();
+        System.out.println("Date: " + date);
+
+        LocalTime time = LocalTime.now();
+        System.out.println("Time: " + time);
+
+        LocalDateTime dateTime = LocalDateTime.now();
+        System.out.println("Date and Time: " + dateTime);
+
+        ZonedDateTime zone = ZonedDateTime.now();
+        System.out.println("Date, Time and Zone: " + zone);
+    }
+}
+
+
+UML diagram
+Types of object

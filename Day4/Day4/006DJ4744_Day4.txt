@@ -1,0 +1,328 @@
+DSA ->
+HashMap and HashSet and Hashing
+HashMap is not thread safe and we have to make it synchronized
+insertion order is not presered in HashMap that why if have to use linked-HashMap
+
+
+Thread and Process->
+Thread is a single  unit of execution in a process
+Thread consists of a lifecycle
+Checking if the thread is alive or not using is-alive
+non-synchronized making it synchronized 
+
+Polymorphism->
+Run Time and compile Time
+
+
+Task 1-> Wap to display the functionality of method overloading
+
+public class PolymorpismOverloading {
+
+    void method(int i, int j) {
+        System.out.println(i + j);
+    }
+
+    void method(String s, int age) {
+        System.out.println("name " + s + " age " + age);
+    }
+
+    public static void main(String[] args) {
+        PolymorpismOverloading obj = new PolymorpismOverloading();
+        obj.method(12, 20);
+        obj.method("Sam", 20);
+    }
+}
+
+Task 2-> Write a brief history of Java
+Java was created by James Gosling and his team at Sun Microsystems in 1991. It was first called Oak.
+
+In 1995 the language was renamed Java and officially released. Java became popular because of its "Write Once Run Anywhere" feature which means a Java program can run on any computer with a JVM (Java Virtual Machine).
+
+Now Java is owned by Oracle and is used to build web applications.
+
+
+Task 3 -> Wap to dislay Linked list using 
+Package Import java.util.Linkedlist
+
+import java.util.LinkedList;
+
+public class Linked_list {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<>();
+
+        list.add("one");
+        list.add("Two");
+        list.add("Three");
+        System.out.println(list);
+
+        System.out.println(list.get(0));
+        System.out.println(list.getFirst());
+        System.out.println(list.getLast());
+        list.remove();// removes 
+        list.set(1, "Java");//update
+        System.out.println(list);
+        System.out.println(list.contains("Java"));
+        System.out.println(list.size());
+        list.remove(1);
+        System.out.println(list);
+    }
+}
+
+
+Task 4 ->
+Wap to show how custom defined Linked list work
+Create a node 
+Then add elements 
+Display
+
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class CustomLinkedList {
+
+    Node head;
+
+    // Add node at the end
+    void add(int data) {
+
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+
+        temp.next = newNode;
+    }
+
+    // Display the list
+    void display() {
+
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+
+        System.out.println("null");
+    }
+
+    // Delete first node
+    void deleteFirst() {
+
+        if (head == null) {
+            System.out.println("List is empty");
+            return;
+        }
+
+        head = head.next;
+    }
+
+    public static void main(String[] args) {
+
+        CustomLinkedList list = new CustomLinkedList();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+
+        System.out.println("Before deleting:");
+        list.display();
+
+        list.deleteFirst();
+
+        System.out.println("After deleting first node:");
+        list.display();
+    }
+}
+
+
+Task 5->
+Wap to add and display elements in a built in stack
+Import java.util.Deque;
+Import java.util.Arraydeque;
+
+No stack — legacy code
+
+Task 6-> Wap to create a builtin Queue and display the elements 
+Import java.util.LinkedList
+Import java.util.Queue;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class QueueDemo {
+
+    public static void main(String[] args) {
+
+        Queue<Integer> queue = new LinkedList<>();
+
+        // Add elements
+        queue.add(10);
+        queue.add(20);
+        queue.add(30);
+        queue.add(40);
+
+        // Display queue
+        System.out.println("Queue: " + queue);
+    }
+}
+
+Task 7 -> Wap to demonstrate Method overriding
+
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+
+    
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class MethodOverriding {
+
+    public static void main(String[] args) {
+
+        Animal obj = new Dog();
+
+        obj.sound();
+    }
+}
+
+Task 8 -> What are the advantages of Polymorphism.. Brief it
+
+Advantages of Polymorphism:
+
+Code Reusability – The same method can be used in different ways.
+Flexibility – A parent class reference can refer to different child class objects.
+
+Task 9-> Wap to show the encapsulation feature in java Use getters and setters
+class Student {
+
+    private String name;
+    private int age;
+
+    // Setter methods
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    // Getter methods
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+}
+
+public class Encapsulation {
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        s.setName("sam");
+        s.setAge(22);
+
+        System.out.println("Name: " + s.getName());
+        System.out.println("Age: " + s.getAge());
+    }
+}
+
+
+
+
+
+Task 10 -> What are the advantages and disadvantages of encapsulation
+
+Advantages of Encapsulation
+
+Keeps data safe – Other classes cannot change the data directly.
+Better control – We can decide how the data is updated using getter and setter methods.
+Code can be reused – The same class can be used in different programs.
+
+
+Disadvantages of Encapsulation
+
+More code to write – We need to create getter and setter methods.
+Takes a little more time – Data is accessed through methods instead of directly.
+
+Task 11 -> Wap to use the concept of type casting
+public class TypeCasting {
+
+    public static void main(String[] args) {
+
+        double value = 99.99;
+
+        int num = (int) value;   // Explicit casting
+
+        System.out.println("Double: " + value);
+        System.out.println("Integer: " + num);
+    }
+}
+
+Task 12 -> What is auto boxing and auto unboxing
+
+Auto Boxing is the automatic conversion of a primitive data type into its corresponding wrapper class object
+
+Example->public class AutoboxingDemo {
+
+    public static void main(String[] args) {
+
+        int num = 10;
+
+        Integer obj = num;   // Autoboxing
+
+        System.out.println(obj);
+    }
+}
+
+Auto-Unboxing is the automatic conversion of a wrapper class object into its corresponding primitive data type
+
+
+public class UnboxingDemo {
+
+    public static void main(String[] args) {
+
+        Integer obj = 20;
+
+        int num = obj;   // Auto-Unboxing
+
+        System.out.println(num);
+    }
+}
+
+
+
+
+
+
+

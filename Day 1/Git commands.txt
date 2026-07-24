@@ -1,0 +1,15 @@
+Git Brach -M main
+Git remote add origin <link> 
+Git init
+Git add .
+Git add "filename"
+Git commit -m ""
+Git push -u origin <branch_name>
+Git status 
+Git log --oneline
+Git branch
+Git checkout -b NewBranch
+git pull <remote> <branch> (e.g., git pull origin main)
+git merge branch_name : to the current branch
+fork is for getting repo from some other account in remote there is no command  for it in cmd. just in GitHub
+

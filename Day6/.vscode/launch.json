@@ -1,0 +1,44 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "DateTimeDemo",
+            "request": "launch",
+            "mainClass": "DateTimeDemo",
+            "projectName": "Day6_c48cc3ab"
+        },
+        {
+            "type": "java",
+            "name": "MethodReferenceDemo",
+            "request": "launch",
+            "mainClass": "MethodReferenceDemo",
+            "projectName": "Day6_c48cc3ab"
+        },
+        {
+            "type": "java",
+            "name": "StreamApI",
+            "request": "launch",
+            "mainClass": "StreamApI",
+            "projectName": "Day6_c48cc3ab"
+        },
+        {
+            "type": "java",
+            "name": "AssertionDemo",
+            "request": "launch",
+            "mainClass": "AssertionDemo",
+            "projectName": "Day6_c48cc3ab",
+            "vmArgs": "-ea"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "vmArgs": "-ea"
+        }
+    ]
+}

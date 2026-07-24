@@ -1,0 +1,3 @@
+Ubuntu Commands
+For current path : pwd 
+For specific path: cd mnt/path  Ex:cd /mnt/c/IBM/GIT/Day2

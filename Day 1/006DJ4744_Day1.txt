@@ -1,0 +1,44 @@
+006DJ4744
+
+Task-1 [What is Git]
+
+GitHub is a cloud-based platform where we collaborate and work on the project together .
+
+
+Task-2 [What is GitHub]
+
+Git is a version control system . where we track the changes in our local machine of repo we cloned and later we push the code and the changes made in the cloud.
+
+
+Task-3 [Difference between Git and GitHub] 
+
+Git is a version control system that allow us to track the changes made in our local machine in our code.
+
+GitHub is a cloud-based platform where we collaborate , share , store and work on the project together .
+we use it together 
+
+
+Task-4 [What is staging Area]
+
+Staging area is when the Git command [git add] is used to move the untracked file by git to get it tracked by git it is between the working directory and local repo just before the commit.
+
+Task-5 [vcs]
+
+vcs stands for version control system it is used by developers to collaborate 
+and work together on the same project making different branches for different different features and merging them.
+
+Task-6 [What do u understand by fork]
+
+Fork is used to copy someone else's repo in our git hub account this has no command in CLI but is available in GUI of GitHub and we can check the number of fork we got on our repo.
+
+Task-7 [Create a Linux demo directory in your folder using cmd
+        change to the new director using cmd
+        Create a file demo1.txt using echo command in cmd 
+        List all the fiels in your directory using dir cmd]
+cd ..
+mkdir Linux
+echo "This is a new line of text" >> myfile.txt
+Home directory - cd\
+echo "This is my initial text" > myfile.txt <1. Create a New File (or Overwrite an Existing One).
+echo "This is a new line of text" >> myfile.txt Append Content (Safely Add to an Existing File)
+
