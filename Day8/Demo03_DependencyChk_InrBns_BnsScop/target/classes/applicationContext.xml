@@ -1,0 +1,35 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <!-- Dependency Check ensures accountHolder must be set -->
+    <bean id="bankAccount" class="com.orderservice.BankAccount" >
+        <property name="accountId" value="101"/>
+        <property name="accountHolder" value="Prasunamba"/>
+    </bean>
+    <bean id="singletonAccount" class="com.orderservice.BankAccount" scope="singleton">
+        <property name="accountId" value="201"/>
+        <property name="accountHolder" value="Singleton User"/>
+    </bean>
+
+
+    <!-- Prototype scope: new instance each time -->
+    <bean id="prototypeAccount" class="com.orderservice.BankAccount" scope="prototype">
+        <property name="accountId" value="202"/>
+        <property name="accountHolder" value="Prototype User"/>
+    </bean>
+    <bean id="customer" class="com.orderservice.Customer">
+        <property name="name" value="Prasunamba"/>
+        <property name="address">
+            <!-- Inner bean -->
+            <bean class="com.orderservice.Address">
+                <property name="city" value="Bengaluru"/>
+            </bean>
+        </property>
+    </bean>
+
+
+</beans>

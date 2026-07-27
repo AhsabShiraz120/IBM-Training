@@ -1,0 +1,495 @@
+Task 01 : Basic Test Case
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+
+class Basic_UnitTest {
+
+
+   @Test
+   void testAddition() {
+       Calculator calc = new Calculator();
+       assertEquals(15, calc.add(10, 5));
+   }
+   @Test
+   void testAdditionFail() {
+       Calculator calc = new Calculator();
+       //fails
+       assertEquals(20, calc.add(10, 5), "Expected 20 but actual is 15");
+   }
+}
+
+
+The java file is 
+package Junit;
+public class Calculator {
+      public int add(int a, int b) {
+       return a + b;
+   }
+}
+
+
+
+Task 02:
+
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+
+public class Exception_Testing {
+   @Test
+   void testWithdrawInsufficientFunds() {
+       BankAccount account = new BankAccount("123", 100.0);
+
+
+       Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+           account.withdraw(200.0);
+       });
+
+
+       assertEquals("Insufficient balance", ex.getMessage());
+   }
+}
+
+
+
+Java code 
+package Junit;
+
+
+public class BankAccount {
+    private String accountNumber;
+   private double balance;
+
+
+   public BankAccount(String accountNumber, double balance) {
+       this.accountNumber = accountNumber;
+       this.balance = balance;
+   }
+
+
+   public String getAccountNumber() {
+       return accountNumber;
+   }
+
+
+   public double getBalance() {
+       return balance;
+   }
+
+
+   public void deposit(double amount) {
+       if (amount <= 0) {
+           throw new IllegalArgumentException("Deposit must be positive");
+       }
+       balance += amount;
+   }
+
+
+   public void withdraw(double amount) {
+       if (amount > balance) {
+           throw new IllegalArgumentException("Insufficient balance");
+       }
+       balance -= amount;
+   }
+}
+
+
+Task 03: For above code create fail test cases
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+
+class BankAccountTest {
+   @Test
+   void testDepositFail() {
+       BankAccount account = new BankAccount("123", 500.0);
+       account.deposit(200.0);
+       //fails
+       assertEquals(800.0, account.getBalance(), "Expected 800 but got " + account.getBalance());
+   }
+
+
+   @Test
+   void testWithdrawFail() {
+       BankAccount account = new BankAccount("123", 500.0);
+       account.withdraw(200.0);
+       //fails
+       assertEquals(400.0, account.getBalance(), "Expected 400 but got " + account.getBalance());
+   }
+
+
+   @Test
+   void testExceptionFail() {
+       BankAccount account = new BankAccount("123", 100.0);
+       //fails
+       assertThrows(IllegalArgumentException.class, () -> account.withdraw(50));
+   }
+}
+
+
+
+Task 04:
+
+Create a java code for the Parameterised Test case
+
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+
+class Parameterized_Test {
+
+
+   @ParameterizedTest
+   @ValueSource(strings = {"amma", "mom", "nitin"})
+   void testPalindromePass(String candidate) {
+       assertTrue(StringUtils.isPalindrome(candidate));
+   }
+   //fail
+   @Test
+   void testPalindromeFail() {
+       // "hello" is NOT a palindrome, so this will fail
+       assertTrue(StringUtils.isPalindrome("hello"), "Expected true but got false");
+   }
+
+
+   @ParameterizedTest
+   @ValueSource(strings = {"java", "spring", "bank"})
+   void testNotPalindrome(String candidate) {
+       assertFalse(StringUtils.isPalindrome(candidate));
+   }
+}
+
+Task 05:
+What is Junit Life cycle hook (set up tear down) ?
+
+JUnit Life Cycle Hooks are methods that execute before and after test methods to prepare and clean up the test environment.
+
+@BeforeEach is used for Setup (runs before every test).
+@AfterEach is used for Tear Down (runs after every test).
+@BeforeAll runs once before all tests.
+@AfterAll runs once after all tests.
+
+
+Task 06:
+
+Create a java code for life cycle hook setup/ tear down test file package 
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class LifeCycleHookTest {
+
+    @BeforeAll
+    static void beforeAllTests() {
+        System.out.println("Before All Tests");
+    }
+
+    @BeforeEach
+    void setUp() {
+        System.out.println("Setup - Runs Before Every Test");
+    }
+
+    @Test
+    void test1() {
+        System.out.println("Executing Test 1");
+    }
+
+    @Test
+    void test2() {
+        System.out.println("Executing Test 2");
+    }
+
+    @AfterEach
+    void tearDown() {
+        System.out.println("Tear Down - Runs After Every Test");
+    }
+
+    @AfterAll
+    static void afterAllTests() {
+        System.out.println("After All Tests");
+    }
+}
+
+
+Task 07: What are assertions in Junit 5.. Explain
+
+Assertions are methods provided by JUnit 5 to verify that the expected result matches the actual result. If both values match the test passes otherwise it fails.
+
+Common assertions are:
+
+assertEquals()
+assertNotEquals()
+assertTrue()
+assertFalse()
+assertNull()
+assertNotNull()
+assertThrows()
+
+
+Task 08 : What is time test performance service means 👍?
+
+Time Test Performance is a feature in JUnit 5 that checks whether a method executes within a specified time limit. It helps identify slow-running code and improve application performance.
+
+Task 09:
+
+For the given timeout test Performance Service can you create a java code 
+
+package Junit;
+
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTimeout;
+import java.time.Duration;
+
+
+class TimeoutTest_PerformanceCheck {
+   @Test
+   void testQuickExecutionPass() {
+       PerformanceService service = new PerformanceService();
+       assertTimeout(Duration.ofMillis(500), () -> {
+           service.quickOperation(); // completes in 100ms
+       });
+   }
+   //fails
+   @Test
+   void testSlowExecutionFail() {
+       PerformanceService service = new PerformanceService();
+       assertTimeout(Duration.ofMillis(500), () -> {
+           service.slowOperation(); // takes 1000ms, exceeds timeout
+       });
+   }
+
+
+  //fails
+   @Test
+   void testUnrealisticTimeoutFail() {
+       PerformanceService service = new PerformanceService();
+       assertTimeout(Duration.ofMillis(50), () -> {
+           service.quickOperation(); // takes ~100ms, exceeds 50ms
+       });
+   }
+}
+
+JAVA code:
+public class PerformanceService {
+
+
+    public void quickOperation() {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+  
+    public void slowOperation() {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+Task 10: Now what do you think are the different types of Junit 5 tests we have … list them down
+
+Different types of JUnit 5 tests are:
+
+Unit Test (@Test)
+Assertion Test
+Exception Test (assertThrows())
+Timeout/Performance Test (assertTimeout())
+Repeated Test (@RepeatedTest)
+Parameterized Test (@ParameterizedTest)
+Disabled Test (@Disabled)
+Nested Test (@Nested)
+Display Name Test (@DisplayName)
+Lifecycle Tests (@BeforeAll, @BeforeEach, @AfterEach, @AfterAll)
+
+
+
+Task 11:Write about JVM architecture using a diagram.
+
+
+JVM (Java Virtual Machine) is a software program that runs Java applications. It takes the bytecode (.class file) created by the Java compiler and converts it into machine code that the computer can understand. JVM also manages memory, loads classes, executes the program, and automatically removes unused objects using the Garbage Collector.
+
+
+                  Java Source File (.java)
+                           │
+                           ▼
+                     Java Compiler (javac)
+                           │
+                           ▼
+                     Bytecode (.class)
+                           │
+                           ▼
+                  Java Virtual Machine (JVM)
+ ┌──────────────────────────────────────────────────────┐
+ │                 Class Loader                                           │
+ │                        │                                               │
+ │                        ▼                                              │
+ │               Method Area (Class Data)                                 │
+ │                        │                                               │
+ │        ┌───────────────┼───────────────┐                    │
+ │        ▼               ▼               ▼                             │
+ │      Heap          Java Stack      PC Register                         │
+ │                                        │                               │
+ │                                   Native Method Stack                  │
+ │                        │                                               │
+ │                        ▼                                               │
+ │            Execution Engine                                             │
+ │      (Interpreter + JIT Compiler + GC)                                  │
+ └──────────────────────────────────────────────────────┘
+                           │
+                           ▼
+                    Operating System
+                           │
+                           ▼
+                        Hardware
+
+
+
+Task 12:
+
+Why are enums useful?
+An enum (Enumeration) is a special Java type used to store a fixed set of constant values.
+
+Example:
+
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+Why are Enums Useful?
+They store a fixed set of values.
+They make code easy to read.
+They prevent invalid values.
+
+Task 13:Wap to show the importance of enums in real world banking application
+
+enum AccountType {
+    SAVINGS,
+    CURRENT,
+    FIXED_DEPOSIT
+}
+
+public class BankingApp {
+    public static void main(String[] args) {
+
+        AccountType account = AccountType.SAVINGS;
+
+        System.out.println("Selected Account Type: " + account);
+
+        if (account == AccountType.SAVINGS) {
+            System.out.println("Interest is available.");
+        } else if (account == AccountType.CURRENT) {
+            System.out.println("No interest.");
+        } else {
+            System.out.println("Fixed deposit account.");
+        }
+    }
+}
+
+Task 14:List down all the string handling functions with example in a single java code.. With respect to banking application
+
+public class BankingStringExample {
+
+    public static void main(String[] args) {
+
+        String customer = "  Rahul ";
+        String bank = "State Bank of India";
+        String account = "SBI12345";
+        String email = "rahul@gmail.com";
+
+        // length()
+        System.out.println("Length : " + customer.length());
+
+        // trim()
+        System.out.println("Trim : " + customer.trim());
+
+        // toUpperCase()
+        System.out.println("Upper : " + customer.toUpperCase());
+
+        // toLowerCase()
+        System.out.println("Lower : " + bank.toLowerCase());
+
+        // charAt()
+        System.out.println("First Letter : " + bank.charAt(0));
+
+        // substring()
+        System.out.println("Account Number : " + account.substring(3));
+
+        // contains()
+        System.out.println("Contains 'Bank' : " + bank.contains("Bank"));
+
+        // startsWith()
+        System.out.println("Starts With SBI : " + account.startsWith("SBI"));
+
+        // endsWith()
+        System.out.println("Ends With .com : " + email.endsWith(".com"));
+
+        // equals()
+        System.out.println("Equals : " + bank.equals("State Bank of India"));
+
+        // equalsIgnoreCase()
+        System.out.println("Ignore Case : " + bank.equalsIgnoreCase("state bank of india"));
+
+        // replace()
+        System.out.println("Replace : " + bank.replace("India", "Ltd"));
+
+        // indexOf()
+        System.out.println("Index of Bank : " + bank.indexOf("Bank"));
+
+        // isEmpty()
+        String s = "";
+        System.out.println("Is Empty : " + s.isEmpty());
+
+        // concat()
+        System.out.println("Concat : " + bank.concat(" Branch"));
+
+        // split()
+        String[] words = bank.split(" ");
+        System.out.println("Split Words :");
+        for (String word : words) {
+            System.out.println(word);
+        }
+
+        // compareTo()
+        System.out.println("Compare : " + "Saving".compareTo("Current"));
+
+        // valueOf()
+        int balance = 5000;
+        System.out.println("Balance : " + String.valueOf(balance));
+
+        // matches()
+        System.out.println("Valid Account : " + account.matches("SBI[0-9]+"));
+
+        // toCharArray()
+        char[] ch = customer.trim().toCharArray();
+        System.out.print("Characters : ");
+        for (char c : ch) {
+            System.out.print(c + " ");
+        }
+        System.out.println();
+
+        // join()
+        String details = String.join(" - ", customer.trim(), account, bank);
+        System.out.println("Join : " + details);
+    }
+}
+
+
