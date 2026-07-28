@@ -1,0 +1,790 @@
+Task 1:Can you create a Maven based spring project using ide.. To print a welcome..note
+
+Step->1 mvn archetype:generate -DgroupId=com.bank -DartifactId=Demo1_SimpleProgram -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false 
+
+Now Print Hello in App main function
+
+
+Task 2:Now create a POJO class for student so that can be managed as  a spring bean
+
+package com.bank;
+
+public class Student {
+    private int id;
+    private String name;
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void display() {
+        System.out.println("Id " + id);
+        System.out.println("Name " + name);
+    }
+
+}
+
+
+Task 3:Configure the above Student bean in the bean-factory-demo.xml file.
+That means you need to configure the Student bean in the XML file so the BeanFactory knows how to create it.
+And create a main class and run it.. A pictorial rep of the scenario is given below
+
+applicationContext.xml:
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="student" class="com.bank.Student">
+        <property name="id" value="101"/>
+        <property name="name" value="Alice"/>
+    </bean>
+
+</beans>
+
+App:
+package com.bank;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class App {
+
+    public static void main(String[] args) {
+
+        ApplicationContext context =
+                new ClassPathXmlApplicationContext("applicationContext.xml");
+
+        Student student = (Student) context.getBean(Student.class);
+
+        student.display();
+    }
+}
+
+mistakes to keep in mind applicationContext folder placement, package name , bean dependency
+
+Task 4:
+Can you explain application context with the syntax..
+
+ApplicationContext is the main container in the Spring Framework. It creates, manages, and provides Spring beans (objects) whenever they are needed.
+Instead of creating objects using new, Spring creates and manages them for us.
+
+Syntax
+ApplicationContext context = newClassPathXmlApplicationContext("applicationContext.xml");
+
+Get a Bean Syntax
+Student student = (Student) context.getBean("student");
+student.display();
+
+Task 5:
+Why use application context .. plz list some uses?
+We use ApplicationContext because it manages all Spring beans and their lifecycle.
+
+Uses
+Creates Spring beans automatically.
+Manages the lifecycle of beans.
+Performs Dependency Injection (DI).
+Reads configuration from XML, Java, or annotations.
+Makes applications easier to maintain.
+Improves code reusability.
+
+
+Task 6:
+What are features of Spring Framework .. list them with 1 or 2 lines explanation?
+
+1. Dependency Injection (DI)
+
+Automatically injects required objects instead of creating them manually.
+
+2. Inversion of Control (IoC)
+
+Spring manages object creation and lifecycle.
+
+3. Aspect-Oriented Programming (AOP)
+
+Separates common tasks like logging and security from business logic.
+
+4. Lightweight
+
+Uses fewer resources and is easy to develop with.
+
+5. Spring MVC
+
+Helps build web applications and REST APIs.
+
+6. Transaction Management
+
+Simplifies database transactions.
+
+7. Easy Integration
+
+Works well with Hibernate, JPA, JDBC, and other frameworks.
+
+8. Modular
+
+You can use only the modules your project needs.
+
+Task 7:
+Why do you think we use spring framework.. Advantages list them down?
+Advantages
+Reduces boilerplate code.
+Supports Dependency Injection.
+Promotes loose coupling.
+Easy to test applications.
+Easy integration with databases and other frameworks.
+Faster application development.
+Modular architecture.
+Secure and scalable.
+Open source and free.
+Large community support.
+
+Task 8:
+What do you understand by IOC? Explain with diagram.. 
+IoC (Inversion of Control) is a principle where Spring controls the creation and management of objects instead of the programmer.
+
+Without Spring:
+
+Student s = new Student();
+
+With Spring:
+
+Student s = context.getBean("student");
+
+Diagram
+
+Without Spring
+
+Programmer
+     |
+     v
+Creates Object
+(new Student())
+
+
+With Spring
+
+Programmer
+     |
+     v
+ApplicationContext
+     |
+Creates & Manages Object
+     |
+     v
+ Student Bean
+
+Task 9:
+How many types of IOC do you have in spring?
+What are they with explanation
+
+There are 2 types of IoC in Spring.
+
+1. Dependency Injection (DI)
+
+Spring injects the required objects into another object automatically.
+
+Example:
+
+A Student needs an Address.
+
+Spring injects the Address object into the Student.
+
+2. Dependency Lookup (DL)
+
+The object searches for another object from the Spring container.
+
+Example:
+
+Student s = context.getBean("student");
+
+Here, the object is obtained from the Spring container.
+
+Task 10:
+What is DI in spring?
+Dependency Injection (DI) is a feature where Spring automatically provides the required objects to another object.
+
+Instead of creating objects using new, Spring injects them.
+
+Example
+
+Without DI
+
+Student s = new Student();
+
+With DI
+
+Student s = context.getBean("student");
+
+Task 11:
+How many types of DI do we have?
+Explain 
+here are 2 main types of Dependency Injection.
+
+1. Setter Injection
+
+Spring injects values using setter methods.
+student.setName("John");
+
+2. Constructor Injection
+
+Spring injects values using the constructor.
+Student student = new Student(101, "John");
+
+Task 12:
+What is Spring Application Configuration?
+Spring Application Configuration is the process of telling Spring:
+
+Which classes are beans.
+How beans should be created.
+How beans are connected.
+What values should be assigned.
+
+In short, configuration tells Spring how to manage the application.
+
+Task 13:
+What are the different ways to configure spring applications?
+There are 3 ways.
+
+1. XML Configuration
+
+Uses the applicationContext.xml file.
+
+2. Annotation-Based Configuration
+
+Uses annotations like:
+
+@Component
+@Autowired
+@Service
+@Repository
+3. Java-Based Configuration
+
+Uses a Java class with:
+
+@Configuration
+@Bean
+
+Task 14:
+Why we need spring application configuration?
+We need Spring configuration because it tells Spring:
+
+Which objects to create.
+How objects are connected.
+Which values to inject.
+How to manage bean lifecycle.
+
+Without configuration, Spring does not know what to manage.
+
+Task 15:
+What are the difference ways to configure spring application?
+XML Configuration	        -> Beans are configured in applicationContext.xml.
+Annotation-Based Configuration	-> Uses annotations such as @Component, @Autowired, and @Service.
+Java-Based Configuration	-> Uses a Java class with @Configuration and @Bean instead of XML.
+
+Task 16:
+What is bean scope .. give different scopes with description
+
+A Bean Scope defines how many instances (objects) of a Spring bean will be created and how long they will live.
+
+Types of Bean Scopes
+1. Singleton (Default)
+Only one object is created for the entire Spring container.
+Every request gets the same object.
+Example: A database connection service.
+
+2. Prototype
+A new object is created every time the bean is requested.
+Different requests get different objects.
+Example: A Student object where each student is different.
+
+3. Request (Web Applications)
+One object is created for each HTTP request.
+4. Session (Web Applications)
+One object is created for each user session.
+5. Application (Web Applications)
+One object is shared for the entire web application.
+6. WebSocket (Web Applications)
+One object is created for each WebSocket session.
+
+Task 17:
+What is autowiring in spring?
+Autowiring is a feature of Spring that automatically injects the required dependency into a bean.
+
+This means we don't need to create or connect objects manually. Spring does it automatically.
+
+Example
+
+Without Autowiring
+
+Student student = new Student();
+student.setAddress(new Address());
+
+With Autowiring
+
+@Autowired
+private Address address;
+
+Spring automatically provides the Address object.
+
+Task 18:
+What are diff ways of autowiring?
+Spring supports several ways to autowire beans.
+
+1. By Constructor
+
+Dependencies are injected through the constructor.
+
+@Autowired
+public Student(Address address) {
+    this.address = address;
+}
+2. By Setter Method
+
+Dependencies are injected using setter methods.
+
+@Autowired
+public void setAddress(Address address) {
+    this.address = address;
+}
+3. By Field
+
+Spring injects the dependency directly into the field.
+
+@Autowired
+private Address address;
+
+
+Task 19:
+What is diff between a normal java object and Spring bean?
+Normal Object
+Created using the new keyword.	               Created and managed by the Spring IoC Container.
+Programmer manages its lifecycle.	       Spring manages its lifecycle.
+Dependencies are created manually.	       Dependencies are injected automatically.
+Not managed by Spring.	                       Managed by Spring.
+Less flexible.	                               More flexible and loosely coupled.
+
+Example
+
+Normal Java Object
+
+Student student = new Student();
+
+Spring Bean
+
+Student student = context.getBean("student", Student.class);
+
+Task 20:
+What is diff between @ component and @ bean
+@Component	                                                     @Bean
+Applied to a class.	                                        Applied to a method.
+Spring automatically detects it using component scanning.	The developer manually defines the bean inside a configuration class.
+Best for your own classes.	                                Best for third-party classes or when custom bean creation is needed.
+Requires @ComponentScan.	                                Requires a class annotated with @Configuration.
+
+Example of @Component
+import org.springframework.stereotype.Component;
+
+@Component
+public class Student {
+}
+
+Spring automatically creates the Student bean.
+
+Example of @Bean
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Student student() {
+        return new Student();
+    }
+}
+
+Spring creates the Student bean using the student() method
+
+Task 21:
+A different way to create an application using
+https://start.spring.io/ try it .. and let me know what is it?
+
+It is an official web tool provided by the Spring team that helps developers quickly create a Spring Boot project with the required dependencies and project structure.
+
+
+Task 22:
+Using Spring initialiser create  an employee class , appcofig file, and main class and see how it works
+Code in GitHub
+
+Task 23:
+We have spring annotations:
+Like
+@bean
+@controller 
+@value 
+@conponentScan 
+@configuration 
+@service 
+@repository      
+@Qualifier 
+@required
+@component
+@autowired 
+@scope
+
+Can you give a liner about these
+
+
+Annotation	Purpose
+@Bean	Creates and registers a Spring bean.
+@Controller	Marks a class as a web controller.
+@Value	Injects values into fields or methods.
+@ComponentScan	Scans packages for Spring components.
+@Configuration	Marks a class as a configuration class.
+@Service	Marks a business/service class.
+@Repository	Marks a data access (DAO) class.
+@Qualifier	Selects a specific bean when multiple beans exist.
+@Required	Marks a required property (deprecated).
+@Component	Marks a class as a Spring-managed component.
+@Autowired	Automatically injects dependencies.
+@Scope	Defines the lifecycle and scope of a bean.
+
+
+Task 24:
+What are the features of springboot?
+Spring Boot provides many features that make Java application development faster and easier.
+
+1. Auto Configuration
+
+Spring Boot automatically configures the application based on the dependencies added.
+
+2. Embedded Server
+
+Comes with an embedded Tomcat, Jetty, or Undertow, so no separate server installation is required.
+
+3. Starter Dependencies
+
+Provides ready-made dependency packages (Starters) to reduce configuration.
+
+4. Spring Boot CLI
+
+Allows you to run Spring Boot applications from the command line.
+
+5. Production Ready Features
+
+Provides monitoring, health checks, metrics, and application management using Spring Boot Actuator.
+
+6. Minimal Configuration
+
+Reduces XML configuration by using annotations and sensible defaults.
+
+7. Rapid Development
+
+Helps developers build applications quickly with less boilerplate code.
+
+
+Task 25:
+What are the advantages of Spring boot?
+Advantages
+Easy to learn and use.
+Reduces boilerplate code.
+Embedded Tomcat (no separate installation).
+Auto Configuration saves development time.
+Easy Dependency Management using Starter dependencies.
+Faster application development.
+Easy to create REST APIs.
+Supports Microservices.
+Production-ready features with Actuator.
+Easy deployment as a JAR file.
+
+Task 26:
+What are the key components of Spring boot?
+1. Spring Boot Starters
+
+Predefined dependency packages for different types of applications.
+
+Example:
+
+spring-boot-starter-web
+spring-boot-starter-data-jpa
+2. Auto Configuration
+
+Automatically configures Spring based on project dependencies.
+
+3. Spring Boot CLI
+
+Command-line tool for running Spring Boot applications.
+
+4. Spring Initializr
+
+A web tool (start.spring.io) used to generate Spring Boot projects.
+
+5. Embedded Server
+
+Runs the application using an embedded Tomcat, Jetty, or Undertow server.
+
+6. Actuator
+
+Provides health checks, metrics, monitoring, and application information.
+
+Task 27:
+Why spring boot over spring?
+We use Spring Boot over Spring Framework because it reduces configuration, provides an embedded server, manages dependencies automatically, and helps build applications much faster.
+
+Task 28:
+Can you explain the internal working of spring boot?
+Step 1
+
+The application starts from the main() method.
+
+public static void main(String[] args)
+
+↓
+
+Step 2
+
+SpringApplication.run() is called.
+
+↓
+
+Step 3
+
+Spring Boot creates the ApplicationContext (Spring Container).
+
+↓
+
+Step 4
+
+Spring scans the project for annotations like:
+
+@Component
+@Controller
+@Service
+@Repository
+
+↓
+
+Step 5
+
+Spring creates all the required beans.
+
+↓
+
+Step 6
+
+Auto Configuration configures the application automatically.
+
+↓
+
+Step 7
+
+Embedded Tomcat starts automatically.
+
+↓
+
+Step 8
+
+The application becomes ready to accept HTTP requests.
+
+Diagram
+Main Method
+      │
+      ▼
+SpringApplication.run()
+      │
+      ▼
+ApplicationContext Created
+      │
+      ▼
+Component Scanning
+      │
+      ▼
+Beans Created
+      │
+      ▼
+Auto Configuration
+      │
+      ▼
+Embedded Tomcat Starts
+      │
+      ▼
+Application Ready
+
+Task 29:
+List out the starter dependencies for spring boot
+| Starter Dependency             | Purpose                                 |
+| ------------------------------ | --------------------------------------- |
+| spring-boot-starter            | Core Spring Boot features               |
+| spring-boot-starter-web        | Build web applications and REST APIs    |
+| spring-boot-starter-data-jpa   | Database access using JPA and Hibernate |
+| spring-boot-starter-jdbc       | JDBC database connectivity              |
+| spring-boot-starter-security   | Authentication and authorization        |
+| spring-boot-starter-test       | Unit and integration testing            |
+| spring-boot-starter-thymeleaf  | Build web pages using Thymeleaf         |
+| spring-boot-starter-validation | Bean validation                         |
+| spring-boot-starter-actuator   | Monitoring and health checks            |
+| spring-boot-starter-mail       | Send emails from applications           |
+
+
+Task 30:
+import org.springframework.boot.SpringApplication; 
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class MyApplication 
+{ 
+  public static void main(String[] args) {
+    SpringApplication.run(MyApplication.class, args);
+  }
+}
+ In this above code ..
+What is the internal working of above code .. 
+Give thhe step by step explanation 
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class MyApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(MyApplication.class, args);
+    }
+}
+Step-by-Step Explanation
+Step 1
+
+The JVM starts the application by calling the main() method.
+
+↓
+
+Step 2
+
+SpringApplication.run(MyApplication.class, args) is executed.
+
+↓
+
+Step 3
+
+Spring Boot creates the ApplicationContext (Spring IoC Container).
+
+↓
+
+Step 4
+
+@SpringBootApplication tells Spring Boot to:
+
+Enable auto-configuration.
+Scan for Spring components.
+Register configuration classes.
+
+↓
+
+Step 5
+
+Spring scans the package and finds classes annotated with:
+
+@Component
+@Controller
+@RestController
+@Service
+@Repository
+
+↓
+
+Step 6
+
+Spring creates and manages all these beans.
+
+↓
+
+Step 7
+
+Auto Configuration checks the project's dependencies and configures the application automatically.
+
+Example:
+
+If spring-boot-starter-web is present, Spring Boot configures Spring MVC and an embedded Tomcat server.
+
+↓
+
+Step 8
+
+Embedded Tomcat starts (default port 8080).
+
+Console output:
+
+Tomcat started on port(s): 8080 (http)
+
+↓
+
+Step 9
+
+The application is ready to receive HTTP requests.
+
+Internal Flow Diagram
+JVM
+ │
+ ▼
+main()
+ │
+ ▼
+SpringApplication.run()
+ │
+ ▼
+Create ApplicationContext
+ │
+ ▼
+Component Scan
+ │
+ ▼
+Create Beans
+ │
+ ▼
+Auto Configuration
+ │
+ ▼
+Start Embedded Tomcat
+ │
+ ▼
+Application Ready
+
+
+Task 31:
+What is the syntax to change the port of the embedded Tomcat server in Spring Boot?
+Method 1: application.properties
+server.port=9090
+
+Method 2: application.yml
+server:
+  port: 9090
+Method 3: Command Line
+
+java -jar myapp.jar --server.port=9090
+
+Or with Maven:
+
+mvn spring-boot:run -Dspring-boot.run.arguments="--server.port=9090"
+Method 4: IntelliJ IDEA
+
+Go to:
+
+Run → Edit Configurations → Program Arguments
+
+Enter:
+
+--server.port=9090
+
+

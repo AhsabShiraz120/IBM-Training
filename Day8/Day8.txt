@@ -1,0 +1,26 @@
+Task 01: What do you understand by Spring frame work?
+Spring Framework is an open-source Java framework used to develop Java applications easily. It provides many ready-made features that reduce coding effort and make applications easier to build, test, and maintain.
+
+
+Task 02: What is spring boot?
+Spring Boot is a framework built on top of the Spring Framework. It makes Spring application development faster and easier by reducing configuration and providing ready-to-use features.
+
+
+Task 03: What is the diff b/w spring framework and spring boot?
+Spring Framework provides the core features for building Java applications, while Spring Boot makes Spring easier to use by reducing configuration and providing auto-configuration, embedded servers, and starter dependencies.
+
+
+Task 04: What is Dependency Injection?
+Dependency Injection (DI) is a feature of Spring in which the Spring container automatically creates and injects the required objects into a class, reducing manual object creation and making the application easier to maintain and test.
+
+Task 05:create a simple OrderService that depends on a PaymentService. Instead of creating objects manually, inject them.
+
+IN the Demo02_OrderService folder
+
+
+Task 06: Dependency Check, Inner beans and Scopes 
+
+In Demo03_DependencyChk_InrBns_BnsScop Folder
+
+
+
