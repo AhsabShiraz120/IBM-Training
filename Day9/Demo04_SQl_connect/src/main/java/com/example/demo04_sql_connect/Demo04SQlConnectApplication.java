@@ -14,7 +14,7 @@ public class Demo04SQlConnectApplication {
         CustomerDAO customerDAO = context.getBean("customerDAO", CustomerDAO.class);
 
         // Call method to fetch cust records
-        customerDAO.selectAllRows();
+//        customerDAO.selectAllRows();
     }
 
 }

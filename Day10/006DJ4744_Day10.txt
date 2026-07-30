@@ -1,0 +1,160 @@
+Task 1:
+What is spring data JPA?
+Spring Data JPA is a module of the Spring Framework that makes it easy to work with databases using Java objects. Instead of writing long SQL queries, Spring Data JPA allows us to perform database operations like Insert, Update, Delete, and Fetch by simply creating repository interfaces. It is built on top of JPA (Java Persistence API) and usually uses Hibernate as the implementation.
+
+Task 2:
+What are the key features of Spring data JPA?
+1. Less Boilerplate Code
+
+No need to write repetitive SQL or JDBC code.
+
+2. Automatic CRUD Operations
+
+Provides ready-made methods for Create, Read, Update, and Delete.
+
+3. Query Methods
+
+You can create queries just by writing method names.
+
+Example:
+
+findByName(String name)
+4. Pagination and Sorting
+
+Supports dividing data into pages and sorting records easily.
+
+5. Integration with Hibernate
+
+Works smoothly with Hibernate and other JPA providers.
+
+6. Transaction Management
+
+Works with Spring's transaction management to ensure data consistency.
+
+7. Custom Queries
+
+Supports writing custom JPQL or native SQL queries using @Query.
+
+
+
+Task 3:
+What are core components of Spring data JPA?
+1. Entity
+A Java class that represents a database table.
+Annotated with @Entity.
+2. Repository
+An interface used to perform database operations.
+Usually extends JpaRepository.
+3. JPA (Java Persistence API)
+A specification that defines how Java objects are stored and retrieved from a database.
+Hibernate is the most commonly used implementation.
+4. Hibernate
+The JPA implementation.
+Converts Java objects into database records and vice versa.
+5. Database
+Stores the application's data.
+Examples: MySQL, PostgreSQL, Oracle, SQL Server.
+
+Task 4:
+Now create a spring application using initializer
+Create a customer entity with id and account type
+Done
+
+Task 5:
+Add this interface to your above code
+
+
+
+Task 6:
+What is Application.proteries file is about?
+The application.properties file is the main configuration file in a Spring Boot application.
+
+It stores all the important settings needed for the application, such as:
+
+Server port
+Database connection
+Application name
+Logging settings
+Security settings
+
+Task 7:
+Why use application properties… uses?
+We use application.properties to configure our application without changing the Java code.
+
+Uses
+Set the application name
+Change the server port
+Connect to a database
+Configure logging
+Enable H2 Database
+Store custom values
+
+Task 8:
+What is application.yml?
+application.yml is just another way of writing application settings. It organizes the settings in a cleaner and more readable format
+
+Task 9:
+Why use/prefer to use  application.yml instead of application.properties?
+For small projects, both files work well.
+
+For large projects, many developers prefer application.yml because it is easier to read and organize.
+
+Task 10:
+What is Eureka Server?
+Eureka Server is a service registry used in Spring Boot Microservices.
+
+It keeps a list of all the microservices running in an application.
+
+When a microservice starts, it registers itself with the Eureka Server.
+
+When another microservice wants to communicate with it, it asks Eureka Server for its location.
+
+Task 11:
+Purpose of Eureka Server.
+Eureka Server acts like a directory or contact list. Instead of remembering everyone's phone number, you simply look it up in the directory. Likewise, microservices ask Eureka Server where another service is located before communicating with it
+
+Home Task
+
+
+Task 1:
+What do you know about Spring MVC framework?
+Spring MVC is a framework used to build Java web applications like banking websites, shopping websites, or student management systems.
+
+It follows the MVC (Model-View-Controller) pattern, which divides the application into three parts so the code is clean and easy to manage.
+
+Model → Stores and manages the data.
+View → Shows the data to the user (web page).
+Controller → Receives the user's request, processes it, and decides what to show.
+
+Task 2:
+What is Dispatcher Servlet?
+Dispatcher Servlet is the main controller of Spring MVC.
+
+It receives every request from the user and sends it to the correct controller. After the controller finishes its work, the Dispatcher Servlet sends the response back to the user.
+
+Task 3:
+Can you explain Spring MVC with diagram
+
+        User (Browser)
+              |
+              | Request
+              ▼
+     Dispatcher Servlet
+              |
+              ▼
+         Controller
+              |
+              ▼
+      Model (Data/Database)
+              |
+              ▼
+           Controller
+              |
+              ▼
+             View
+              |
+              ▼
+      Response to User
+
+Spring MVC is a framework used to build Java web applications. It follows the Model-View-Controller pattern, where the Controller handles requests, the Model manages data, and the View displays the result to the user.
+
