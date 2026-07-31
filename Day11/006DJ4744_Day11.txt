@@ -1,0 +1,559 @@
+Task 1:
+What is an Actuator in Spring boot?
+Spring Boot Actuator is a tool that helps developers monitor the health and performance of a Spring Boot application.
+
+It provides ready-made URLs (called endpoints) that show important information about the application, such as:
+
+Whether the application is running properly
+Health status
+Application information
+Memory usage
+Environment properties
+Beans and configurations
+
+
+Task 2:
+Advantages of Actuator
+Helps monitor the application health.
+Shows application information easily.
+Makes debugging easier.
+Provides performance and memory details.
+Helps identify problems quickly.
+Easy to integrate with Spring Boot.
+Useful in production environments
+
+Task 3:
+What are the commonly used Actuator end points?
+| Endpoint             | Purpose                          |
+| -------------------- | -------------------------------- |
+| `/actuator`          | Shows all available endpoints    |
+| `/actuator/health`   | Shows application health         |
+| `/actuator/info`     | Displays application information |
+| `/actuator/beans`    | Lists all Spring Beans           |
+| `/actuator/env`      | Shows environment properties     |
+| `/actuator/metrics`  | Displays application metrics     |
+| `/actuator/mappings` | Shows all URL mappings           |
+| `/actuator/loggers`  | Displays logging information     |
+
+
+Task 4:
+Create a Small demo of Actuator to know the functionality 
+9.16 to 9.25
+
+Task 5:
+What is Spring Security Architecture?
+Spring Security Architecture is a framework that secures a Spring Boot application by checking who the user is and what they are allowed to access.
+It protects the application from unauthorized users by handling:
+
+Login
+Authentication
+Authorization
+Password security
+Session management
+
+Task 6:
+What are the core components of Spring security architecture:
+
+1. Client (User)
+The person who sends a request to the application.
+Example:
+User opens the login page.
+
+2. Security Filter Chain
+Receives every incoming request.
+It checks whether the request is secure before sending it to the application.
+
+3. Authentication Manager
+Verifies the user's login details.
+It checks:
+Username
+Password
+If correct, the user is authenticated.
+
+4. UserDetailsService
+Fetches user information from:
+Database
+Memory
+Another data source
+
+Example:
+
+Username : admin
+Password : admin123
+Role : ADMIN
+
+5. Password Encoder
+Stores passwords in encrypted form.
+
+Example:
+Instead of storing
+admin123
+
+It stores something like
+$2a$10$5VhL...
+This makes passwords more secure.
+
+6. Security Context
+Stores information about the currently logged-in user during the session.
+
+7. Controller
+If the user is authenticated and authorized, the request reaches the controller.
+
+
+Task 7:
+Can you create a diagrammatic representation of Spring Security architecture
+
+
+                User
+                 │
+                 ▼
+        Sends HTTP Request
+                 │
+                 ▼
+     +-------------------------+
+     | Security Filter Chain   |
+     +-------------------------+
+                 │
+                 ▼
+     +-------------------------+
+     | Authentication Manager  |
+     +-------------------------+
+                 │
+      Checks Username & Password
+                 │
+                 ▼
+     +-------------------------+
+     | UserDetailsService      |
+     +-------------------------+
+                 │
+      Gets User Details
+                 │
+                 ▼
+     +-------------------------+
+     | Password Encoder        |
+     +-------------------------+
+                 │
+       Password Verified
+                 │
+                 ▼
+     +-------------------------+
+     | Security Context        |
+     +-------------------------+
+                 │
+                 ▼
+     +-------------------------+
+     | Spring Controller       |
+     +-------------------------+
+                 │
+                 ▼
+          Response to User
+
+
+
+
+Task 8:
+What is a Security filter chain? Give example code
+Security Filter Chain is a collection of filters that checks every incoming request and applies security rules before allowing access to the application.
+It decides:
+
+Who can access the application.
+Which pages need login.
+Which pages are public.
+What happens if a user is not authorized.
+
+Example Code:
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/home").permitAll()
+                .requestMatchers("/admin").authenticated()
+                .anyRequest().authenticated()
+            )
+            .formLogin();
+
+        return http.build();
+    }
+}
+
+Task 9:
+What is an Authentication Manager? Give example code
+The Authentication Manager is responsible for checking whether the username and password entered by the user are correct.
+
+If the credentials are correct, the user is logged in.
+If they are incorrect, login fails.
+
+Example Code:
+@Bean
+public AuthenticationManager authenticationManager(
+        AuthenticationConfiguration configuration) throws Exception {
+
+    return configuration.getAuthenticationManager();
+}
+
+Task 10:
+What are Authentication Proividers? Give example and code
+An Authentication Provider performs the actual authentication.
+
+
+Receives the username and password.
+Checks the user details.
+Verifies the password.
+Returns success or failure.
+
+Example Code
+@Bean
+public AuthenticationProvider authenticationProvider() {
+
+    DaoAuthenticationProvider provider =
+            new DaoAuthenticationProvider();
+
+    provider.setUserDetailsService(userDetailsService());
+    provider.setPasswordEncoder(passwordEncoder());
+
+    return provider;
+}
+
+Task 11:
+What is USerDeatilsService? Give example
+UserDetailsService is an interface that loads user information from a database, memory, or another data source.
+
+It returns details such as:
+
+Username
+Password
+Roles
+
+Example Code:
+@Service
+public class MyUserDetailsService implements UserDetailsService {
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
+        return User
+                .withUsername("admin")
+                .password("$2a$10$exampleHash")
+                .roles("ADMIN")
+                .build();
+    }
+}
+
+Task 12:
+What is Password encoder? Give example
+A Password Encoder converts a normal password into an encrypted (hashed) password.
+
+This keeps passwords secure.
+Example Code:
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+
+Encoding a password:
+PasswordEncoder encoder = new BCryptPasswordEncoder();
+
+String encoded = encoder.encode("admin123");
+
+System.out.println(encoded);
+
+Task 13:
+What is SecurityContextHeader?
+SecurityContextHolder stores the details of the currently logged-in user during a request.
+
+Other parts of the application can use it to find out who is logged in.
+
+
+Example Code:
+
+Authentication authentication =
+        SecurityContextHolder.getContext().getAuthentication();
+
+System.out.println(authentication.getName());
+
+
+
+Task 14:
+Finally give the security Architecture  internal functionality? How actually it works internally… step by step if you can explain?
+
+Spring Security protects a Spring Boot application by checking every request, verifying the user's identity, and allowing access only if the user has the required permissions.
+
+
+Step 1: User Sends a Request
+
+The user opens the application or logs in.
+
+Example:
+
+http://localhost:8080/admin
+Step 2: Security Filter Chain Checks the Request
+
+The Security Filter Chain receives every request first.
+
+It checks:
+
+Is this page public?
+Does the user need to log in?
+Step 3: Authentication Manager Receives Login Details
+
+If login is required, the Authentication Manager receives the username and password.
+
+Example:
+
+Username: admin
+Password: admin123
+Step 4: Authentication Provider Verifies the User
+
+The Authentication Provider checks if the login details are correct.
+
+It asks:
+
+Is this user valid?
+Is the password correct?
+Step 5: UserDetailsService Loads User Information
+
+The UserDetailsService gets the user's information from the database or memory.
+
+It loads:
+
+Username
+Password
+Role (USER, ADMIN, etc.)
+Step 6: Password Encoder Checks the Password
+
+The Password Encoder compares the entered password with the encrypted password stored in the database.
+
+If they match → Login Success 
+If they don't match → Login Failed 
+Step 7: SecurityContextHolder Stores User Details
+
+If login is successful, Spring stores the logged-in user's details in the SecurityContextHolder.
+
+Now Spring knows:
+
+Who is logged in.
+What role they have.
+Step 8: Authorization Check
+
+Spring checks if the user has permission to access the requested page.
+
+Example:
+
+ADMIN → Can access /admin
+USER → Cannot access /admin
+Step 9: Request Reaches the Controller
+
+If the user is authorized, the request reaches the Controller, where the application's business logic runs.
+
+Step 10: Response is Sent to the User
+
+The controller processes the request and sends the response back to the user.
+
+Example:
+
+Welcome Admin
+Easy Flow Diagram
+User
+   │
+   ▼
+Security Filter Chain
+   │
+   ▼
+Authentication Manager
+   │
+   ▼
+Authentication Provider
+   │
+   ▼
+UserDetailsService
+   │
+   ▼
+Password Encoder
+   │
+   ▼
+SecurityContextHolder
+   │
+   ▼
+Authorization Check
+   │
+   ▼
+Controller
+   │
+   ▼
+Response
+
+One-Line Summary
+
+User → Security Filter Chain → Authentication Manager → Authentication Provider → UserDetailsService → Password Encoder → SecurityContextHolder → Authorization → Controller → Response
+
+
+
+Task 15:
+What is Thymeleaf? Explain? Why is it used?
+Thymeleaf is a Java template engine used in Spring Boot to create dynamic web pages.
+
+It helps display data from the backend (Java) to the frontend (HTML).
+Why is it used?
+To create dynamic web pages.
+To display data from the Spring Boot application.
+To reduce Java code in HTML.
+Easy to integrate with Spring Boot.
+Supports forms, loops, and conditions.
+
+Task 16:
+Create a demo on thymeleaf .
+
+
+Task 17:
+What do you think are the advantages of using thymeleaf?
+Easy to learn.
+Works smoothly with Spring Boot.
+Creates dynamic HTML pages.
+Supports forms and validations.
+Supports loops and conditions.
+HTML files can be opened directly in a browser.
+Reduces Java code in the frontend.
+Makes web applications easier to maintain.
+
+Task 18:
+What is Caching in Springboot?
+Caching means storing frequently used data in memory so it can be reused instead of fetching it again and again.
+
+This makes the application faster.
+
+Task 19:
+What are the features of SpringBoot?
+Some important features of Spring Boot are:
+
+Auto Configuration
+Starter Dependencies
+Embedded Server (Tomcat, Jetty)
+Spring Boot Actuator
+Spring Security Support
+Thymeleaf Integration
+Spring Data JPA Support
+REST API Development
+External Configuration (application.properties / application.yml)
+Easy Testing Support
+
+Task 20:
+What are the types of Caching ?explain each type.
+1. In-Memory Cache
+Stores data in the application's memory (RAM).
+
+Examples:
+ConcurrentMap
+Caffeine
+
+Best For
+Small applications.
+
+2. Distributed Cache
+Stores cache on a separate server that can be shared by multiple applications.
+
+Examples:
+Redis
+Hazelcast
+
+Best For
+Large and distributed applications.
+
+3. Database Cache
+The database stores frequently accessed data internally.
+
+Example:
+Query Cache
+
+Best For
+Improving database performance.
+
+4. Browser Cache
+Stores web resources like images, CSS, and JavaScript in the user's browser.
+
+Best For
+Faster website loading.
+
+Task 21:
+List down annotations of Caching with usage.
+
+@EnableCaching	Enables caching in a Spring Boot application.
+@Cacheable	Stores the method result in the cache. If the same request comes again, the cached result is returned.
+@CachePut	Updates the cache every time the method is called.
+@CacheEvict	Removes data from the cache.
+@Caching	Allows using multiple caching annotations together.
+
+
+Task 22:
+
+What do you think is @InjectMocks annotation does?
+@InjectMocks is a Mockito annotation that creates the object we want to test and automatically injects (adds) the mock objects into it.
+Instead of creating the object manually using new, Mockito does it for us.
+
+Task 23:
+Write about @spy annotation and explain the functionality in a small piece of code
+@Spy is used to create a partial mock of an object.
+A spy uses the real object and its real methods, but you can choose to mock (override) only specific methods.
+
+import org.junit.jupiter.api.Test;
+import org.mockito.Spy;
+
+import java.util.ArrayList;
+
+import static org.mockito.Mockito.*;
+
+class SpyExample {
+
+    @Spy
+    ArrayList<String> list = new ArrayList<>();
+
+    @Test
+    void testSpy() {
+
+        list.add("Apple");
+        list.add("Mango");
+
+        System.out.println(list.size());   // Output: 2
+
+        when(list.size()).thenReturn(10);
+
+        System.out.println(list.size());   // Output: 10
+    }
+}
+
+Task 24:
+Why is @Mock annotation used? 
+@Mock is used to create a fake object of a class or interface.
+It is mainly used in unit testing to avoid using real objects like databases, APIs, or external services.
+
+Task 25:
+What is Partial mocking? Which annotation is used for partial mocking?
+Partial mocking means using the real methods of an object while mocking only a few selected methods.
+The annotation used for partial mocking is:@Spy
+Example
+
+@Spy
+Calculator calculator;
+
+Task 26:
+For the code given what is @verify annotation used for and why do we use it?
+verify() is used to check whether a particular method was called during the test.
+It helps us confirm that our code interacted correctly with the mocked object.
+Why do we use verify()?
+To confirm a method was called.
+To check how many times it was called.
+To ensure a method was not called when it shouldn't be.
+To verify the interaction between objects.
+
+Task 27:
+List down few more annotations that we use for mocking ..
+@Mock-> Creates a fake (mock) object.
+@InjectMocks-> Creates the object under test and injects mock objects into it.
+@Spy-> Creates a partial mock where real methods are used unless mocked.
+@Captor-> Captures method arguments passed to mocked methods for verification.
+@ExtendWith(MockitoExtension.class)-> Enables Mockito annotations in JUnit 5 test classes.
