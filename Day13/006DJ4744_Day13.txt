@@ -1,0 +1,83 @@
+Task 1:
+
+What is an ER diagram? Draw an entity relationship  diagram with datatypes .
+An ER (Entity Relationship) Diagram is a diagram used to show the entities (tables), their attributes (columns), and the relationships between them in a database.
+An ER Diagram is a representation of entities, their attributes, and the relationships between them in a database.
+                 Student
++--------------------------------+
+| Student_ID   : INT (PK)         |
+| Name         : VARCHAR(50)      |
+| Age          : INT              |
+| Email        : VARCHAR(100)     |
++--------------------------------+
+               |
+               | Enrolls
+               |
+               |  (1 : Many)
+               |
++--------------------------------+
+|            Course              |
++--------------------------------+
+| Course_ID    : INT (PK)        |
+| Course_Name  : VARCHAR(50)     |
+| Student_ID   : INT (FK)        |
++--------------------------------+
+
+Task 2:
+What do you understand by indexing in DBMS? How does it work?
+Indexing is a technique used in DBMS to find data quickly without searching the entire table.An index works like the index of a book. It helps you find information faster.
+
+How does it work?
+The database creates a separate index on one or more columns.
+When you search for data, the database first checks the index instead of scanning the whole table.
+This makes searching much faster.
+
+Task 3:
+Do you think Indexing strategy improve the query  performance ? explain .
+Yes, indexing improves query performance. :
+It reduces the time needed to search data.
+It makes SELECT queries faster.
+It avoids scanning the entire table.
+It improves the overall performance of the database.
+
+Task 4:
+What are the ACID properties in RDBMS? Explain.
+ACID is a set of four properties that ensure database transactions are safe, accurate, and reliable.
+1. A – Atomicity
+Definition
+
+Atomicity means a transaction is completed fully or not at all.
+
+Example
+
+When transferring ₹1000 from Rahul to Priya:
+
+Money should be deducted from Rahul and added to Priya.
+If one step fails, the entire transaction is cancelled.
+2. C – Consistency
+Definition
+
+Consistency means the database always remains in a valid and correct state before and after a transaction.
+
+Example
+
+If Rahul has ₹5000 and transfers ₹1000, the database should correctly show ₹4000 after the transaction.
+
+3. I – Isolation
+Definition
+
+Isolation means multiple transactions can run at the same time without affecting each other.
+
+Example
+
+Two people withdrawing money from different accounts can do so simultaneously without causing conflicts.
+
+4. D – Durability
+Definition
+
+Durability means once a transaction is committed, the changes are permanently saved, even if the system crashes.
+
+Example
+
+After successfully transferring money, the updated balance remains saved even if there is a power failure.
+
