@@ -1,0 +1,538 @@
+Task 1:
+Why is there a  need for DBMS?
+A DBMS (Database Management System) is software that helps us store, organize, manage, and retrieve data easily.
+
+Why do we need a DBMS?
+Stores data in an organized way
+Instead of keeping data in many files, DBMS stores it in a structured format.
+Example: A college stores all student records in one database.
+Easy to search data
+We can quickly find the required information without checking multiple files.
+Example: Searching a student by roll number takes only a few seconds.
+Reduces duplicate data
+The same information is not stored again and again.
+This saves storage space.
+Keeps data accurate
+Since duplicate data is reduced, the chances of errors are also less.
+Provides security
+Only authorized users can access or modify the data.
+Example: Only HR can view employee salaries.
+Allows multiple users
+Many users can access the database at the same time without affecting each other.
+Example: Multiple bank employees can work on customer accounts simultaneously.
+Backup and recovery
+If data is accidentally deleted or the system crashes, it can be restored using backups.
+
+Task 2:
+Why not traditional DBMS?
+Before DBMS, data was stored using a traditional file system (text files, Excel files, etc.).
+
+The traditional file system had many problems.
+
+Problems with the traditional file system
+1. Data Duplication
+
+The same data is stored in multiple files.
+
+Example:
+A student's address is stored in both the admission file and the library file.
+
+2. Data Inconsistency
+
+If one file is updated but another is not, the information becomes different.
+
+Example:
+The address is updated in one file but remains old in another.
+
+3. Difficult to Find Data
+
+Searching for information takes more time because data is spread across many files.
+
+4. Poor Security
+
+Anyone with access to the file may be able to view or change the data.
+
+5. No Proper Backup
+
+If a file is deleted or corrupted, recovering the data is difficult.
+
+6. Data Sharing is Difficult
+
+Multiple users cannot easily work on the same data at the same time.
+
+7. More Maintenance
+
+Managing many separate files becomes difficult as the amount of data grows.
+
+
+Task 3:
+Explain the concept of data independence in DBMS. 
+Data Independence is the ability to change the database structure without affecting the application programs that use it.
+
+Task 4:
+What are the different types of database models (hierarchical, network, relational, object-oriented)?
+Explain with examples
+
+1. Hierarchical Database Model
+
+Definition:
+A Hierarchical Database Model stores data in a tree-like structure, where one parent can have many child records, but each child has only one parent.
+
+Example: Company → Department → Employee
+
+2. Network Database Model
+
+Definition:
+A Network Database Model stores data in a network structure, where one record can have multiple parent and child records.
+
+Example: A student can enroll in many courses, and one course can have many students.
+
+3. Relational Database Model (RDBMS)
+
+Definition:
+A Relational Database Model stores data in tables made up of rows and columns. Different tables are connected using keys.
+
+Example: Student table and Course table linked by Student ID.
+
+4. Object-Oriented Database Model (OODBMS)
+
+Definition:
+An Object-Oriented Database Model (OODBMS) stores data as objects instead of tables and follows object-oriented programming concepts like classes and objects.
+
+Example: A Java Student object is stored directly in the database.
+
+
+Task 5:
+Describe concurrency control in DBMS. Why is it important?
+Concurrency Control is a technique in DBMS that allows multiple users to access and update the database at the same time without causing data errors or conflicts.
+
+Example
+
+Suppose two people are transferring money from the same bank account at the same time. Concurrency control ensures that both transactions are handled correctly and the account balance remains accurate.
+
+Why is it important?
+Prevents data inconsistency.
+Avoids conflicts between multiple users.
+Maintains data accuracy.
+Ensures correct transaction execution.
+Improves database reliability.
+
+Task 6:
+What are indexes in DBMS? How do they improve query performance?
+Definition
+
+An Index is a special data structure that helps the database find data faster without searching every row in a table.
+
+Example
+
+Think of an index in a book. Instead of reading the whole book to find a topic, you look at the index and directly go to the required page.
+
+Similarly, a database index helps quickly locate the required records.
+
+How do indexes improve performance?
+Speeds up searching.
+Makes SELECT queries faster.
+Reduces the time needed to find records.
+Improves overall database performance.
+
+Note: Indexes make reading data faster, but inserting and updating data can become slightly slower because the index also needs to be updated.
+
+Task 7:
+Explain deadlock in DBMS. What are the strategies for deadlock prevention and detection?
+Definition
+
+A Deadlock occurs when two or more transactions are waiting for each other to release resources, and none of them can continue.
+
+Example
+Transaction A locks Table 1 and waits for Table 2.
+Transaction B locks Table 2 and waits for Table 1.
+
+Both transactions keep waiting forever. This situation is called a deadlock.
+
+Strategies for Deadlock Prevention
+Lock resources in the same order.
+Request all required resources at the beginning of the transaction.
+Release resources as soon as they are no longer needed.
+Avoid circular waiting between transactions.
+Strategies for Deadlock Detection
+The DBMS regularly checks for deadlocks.
+It uses a Wait-for Graph to identify circular waiting.
+If a deadlock is found, the DBMS cancels (rolls back) one transaction so the others can continue.
+
+RDBMS:
+
+Task 8:
+What do you understand by Relational model?
+The Relational Model is a database model in which data is stored in tables (called relations). Each table consists of rows and columns, and tables are connected using keys.The Relational Model stores data in tables made up of rows and columns, and different tables are connected using keys.
+
+Task 9:
+Specify key terms that you encounter in RDBMS. Give brief explanation
+Table (Relation):	A collection of related data stored in rows and columns.
+Row (Tuple):	A single record in a table.
+Column (Attribute):	A field that stores a particular type of information.
+Cell:	The intersection of a row and a column containing one value.
+Primary Key:	A column that uniquely identifies each record.
+Foreign Key:	A column that connects one table to another.
+Schema:	The overall structure or design of the database.
+Record:	Another name for a row.
+Degree:	The number of columns in a table.
+Cardinality:	The number of rows in a table.
+
+Task 10:
+What are different types of keys in RDBMS?
+Explain using diagrams .. 
+Primary Key:	Uniquely identifies each record.
+Foreign Key:	Connects two tables.
+Candidate Key:	A column that can become the Primary Key.
+Alternate Key:	Candidate Key that is not chosen as the Primary Key.
+Composite Key:	Combination of two or more columns that uniquely identifies a record.
+Super Key:	Any set of columns that can uniquely identify a record.
+
+Task 11:
+As you know diff keys in RDBMS what is the difference between primary key, foreign key, and unique key?
+
+Primary Key	                                   Foreign Key	                                                      Unique Key
+Uniquely identifies each record in a table.	Connects one table to another.	                             Ensures all values in a column are unique.
+Cannot contain NULL values.	                Can contain NULL values (if allowed).	                     Can contain one or more NULL values (depends on the DBMS).
+Only one Primary Key is allowed per table.	A table can have multiple Foreign Keys.	                     A table can have multiple Unique Keys.
+Values must be unique.	                        Values can be repeated if they reference the same record.    Values must be unique.
+
+Task 12:
+How does transaction management work in DBMS? Give an example of commit and rollback .
+A Transaction is a group of one or more database operations that are treated as a single unit of work.
+
+A transaction is either:
+Completed successfully (COMMIT), or
+Cancelled (ROLLBACK) if something goes wrong.
+
+
+Example
+
+Suppose Rahul transfers ₹1000 to Priya.
+
+₹1000 is deducted from Rahul's account.
+₹1000 is added to Priya's account.
+
+Both steps should happen together.
+
+If one step fails, the whole transaction is cancelled.
+COMMIT
+
+COMMIT permanently saves all the changes made during the transaction.
+
+Example
+
+Rahul: ₹5000 → ₹4000
+
+Priya: ₹3000 → ₹4000
+
+The transaction is successful, so we use COMMIT.
+
+ROLLBACK
+
+ROLLBACK cancels the transaction and restores the database to its previous state.
+
+Example
+
+Rahul's account is deducted by ₹1000, but the system crashes before Priya receives the money.
+
+The database performs a ROLLBACK.
+
+Final Balance:
+
+Rahul: ₹5000
+
+Priya: ₹3000
+
+No money is lost.
+
+
+
+Task 13:
+What is normalization? Why is it necessary in database design?
+Normalization is the process of organizing data into separate tables to reduce duplicate data and improve data consistency.
+Why is Normalization necessary?
+Reduces duplicate (repeated) data.
+Saves storage space.
+Improves data consistency.
+Makes updating data easier.
+Reduces data errors.
+Makes the database easier to maintain.
+
+
+Task 14:
+What do you understand by 1nf? Explain with an example
+First Normal Form (1NF) means that each column should contain only one value (atomic value), and there should be no repeating groups or multiple values in a single column.
+
+In simple words:
+
+One cell should contain only one value.
+
+Example (Not in 1NF)
+Student_ID	Name	   Subjects
+101	       Rahul	  Java, Python
+102	       Priya	  SQL, HTML
+
+Here, the Subjects column contains multiple values, so the table is not in 1NF.
+
+After Applying 1NF
+Student_ID	Name	       Subject
+101	       Rahul	         Java
+101	       Rahul	        Python
+102	       Priya	          SQL
+102	       Priya	         HTML
+
+Now each cell contains only one value, so the table is in 1NF.
+
+Task 15:
+What do you understand by 2NF? Explain with an example.
+Definition
+
+Second Normal Form (2NF) means:
+
+The table must already be in 1NF.
+Every non-key column should depend on the entire primary key, not just part of it.
+
+This mainly applies when the primary key is a composite key (made of two or more columns).
+
+Example (Not in 2NF)
+
+Suppose the primary key is (Student_ID, Course_ID).
+
+Student_ID	Course_ID	Student_Name	Course_Name
+101	C01	Rahul	Java
+101	C02	Rahul	Python
+102	C01	Priya	Java
+
+Here:
+
+Student_Name depends only on Student_ID.
+Course_Name depends only on Course_ID.
+
+They do not depend on the entire composite key, so this table is not in 2NF.
+
+After Applying 2NF
+
+Student Table
+
+Student_ID	Student_Name
+101	Rahul
+102	Priya
+
+Course Table
+
+Course_ID	Course_Name
+C01	Java
+C02	Python
+
+Student_Course Table
+
+Student_ID	Course_ID
+101	C01
+101	C02
+102	C01
+
+Now every non-key column depends on its table's primary key.
+
+
+Task 16:
+What do you understand by 3 nf ? Explain with an example
+
+Third Normal Form (3NF) means:
+
+The table must already be in 2NF.
+There should be no transitive dependency.
+
+In simple words:
+
+A non-key column should depend only on the Primary Key, not on another non-key column.
+
+Example (Not in 3NF)
+Student_ID	Department_ID	Department_Name
+101	D01	Computer Science
+102	D02	Mechanical
+
+Here:
+
+Student_ID is the Primary Key.
+Department_ID depends on Student_ID.
+Department_Name depends on Department_ID, not directly on Student_ID.
+
+This is called Transitive Dependency, so the table is not in 3NF.
+
+After Applying 3NF
+
+Student Table
+
+Student_ID	Department_ID
+101	D01
+102	D02
+
+Department Table
+
+Department_ID	Department_Name
+D01	Computer Science
+D02	Mechanical
+
+Now:
+
+Department_Name depends directly on Department_ID.
+The Student table contains only student-related information.
+There is no transitive dependency, so the database is in 3NF.
+
+
+Task 17:
+What do you understand by joins? Explain all joins with examples
+
+A Join is an SQL operation used to combine data from two or more tables using a common column.
+
+In simple words:
+A Join helps us get related data from different tables in a single result.
+
+Example Tables
+
+Student Table
+
+Student_ID	Name
+101	Rahul
+102	Priya
+103	Aman
+
+Course Table
+
+Student_ID	Course
+101	Java
+102	Python
+104	SQL
+1. INNER JOIN
+Definition
+
+An INNER JOIN returns only the records that are present in both tables.
+
+Example
+Student_ID	Name	Course
+101	Rahul	Java
+102	Priya	Python
+
+Remember: Only matching records are returned.
+
+2. LEFT JOIN
+Definition
+
+A LEFT JOIN returns all records from the left table and the matching records from the right table. If there is no match, NULL is shown.
+
+Example
+Student_ID	Name	Course
+101	Rahul	Java
+102	Priya	Python
+103	Aman	NULL
+
+Remember: All data from the left table is returned.
+
+3. RIGHT JOIN
+Definition
+
+A RIGHT JOIN returns all records from the right table and the matching records from the left table. If there is no match, NULL is shown.
+
+Example
+Student_ID	Name	Course
+101	Rahul	Java
+102	Priya	Python
+104	NULL	SQL
+
+Remember: All data from the right table is returned.
+
+4. FULL OUTER JOIN
+Definition
+
+A FULL OUTER JOIN returns all records from both tables. If there is no match, NULL is displayed.
+
+Example
+Student_ID	Name	Course
+101	Rahul	Java
+102	Priya	Python
+103	Aman	NULL
+104	NULL	SQL
+
+Remember: Returns everything from both tables.
+
+5. CROSS JOIN
+Definition
+
+A CROSS JOIN returns every possible combination of rows from both tables.
+
+Example
+Name	Course
+Rahul	Java
+Rahul	Python
+Rahul	SQL
+Priya	Java
+Priya	Python
+Priya	SQL
+
+Remember: Every row is combined with every other row.
+
+6. SELF JOIN
+Definition
+
+A SELF JOIN is used to join a table with itself.
+
+Example
+
+Employee Table
+
+Employee	Manager
+Rahul	Amit
+Priya	Amit
+
+Remember: One table is compared with itself.
+
+Exam Revision Table
+Join	Simple Meaning
+INNER JOIN	Returns only matching records from both tables.
+LEFT JOIN	Returns all records from the left table and matching records from the right table.
+RIGHT JOIN	Returns all records from the right table and matching records from the left table.
+FULL OUTER JOIN	Returns all records from both tables.
+CROSS JOIN	Returns every possible combination of rows.
+SELF JOIN	Joins a table with itself.
+
+
+
+HOME TASK
+
+What is BCNF explain with example:
+BCNF (Boyce-Codd Normal Form) is an advanced form of 3NF (Third Normal Form). It removes data redundancy and ensures that every determinant is a candidate key.
+
+Example (Not in BCNF)
+
+Suppose a college has this table:
+
+Student_ID	Course	Teacher
+101	Java	Amit
+102	Java	Amit
+103	Python	Neha
+
+Here:
+
+One teacher teaches only one course.
+So, Teacher → Course.
+
+But Teacher is not a Candidate Key, because one teacher can teach many students.
+
+This table is not in BCNF.
+
+After Applying BCNF
+Student Table:
+
+Student_ID	Teacher
+101	        Amit
+102	        Amit
+103	        Neha
+Teacher         Table
+Teacher	        Course
+Amit	         Java
+Neha	        Python
+
+Now, every determinant is a Candidate Key, so the tables are in BCNF.
+
+
