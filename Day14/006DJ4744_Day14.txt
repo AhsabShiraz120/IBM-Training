@@ -1,0 +1,226 @@
+Task 1:
+What do you understand about Git collaboration?
+Git Collaboration means multiple developers working together on the same project using Git. Instead of one person making all the changes, each developer works on their own part of the project and then combines (merges) their work into the main project.
+
+Task 2:
+Why is collaboration necessary while working on git?
+Collaboration is necessary because most software projects are built by teams, not by a single person.Team members can work on different features at the same time.
+Everyone's changes are saved safely.
+
+Task 3:
+What are the commands that we use while collaborating?
+
+git clone <repository-url>  -> copy the repository from GitHub
+git Branch -> Show all branches
+git checkout branch-name -> switches to another branch
+git checkout -b branch-name -> creates a new branch and switches
+git status -> show the current status of your files
+git add . -> add all the changed files to the staging area.
+git commit -m "message"  -> saves the changes with a message
+
+Task 4:
+Can you show the typical work flow while working on Git ?
+
+Remote Repository (GitHub)
+            │
+            │
+      git clone
+            │
+            ▼
+   Local Repository
+            │
+            │
+ git checkout -b feature-name
+            │
+            ▼
+     Write Code
+            │
+            ▼
+      git status
+            │
+            ▼
+      git add .
+            │
+            ▼
+git commit -m "Completed feature"
+            │
+            ▼
+ git pull origin main
+ (Get latest changes)
+            │
+            ▼
+ Resolve conflicts (if any)
+            │
+            ▼
+ git push origin feature-name
+            │
+            ▼
+ Create Pull Request (PR)
+            │
+            ▼
+ Code Review
+            │
+            ▼
+ Merge into Main Branch
+
+Task 5:
+Give some to do practices that we need to follow while working on Git Repo on a daily basis.
+
+Best Practices->
+
+:Pull the latest changes before starting work.
+:Create a separate branch for every new feature or bug fix.
+:Do not work directly on the main branch.
+:Commit your changes regularly.
+:Make small, meaningful commits instead of one large commit.
+:Write clear commit messages.
+:Push your work regularly.
+
+
+Task 6:
+Create a demo typescript file and execute it
+let message: string = "Hello, World!";
+console.log(message);
+function sum(a: number, b: number): number {
+    return a + b;
+}
+console.log(sum(4, 4));
+
+Task 7:
+Create an interface and try it out?
+interface User {
+    id: number;
+    name: string;
+    email?: string;
+    print?: (id: number, name: string) =>void;// for just printing
+}
+
+let user: User = {
+    id: 1,
+    name: "mohan",
+    print(id, name) {
+        console.log(`id: ${id}, name: ${name}`);
+    }
+}
+
+user.print?.(user.id, user.name);
+
+
+Task 10;
+What are primitive and special data types in typescript?
+
+Primitive Data Types:
+Primitive data types are the basic built-in types used to store simple values like text, numbers, or true/false values.
+Example: string,number,boolean,bigint,symbol,null,undefined
+
+Special Data Types:
+Special data types are used in specific situations, such as when the type is unknown, flexible, or a function does not return any value.
+Example: any,unknown,void,never
+
+Task 11:
+Create a class  with access modifiers.
+class Student {
+
+    public name: string;
+    private age: number;
+    protected course: string;
+
+    constructor(name: string, age: number, course: string) {
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    public displayDetails(): void {
+        console.log("Name: " + this.name);
+        console.log("Age: " + this.age);
+        console.log("Course: " + this.course);
+    }
+}
+
+let student = new Student("Ahsab", 22, "Java Full Stack");
+
+console.log(student.name);     // Accessible
+// console.log(student.age);   // Error (private)
+// console.log(student.course);// Error (protected)
+
+student.displayDetails();
+
+Task 12:
+To create a typescript file and run it… what are the steps … that we need to follow.. (lets suppose if I am creating ts file for the first time in my sys). 
+
+Step 1: Install Node.js
+Step 2: Install TypeScript
+Step 3: Install ts-node 
+Step 4: Create a Project Folder
+Step 5: Create a TypeScript File
+Step 6: Compile the TypeScript File
+Step 7: Run the JavaScript File
+
+Task 13:
+Create a demo and see how generics work in ts.  
+Generics are a TypeScript feature that allows you to write reusable and type-safe code.
+
+Instead of writing the same function or class for different data types (number, string, etc.), you can write it once using a generic type.
+
+The generic type is usually represented by T, which stands for Type.
+
+function printValue<T>(value: T): T {
+    return value;
+}
+
+console.log(printValue<number>(100));
+console.log(printValue<string>("Hello"));
+console.log(printValue<boolean>(true));
+
+Task 14:
+What are type annotations in typescript?
+Type annotations are used to specify the data type of variables, function parameters, return values, and object properties in TypeScript.
+They help TypeScript understand what type of value is expected and catch errors during development.
+
+Task 15:
+What is the purpose of the any keyword in typescript?
+
+The any type tells TypeScript to disable type checking for a variable.
+
+A variable of type any can store any kind of value, and you can perform any operation on it without compile-time errors.
+
+Task 16:
+Can you give an example to show the difference between any and unknown
+
+any
+Can store any type of value.
+TypeScript does not perform type checking.
+You can call methods directly.
+Less safe because it can cause runtime errors.
+
+unknown
+Can also store any type of value.
+TypeScript requires you to check the type before using it.
+Safer than any.
+Helps prevent runtime errors.
+
+
+Task 17:
+What is the tsconfig.json file used for ?
+tsconfig.json is the configuration file for a TypeScript project. It tells the TypeScript compiler (tsc) how to compile your TypeScript code into JavaScript.
+
+Think of it as the settings file for your TypeScript project.
+
+
+Task 18:
+Code
+banking-app/
+ ├── backend/
+ │    ├── src/
+ │    │    ├── index.ts
+ │    │    ├── routes/
+ │    │    │    └── accountRoutes.ts
+ │    │    ├── controllers/
+ │    │    │    └── accountController.ts
+ │    │    ├── models/
+ │    │    │    └── account.ts
+ │    │    └── services/
+ │    │         └── accountService.ts
+ └── frontend/
+      └── Angular project (ng new banking-ui)

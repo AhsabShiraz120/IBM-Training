@@ -23,6 +23,8 @@ An ER Diagram is a representation of entities, their attributes, and the relatio
 | Student_ID   : INT (FK)        |
 +--------------------------------+
 
+
+
 Task 2:
 What do you understand by indexing in DBMS? How does it work?
 Indexing is a technique used in DBMS to find data quickly without searching the entire table.An index works like the index of a book. It helps you find information faster.
@@ -80,4 +82,225 @@ Durability means once a transaction is committed, the changes are permanently sa
 Example
 
 After successfully transferring money, the updated balance remains saved even if there is a power failure.
+
+Task 5:
+Alter a table to add a column with unique key
+
+ALTER TABLE Customer
+ADD COLUMN email VARCHAR(50) UNIQUE;
+
+
+
+Task 6:
+Add a check constraint to your column (eg: balance > 0) 
+create table Accounts(
+id serial,
+custName varchar (10),
+balance int check (balance>0)
+);
+
+Task 7:
+use where clause and check if it works
+select name from customer where id=101;
+
+Task 8:use order by
+select * from accounts order by balance desc;
+
+Task 9: use LIMIT
+select * from accounts order by balance desc LIMIT 2;
+
+Create queries for left outer join
+Right outer join
+Inner join
+Cross join
+
+Otter join
+ and full outer join..(use union and try)
+
+Basically try all the joins to see its functionality..
+
+Task 10:
+Create queries for left outer join
+Right outer join
+Inner join
+Cross join
+
+Otter join
+ and full outer join..(use union and try)
+
+Basically try all the joins to see its functionality..
+
+2.05 to 2.15
+
+Task 11:
+
+Try playing with indexes on your table.. And see the performance it should increase the query performance.
+
+sample:
+-- Create a simple B-tree index
+CREATE INDEX idx_customer_name ON customers (name);
+
+-- Create a unique index
+CREATE UNIQUE INDEX idx_email_unique ON users (email);
+
+-- Create a partial index
+CREATE INDEX idx_unbilled_orders ON orders (status) WHERE status = 'unbilled';
+
+-- Create a GIN index for JSONB
+CREATE INDEX idx_data_json ON documents USING GIN (data);
+3.05 to 3.12
+
+Task 12:
+Schemas
+Trying creating a schema .. and inside create a table ..
+A Schema is a logical container used to organize database objects such as tables, views, indexes, and functions.
+A schema is like a folder inside a database that helps organize related tables and other database objects.
+
+Task 13:
+Can you create a java code and connect with the postgresql
+package com.bank;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class PostgresConnection {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:postgresql://localhost:5432/bankdb";
+        String username = "postgres";
+        String password = "shiraz";
+
+        try {
+            Connection con = DriverManager.getConnection(url, username, password);
+
+            System.out.println("Connected to PostgreSQL Successfully!");
+
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+HOME TASK
+Task 1:
+What are window functions in Postgresql?
+Window functions are SQL functions that perform calculations on a group of rows related to the current row without combining them into one row.A window function calculates values across multiple rows but still shows every row in the result.
+
+Task 2:
+What are the keywords that we use in window functions? 
+The common keywords used are:
+
+OVER – Defines the window.
+PARTITION BY – Divides data into groups.
+ORDER BY – Sorts rows within each group.
+ROWS – Defines the range of rows.
+RANGE – Defines the range based on values.
+
+Task 3:
+What are the types of window functions in postgres?
+There are mainly three types:
+
+1. Ranking Functions
+
+Used to give ranks.
+
+Examples:
+
+RANK()
+DENSE_RANK()
+ROW_NUMBER()
+NTILE()
+
+2. Aggregate Window Functions
+
+Used to calculate totals or averages.
+
+Examples:
+
+SUM()
+AVG()
+COUNT()
+MIN()
+MAX()
+3. Value Functions
+
+Used to access values from other rows.
+
+Examples:
+
+LAG()
+LEAD()
+FIRST_VALUE()
+LAST_VALUE()
+
+Task 4:
+What are the rules while working on window functions?
+Rules
+Every window function must use the OVER() clause.
+You can use PARTITION BY to divide data into groups.
+You can use ORDER BY to sort rows inside the window.
+Window functions do not reduce the number of rows.
+They are usually used in the SELECT clause.
+
+Task 5:
+Do we have JSON/JSONB data types in postgresql ? What is the diff between them?
+Yes.
+
+PostgreSQL supports both JSON and JSONB.
+
+JSON
+Stores data exactly as written.
+Faster for inserting data.
+Slower for searching.
+JSONB
+Stores data in binary format.
+Faster for searching and querying.
+Supports indexing.
+Difference
+JSON	                   JSONB
+Stores text as it is	Stores data in binary format
+Faster inserts	        Faster searches
+No indexing support	Supports indexing
+Uses more storage	Uses storage efficiently
+
+Task 6:
+What is full text search in postgresql? Explain briefly?
+Full Text Search is a feature in PostgreSQL that helps search for words or phrases inside large amounts of text quickly.
+It is used to search text efficiently instead of using simple LIKE queries.
+Example -> Searching for the word "Java" in thousands of documents.
+
+Task 7:
+What do you understand by full text search in postgresql?
+Full Text Search allows users to search text data based on words, phrases, and relevance.
+
+Advantages
+Fast searching.
+Better than LIKE.
+Useful for large text data.
+Supports searching documents, blogs, and articles.
+
+Task 8:
+What does savepoint do in postgres?
+A SAVEPOINT creates a temporary checkpoint inside a transaction.
+A SAVEPOINT lets you return to a specific point in a transaction instead of cancelling the entire transaction.
+
+Example:
+BEGIN;
+
+UPDATE Accounts
+SET balance = balance - 500
+WHERE custName = 'Sam';
+
+SAVEPOINT sp1;
+
+UPDATE Accounts
+SET balance = balance + 500
+WHERE custName = 'Zoro';
+
+ROLLBACK TO SAVEPOINT sp1;
+
+COMMIT;
 
