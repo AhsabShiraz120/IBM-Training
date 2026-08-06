@@ -1,0 +1,108 @@
+<section class="login-form-page">
+  <h2>Login + Fund Transfer</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label>
+        Username
+        <input formControlName="userName" />
+      </label>
+      <div class="error" *ngIf="getError(field['userName'], 'required')">
+        Username is required.
+      </div>
+      <div class="error" *ngIf="getError(field['userName'], 'minlength')">
+        At least 3 characters.
+      </div>
+    </div>
+
+    <div>
+      <label>
+        Password
+        <input type="password" formControlName="password" />
+      </label>
+      <div class="error" *ngIf="getError(field['password'], 'required')">
+        Password is required.
+      </div>
+      <div class="error" *ngIf="getError(field['password'], 'minlength')">
+        At least 6 characters.
+      </div>
+    </div>
+
+    <div>
+      <label>
+        From Account
+        <select formControlName="fromAccount">
+          <option *ngFor="let account of accountList" [value]="account">{{ account }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label>
+        To Account
+        <input formControlName="toAccount" />
+      </label>
+      <div class="error" *ngIf="getError(field['toAccount'], 'required')">
+        Recipient account is required.
+      </div>
+      <div class="error" *ngIf="form.hasError('sameAccount')">
+        Transfer to the same account is not allowed.
+      </div>
+      <div class="error" *ngIf="field['toAccount'].errors?.['accountNotFound']">
+        Account does not exist.
+      </div>
+    </div>
+
+    <div>
+      <label>
+        Amount (₹)
+        <input type="number" formControlName="amount" />
+      </label>
+      <div class="error" *ngIf="getError(field['amount'], 'required')">
+        Amount is required.
+      </div>
+      <div class="error" *ngIf="getError(field['amount'], 'min')">
+        Minimum transfer is ₹100.
+      </div>
+      <div class="error" *ngIf="field['amount'].errors?.['insufficientBalance']">
+        Insufficient balance.
+      </div>
+    </div>
+
+    <div class="beneficiaries">
+      <h3>Beneficiaries</h3>
+      <div
+        class="beneficiary-row"
+        *ngFor="let beneficiary of beneficiaries.controls; let i = index"
+        [formGroup]="beneficiary"
+      >
+        <label>
+          Name
+          <input formControlName="name" />
+        </label>
+        <div class="error" *ngIf="getError(beneficiary.get('name'), 'required')">
+          Name is required.
+        </div>
+
+        <label>
+          Account
+          <input formControlName="account" />
+        </label>
+        <div class="error" *ngIf="getError(beneficiary.get('account'), 'required')">
+          Beneficiary account is required.
+        </div>
+        <div class="error" *ngIf="beneficiary.get('account')?.errors?.['accountNotFound']">
+          Account does not exist.
+        </div>
+
+        <button type="button" (click)="removeBeneficiary(i)" [disabled]="beneficiaries.length === 1">
+          Remove
+        </button>
+      </div>
+
+      <button type="button" (click)="addBeneficiary()">Add beneficiary</button>
+    </div>
+
+    <button type="submit">Submit Transfer</button>
+  </form>
+</section>

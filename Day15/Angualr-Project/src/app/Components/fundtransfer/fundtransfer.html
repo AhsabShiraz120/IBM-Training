@@ -1,0 +1,28 @@
+<section>
+  <h2>Fund Transfer</h2>
+
+  <div>
+    <label>
+      To:
+      <input [(ngModel)]="toAccount" placeholder="Recipient account" />
+    </label>
+  </div>
+
+  <div>
+    <label>
+      Amount:
+      <input [(ngModel)]="amount" type="number" min="1" />
+    </label>
+  </div>
+
+  <button (click)="submitTransfer()">Send</button>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <h3>Recent transfers</h3>
+  <ul>
+    <li *ngFor="let tx of transfers">
+      {{ tx.date }} → {{ tx.to }} : ${{ tx.amount.toFixed(2) }}
+    </li>
+  </ul>
+</section>

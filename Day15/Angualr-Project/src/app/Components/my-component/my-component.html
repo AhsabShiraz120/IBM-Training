@@ -1,0 +1,11 @@
+<p>my-component works!</p>
+<!-- interpolation  -->
+{{appName}}
+<!-- Property Binding -->
+<img [src]="imageUrl" width="220"/>
+<!-- Event Binding -->
+ <button (click)="showMessage()">Click</button>
+
+<!-- Two Way Binding -->
+<input [(ngModel)]="username" type="text"/>
+{{username}}
