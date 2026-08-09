@@ -1,0 +1,215 @@
+Task 1:
+What is angular? Explain briefly.
+Angular is a open-source front-end framework developed by Google. It is used to build modern, fast, and dynamic web applications.
+
+With Angular, developers can create Single Page Applications (SPAs), where the page updates without reloading the entire website. This makes the application faster and provides a better user experience.
+
+Task 2:
+What is data binding? Explain.
+How many types of data bindings do you have .. can you explain them.
+
+Data binding is the process of connecting the data (TypeScript code) with the HTML view.
+It helps keep the UI (web page) and the application data in sync. When data changes, the UI can update automatically.
+
+Types of Data Binding in Angular
+
+Angular provides 4 types of data binding.
+
+1. Interpolation ({{ }})
+Used to display data from the TypeScript file in the HTML.
+It is a one-way binding (Component → View).
+
+2. Property Binding ([ ])
+Used to bind a value to an HTML element property.
+It is also one-way binding (Component → View).
+
+3. Event Binding (( ))
+Used to handle user actions like button clicks, keyboard input, etc.
+It is one-way binding (View → Component).
+
+4. Two-Way Data Binding ([( )])
+Used to send data from the component to the view and from the view back to the component.
+Changes in the input field automatically update the variable.
+
+
+Task 3:
+Why do you need Angular? Can you give some advantages of using angular with description.
+Angular is used to build modern, fast, and interactive web applications. It helps developers organize their code, reuse components, and develop large applications more easily.
+Without Angular, developers need to write a lot of JavaScript manually. Angular provides many built-in features that make development faster and easier.
+1. Component-Based Architecture
+The application is divided into small reusable components, making the code easier to manage and maintain.
+
+2. TypeScript Support
+Angular uses TypeScript, which provides better type checking, error detection, and code readability.
+
+3. Two-Way Data Binding
+Automatically keeps the data and UI synchronized, reducing manual coding.
+
+4. Dependency Injection
+Makes code reusable and easier to test by automatically providing required objects.
+
+5. Routing
+Angular has built-in routing to navigate between different pages without reloading the application.
+
+6. High Performance
+Angular updates only the necessary parts of the page, making applications faster.
+
+7. Easy Testing
+Angular supports unit testing and end-to-end testing with built-in tools.
+
+8. Large Community Support
+Angular is developed by Google and has a large community with plenty of documentation and tutorials.
+
+Task 4;
+What is Rest API?
+REST API (Representational State Transfer Application Programming Interface) is a way for different applications to communicate with each other over the internet.
+
+It allows a client (such as an Angular application) to send requests to a server and receive data in return, usually in JSON format.
+
+
+Task 5:
+Why do we use Rest API?
+To connect the frontend and backend.
+To send and receive data over the internet.
+To perform CRUD operations (Create, Read, Update, Delete).
+To exchange data in JSON format.
+It works on different platforms and programming languages.
+It is simple, fast, and widely used.
+
+Task 6:
+What are single Page Applications?
+Single Page Application (SPA) is a web application that loads only one HTML page. Instead of reloading the entire page every time the user clicks a link, only the required content is updated.
+
+Task 7:
+Explain modules, components and services in Angular.
+
+1. Module:
+A Module is a container that groups related components, services, directives, and pipes together.
+Every Angular application has at least one module called the AppModule, which is the main module of the application.
+
+2. Component:
+A Component is the basic building block of an Angular application.
+A component controls a part of the user interface (UI). It contains:
+HTML (View)
+TypeScript (Logic)
+CSS (Style)
+Each screen or section of a webpage is usually created as a separate component.
+
+3. Service
+A Service is a class that contains business logic or common functionality that can be shared across multiple components.
+
+
+Task 8:
+In data binding can you explain Property Binding ,Event Binding, String Interpolation, Two way data binding
+Angular provides 4 types of data binding.
+
+1. String Interpolation ({{ }})
+Used to display data from the TypeScript file in the HTML.
+It is a one-way binding (Component → View).
+
+2. Property Binding ([ ])
+Used to bind a value to an HTML element property.
+It is also one-way binding (Component → View).
+
+3. Event Binding (( ))
+Used to handle user actions like button clicks, keyboard input, etc.
+It is one-way binding (View → Component).
+
+4. Two-Way Data Binding ([( )])
+Used to send data from the component to the view and from the view back to the component.
+Changes in the input field automatically update the variable.
+
+Task 9:
+What Are decorators? Explain types of decorators.
+
+Decorators are special functions in Angular that provide metadata (information) about a class, property, method, or parameter.
+They tell Angular how a class or member should behave.
+Decorators always start with the @ symbol.
+
+Types of Decorators in Angular
+1. @Component
+Used to create a component.
+Connects the TypeScript class with its HTML and CSS files.
+
+2. @NgModule
+Used to define an Angular module.
+Groups components, services, directives, and pipes.
+
+3. @Injectable
+Used to create a service.
+Allows the service to be injected into components using Dependency Injection.
+
+4. @Directive
+Used to create a custom directive.
+Changes the behavior or appearance of HTML elements.
+
+5. @Pipe
+Used to create a custom pipe.
+Transforms data before displaying it.
+
+Task 10:
+What are annotations in angular?
+
+Annotations are special markers (decorators) that provide information about a class to Angular.
+They tell Angular how a class should be used, such as whether it is a component, module, service, directive, or pipe.
+In modern Angular, annotations are implemented using decorators, so the terms annotation and decorator are often used interchangeably.
+
+Task 11:
+In the below code snippet what are we doing .. can you explain..
+
+Parent Component contains a variable called parentMessage with the value "message from parent".
+It sends this value to the Child Component using Property Binding ([childMessage]="parentMessage").
+In the Child Component, the @Input() decorator receives the value and stores it in the childMessage variable.
+The child component then displays the received message using String Interpolation ({{ childMessage }}).
+
+Task 12: Create a TypeScript class with a constructor and a function.
+
+
+Task 13:
+There is something called eager loading. What do you mean by eager and lazy loading?
+
+Eager Loading:
+Eager Loading means loading everything at the beginning, even if it is not needed immediately.
+Loads all modules when the application starts.
+Initial loading is slower.
+Navigation between pages is faster because everything is already loaded.
+
+Lazy Loading:
+Lazy Loading means loading modules only when they are needed.
+Loads only the required module.
+Initial loading is faster.
+Improves application performance.
+
+Task 14:
+What is an observable response?
+An Observable is a feature provided by RxJS that Angular uses to handle asynchronous data (data that comes later), such as data from an API.
+
+Instead of returning the data immediately, an Observable waits until the data is available and then sends it to the component.
+
+Task 15:
+What is the flow of your Angular project.. Explain with an ex.
+User
+   ↓
+Component (HTML)
+   ↓
+Component (TypeScript)
+   ↓
+Service
+   ↓
+HTTP Client
+   ↓
+Backend API
+   ↓
+Database
+   ↓
+Backend API
+   ↓
+HTTP Client
+   ↓
+Service
+   ↓
+Component (TypeScript)
+   ↓
+Component (HTML)
+   ↓
+User sees the updated data

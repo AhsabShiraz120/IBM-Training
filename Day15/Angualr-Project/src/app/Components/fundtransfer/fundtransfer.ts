@@ -2,25 +2,30 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { NotificationService } from '../../notification.service';
+import { AuthService } from '../../auth.service';
+
 @Component({
   selector: 'app-functransfer',
   standalone: true,
-  imports: [FormsModule,CommonModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './fundtransfer.html',
   styleUrls: ['./fundtransfer.css'],
 })
-
 export class Fundtransfer {
-  constructor(private notificationService: NotificationService) {}
-
-
-  fromAccount = 'Checking';
+  fromAccount = '';
   toAccount = '';
   amount = 0;
-  transfers = [
-    { date: '2026-08-05', to: 'Savings', amount: 120.0 },
-  ];
+  transfers: Array<{ date: string; description: string; amount: number }> = [];
   message = '';
+
+  constructor(
+    private notificationService: NotificationService,
+    private authService: AuthService
+  ) {
+    const currentUser = this.authService.getCurrentUser();
+    this.fromAccount = currentUser?.username ?? '';
+    this.transfers = currentUser?.transactions ?? [];
+  }
 
   submitTransfer() {
     if (!this.toAccount || this.amount <= 0) {
@@ -29,12 +34,15 @@ export class Fundtransfer {
       return;
     }
 
-    this.transfers.unshift({
-      date: new Date().toISOString().slice(0, 10),
-      to: this.toAccount,
-      amount: this.amount,
-    });
+    const success = this.authService.transferFunds(this.toAccount, this.amount);
+    if (!success) {
+      this.message = 'Transfer failed. Check the recipient and balance.';
+      this.notificationService.notifyUser(this.message);
+      return;
+    }
 
+    const currentUser = this.authService.getCurrentUser();
+    this.transfers = currentUser?.transactions ?? [];
     this.message = 'Transfer completed!';
     this.notificationService.notifyUser(this.message);
     this.toAccount = '';

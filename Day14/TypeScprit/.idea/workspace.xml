@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="ddb82aad-8003-4a3d-a683-cc06b8e16c63" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../Day 2/006DJ4744_Day2.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day 2/006DJ4744_Day2.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/006DJ4744_Day15.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/006DJ4744_Day15.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/transaction/transaction.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/transaction/transaction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/transaction/transaction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/Components/transaction/transaction.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Day15/Angualr-Project/tsconfig.spec.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../Day15/Angualr-Project/tsconfig.spec.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3HgBA2ngRpvMWTInGTDQFntg20O" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Users\\MdAhsabShiraz\\AppData\\Local\\JetBrains\\IntelliJIdea2026.2\\ts-go-native-preview\\v7.0.0-dev.jetbrains.20260702.4\\node_modules\\@typescript\\native-preview-win32-x64\\lib"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ddb82aad-8003-4a3d-a683-cc06b8e16c63" name="Changes" comment="" />
+      <created>1786279684795</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786279684795</updated>
+    </task>
+    <servers />
+  </component>
+</project>

@@ -1,3 +1,15 @@
 <h2>Account Dashboard</h2>
+<nav>
+    <p>Navigation: </p>
+  <a href="/dashboard">Dashboard  </a>
+  <a href="/transactions">Transactions </a>
+  <a href="/fundtransfer">Fund-Transfer  </a>
+</nav>
+<p>Welcome, {{ accountHolder }}</p>
+<p>Balance: {{ balance | currency: currency }}</p>
+<p>Account Number: {{ accountNumber | maskAccount:4 }}</p>
 
-<p>Balance: {{balance | currency}}</p>
+<h3>Recent Transactions</h3>
+<ul>
+  <li *ngFor="let tx of transactions.slice(0, 5)">{{ tx.date }} - {{ tx.description }} - {{ tx.amount | currency: currency }}</li>
+</ul>

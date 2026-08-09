@@ -1,0 +1,225 @@
+Task 1:
+What is data binding?
+Data Binding is the process of connecting data (JavaScript variables or state) with the UI (HTML/JSX).
+It allows React to display data on the screen and update the UI whenever the data changes.
+
+Task 2:
+What do you understand by one way data binding and two way data binding?
+In one-way data binding, data flows only from the component to the UI.
+
+If the data changes, the UI updates automatically. But changing the UI does not automatically update the data.
+React follows one-way data binding by default.
+
+In two-way data binding, data flows in both directions.
+Data updates the UI.
+UI changes also update the data.
+React does not support two-way data binding automatically, but it can be achieved using useState.
+
+Task 3:
+When do you use one way data binding and when to use two way data binding?give examples.
+Use One-Way Data Binding when:
+Displaying information on the screen.
+Showing data from an API.
+Showing user details, product details, or reports.
+Example:
+function App() {
+  const city = "Bangalore";
+
+  return <h1>{city}</h1>;
+}
+
+Output:Bangalore
+
+Use Two-Way Data Binding when:
+Taking user input.
+Creating forms.
+Login page.
+Registration page.
+Search box.
+Example:
+import { useState } from "react";
+
+function App() {
+  const [email, setEmail] = useState("");
+
+  return (
+    <>
+      <input
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <p>{email}</p>
+    </>
+  );
+}
+
+As the user types in the input box, the state and the displayed text update immediately
+
+
+
+Task 4:
+What is the state in react?
+State is a built-in object in React that stores data that can change over time.
+When the state changes, React automatically re-renders (updates) the UI.
+State is created using the useState hook.
+
+
+Task 5:
+Can you explain SPA?
+A Single Page Application (SPA) is a web application that loads only one HTML page. When the user clicks buttons or links, only the required content changes instead of reloading the entire page.
+This makes the application faster and provides a smooth user experience.
+
+Task 6:
+What is DOM?
+DOM (Document Object Model) is a tree-like structure created by the browser from an HTML page.
+It represents every HTML element as an object so JavaScript can access and modify it.
+
+Task 7:
+What is virtual DOM?
+The Virtual DOM is a lightweight copy of the real DOM created by React.
+
+Whenever data changes:
+
+React creates a new Virtual DOM.
+It compares it with the previous Virtual DOM.
+It finds only the changed elements.
+It updates only those elements in the real DOM.
+
+Task 8:
+What are props in react ? can you explain about prop drilling?
+Props
+Props (Properties) are used to pass data from a parent component to a child component.
+Props are read-only, meaning the child component cannot change them.
+
+Prop Drilling means passing props through multiple components, even if some components do not need the data.
+
+Task 9:
+Why do we use react?give importance and describe in detail.
+React is a JavaScript library used to build fast, interactive, and reusable user interfaces.
+
+It is mainly used for developing Single Page Applications (SPAs).
+
+Importance of React
+1. Component-Based Architecture
+React divides the UI into small reusable components. Each component can be developed and reused separately.
+
+2. Virtual DOM: React updates only the changed part of the page, making applications faster.
+
+3. Reusable Components: A component can be reused multiple times.
+Example:
+<Button />
+<Button />
+<Button />
+
+4. Better Performance : Virtual DOM reduces unnecessary updates, making applications faster.
+
+5. Easy to Maintain : Since code is divided into components, it is easier to read and maintain.
+
+6. One-Way Data Flow: Data flows from parent to child, making applications easier to understand and debug.
+
+7. Large Community : React has a huge community, good documentation, and many libraries.
+
+8. Used by Big Companies
+
+Task 10:
+What do you understand by component based architecture?
+Component-Based Architecture means breaking the user interface into small, independent, reusable components.
+Each component performs a specific task.
+
+Task 11:
+Explain lifecycle of react component with diagram.. Describe mounting , unmounting etc .. 
+The React Component Lifecycle describes the different stages a component goes through from creation until it is removed from the screen.
+
+        Mounting
+            ↓
+       Component Created
+            ↓
+        Rendering UI
+            ↓
+         Updating
+(State or Props Change)
+            ↓
+      UI Re-renders
+            ↓
+        Unmounting
+(Component Removed)
+We use the useEffect() hook to perform actions during mounting, updating, and unmounting.
+
+Task 12:
+What are Hooks in react?why use hooks- importance ? What are different types of hooks?
+:Hooks are special functions in React that allow functional components to use features like state and lifecycle methods.
+Hooks were introduced so we no longer need class components for most tasks.
+
+1. useState()
+
+Used to store and update data.
+
+2. useEffect()
+Used for side effects like:
+API calls
+Timers
+Event listeners
+
+3. useContext()
+Used to share data across multiple components without prop drilling.
+
+4. useRef()
+Used to access DOM elements or store mutable values without causing re-renders.
+
+5. useMemo()
+Used to improve performance by remembering expensive calculations.
+
+6. useCallback()
+Used to remember a function so it isn't recreated on every render.
+
+7. useReducer()
+Used for managing complex state.
+
+
+Task 13:
+What is react redux architecture ?explain in detail.
+Redux is a state management library used in React to manage and share data across multiple components.
+
+Instead of passing data through many components (prop drilling), Redux stores all shared data in one central place called the Store.
+
+          User Action
+               │
+               ▼
+           Dispatch(Action)
+               │
+               ▼
+            Reducer
+               │
+     Updates the State
+               │
+               ▼
+             Store
+               │
+               ▼
+          React Component
+               │
+               ▼
+           Updated UI
+
+Main Parts of Redux
+1. Store
+The Store is the central place where the application's state is stored.
+
+2. Action
+An Action is an object that tells Redux what happened.
+
+3. Reducer
+A Reducer is a function that receives the current state and an action, then returns the updated state.
+
+4. Dispatch
+Dispatch is used to send an action to the reducer.
+
+5. React Component
+The component reads data from the store and displays it. When the store changes, the UI updates automatically.
+
+Why use Redux?
+Centralized state management.
+Avoids prop drilling.
+Makes data sharing easy.
+Easier to manage large applications.
+Predictable and organized state updates.

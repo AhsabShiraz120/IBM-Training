@@ -1,10 +1,14 @@
 <section>
   <h2>Fund Transfer</h2>
+  <a href="/dashboard">Dashboard  </a>
+  <a href="/transactions">Transactions </a>
+  <a href="/fundtransfer">Fund-Transfer  </a>
+  <p>From: {{ fromAccount }}</p>
 
   <div>
     <label>
-      To:
-      <input [(ngModel)]="toAccount" placeholder="Recipient account" />
+      To username:
+      <input [(ngModel)]="toAccount" placeholder="Recipient username" />
     </label>
   </div>
 
@@ -21,8 +25,8 @@
 
   <h3>Recent transfers</h3>
   <ul>
-    <li *ngFor="let tx of transfers">
-      {{ tx.date }} → {{ tx.to }} : ${{ tx.amount.toFixed(2) }}
+    <li *ngFor="let tx of transfers.slice(0, 5)">
+      {{ tx.date }} → {{ tx.description }} : {{ tx.amount | currency: 'INR' }}
     </li>
   </ul>
 </section>

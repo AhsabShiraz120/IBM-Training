@@ -1,0 +1,17 @@
+<section>
+    <h2>Login</h2>
+    <a href="/dashboard">Dashboard </a>
+    <a href="/transactions">Transactions </a>
+    <a href="/fundtransfer">Fund-Transfer </a>
+    <div>
+        <label>Username</label>
+        <input [(ngModel)]="username" />
+    </div>
+    <div>
+        <label>Password</label>
+        <input [(ngModel)]="password" type="password" />
+    </div>
+    <button (click)="login()">Login</button>
+    <p>{{ message }}</p>
+    <a href="/create-account">Create Account</a>
+</section>

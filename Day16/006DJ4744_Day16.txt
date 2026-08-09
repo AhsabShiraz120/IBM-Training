@@ -1,0 +1,64 @@
+
+Task 1:
+In yesterday's project can you implement a custom pipe to mask the account number..
+9.30 top 9.36
+
+Task 2:
+Also use currency pipe for the amount.
+
+For eg In you dashboard.component.ts a sample code for your ref.
+
+import { CurrencyPipe } from '@angular/common';
+
+And
+
+@Component({
+ selector: 'app-dashboard',
+ standalone: true,
+ imports: [CurrencyPipe],
+ template: `
+   <h2>Account Dashboard</h2>
+   <p>Balance: {{ balance | currency: 'INR' }}</p>
+ `,
+})
+
+
+Task 3:
+
+Create  a service banking.service.ts or fund-transfer.service.ts
+
+Http requests.. Use the Crud operations for – post , get, delete, patch ….
+
+import { HttpClient } from '@angular/common/http';
+ 
+
+9.50 to 10.00 to 10.07
+
+Task 4:
+
+Create authentication for your account’s id and password..
+For eg : auth.service.ts
+
+And then add a protection card to your auth.service - like if he is valid user he has to see the transactions..
+Name it as auth.gaurd.ts
+
+Task 5:
+Create a shared module fro all your pipes to be bundles ..
+For eg:
+shared.module.ts
+
+11.10 to 11.15
+
+Task 6:
+
+Create  auth.module.ts  for your login and register components.ts
+11.17 to 11.23
+
+
+Task 7:
+
+Write unit test cases for banking service and login components.
+
+
+
+

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="a2e48d42-8c8e-4caa-892f-7dbe42f7bc23" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../Banking-app/.vscode/settings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/src/controllers/accountController.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/src/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/src/models/account.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/src/routes/accountRoutes.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/src/services/accountService.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Backend/tsconfig.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.editorconfig" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.prettierrc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.vscode/extensions.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.vscode/launch.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/.vscode/tasks.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/angular.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/public/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.config.server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.config.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.routes.server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.routes.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/app/app.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/main.server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/main.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/src/styles.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/tsconfig.app.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/tsconfig.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Banking-app/Frontend/tsconfig.spec.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day 2/006DJ4744_Day2.md" beforeDir="false" afterPath="$PROJECT_DIR$/../Day 2/006DJ4744_Day2.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/006DJ4744_Day15.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/006DJ4744_Day15.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/dashboard/dashboard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.html" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/fundtransfer/fundtransfer.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/transaction/transaction.html" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/transaction/transaction.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/transaction/transaction.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/Components/transaction/transaction.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Day15/Angualr-Project/tsconfig.spec.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Day15/Angualr-Project/tsconfig.spec.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3HgBbg2827yy3LAwbSL9cpuSFTi" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a2e48d42-8c8e-4caa-892f-7dbe42f7bc23" name="Changes" comment="" />
+      <created>1786279904146</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786279904146</updated>
+    </task>
+    <servers />
+  </component>
+</project>
