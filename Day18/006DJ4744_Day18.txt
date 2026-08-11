@@ -1,0 +1,45 @@
+Redirecting Output (> and >>):
+ls > files.txt
+
+print:
+cat files.txt
+
+Append instead of overwrite:
+echo "New entry" >> files.txt
+
+Redirecting Input (<):
+echo -e "banana\napple\ncherry" > fruits.txt
+-e → enables special characters like \n.
+
+Redirecting Errors (2>):
+ls/not_a_real_folder 2>error.txt
+ls → the program/command
+/not_a_real_folder  → input/argument given to ls
+2> → take the error
+error.txt → save the error here
+
+Pipes (|):
+ls | wc -l
+ls → lists files and folders.
+| → sends the output of ls to the next command.
+wc -l → counts the number of lines.
+Overall: It counts the number of files/folders shown by ls.
+
+ps aux | grep bash:
+ps aux → shows all running processes.
+| → sends the output to the next command.
+grep bash → searches for processes containing bash.
+
+ps       → processes
+ps a     → processes + terminal processes
+ps au    → processes + user/details
+ps aux   → all processes + user/details
+
+du -sh * | sort -rh | head -5:
+Overall: Shows the 5 largest files/folders in the current directory.
+
+du -sh * → shows the size of each file/folder.
+| → sends output to the next command.
+sort -rh → sorts sizes from largest to smallest.
+head -5 → shows only the top 5.
+
