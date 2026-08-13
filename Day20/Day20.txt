@@ -1,0 +1,29 @@
+Task 1:
+What do you understand about integration testing?
+9.36 to 9.39
+
+Task 2:
+Where do you use it and when ?
+9.40 to 9.45
+
+Task 3:
+Can you write an integration test for your existing code ?
+9.46 to 9.50
+
+For example 🎉
+java
+@SpringBootTest
+@AutoConfigureMockMvc
+class UserControllerIT {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void testGetUser() throws Exception {
+        mockMvc.perform(get("/users/1"))
+               .andExpect(status().isOk())
+               .andExpect(jsonPath("$.name").value("Alice"));
+    }
+}
+

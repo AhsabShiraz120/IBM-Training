@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Weather App</title>
+</head>
+
+<body>
+
+    <h1>Weather App</h1>
+
+    <!-- City search form -->
+    <form action="/weather" method="get">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter city name"
+            required
+        >
+
+        <button type="submit">
+            Get Weather
+        </button>
+
+    </form>
+
+    <br>
+
+    <!-- Display error if there is an error -->
+    <% if (error) { %>
+
+        <p>
+            <strong>Error:</strong>
+            <%= error %>
+        </p>
+
+    <% } %>
+
+
+    <!-- Display weather if weather data exists -->
+    <% if (weather) { %>
+
+        <h2>
+            Weather in <%= weather.city %>, <%= weather.country %>
+        </h2>
+
+        <p>
+            <strong>Temperature:</strong>
+            <%= weather.temperature %> °C
+        </p>
+
+        <p>
+            <strong>Feels Like:</strong>
+            <%= weather.feelsLike %> °C
+        </p>
+
+        <p>
+            <strong>Humidity:</strong>
+            <%= weather.humidity %>%
+        </p>
+
+        <p>
+            <strong>Forecast:</strong>
+            <%= weather.forecast %>
+        </p>
+
+    <% } %>
+
+</body>
+
+</html>

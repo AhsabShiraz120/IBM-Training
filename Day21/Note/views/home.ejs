@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Browser tab title -->
+    <title>Note Keeper</title>
+
+</head>
+
+<body>
+
+    <!-- Application Heading -->
+    <h1>Note Keeper</h1>
+
+
+    <!-- Display all notes side by side -->
+    <div style="display: flex;">
+
+        <!--
+            Loop through all notes.
+
+            data comes from:
+
+            res.render("home", {
+                data: notes
+            })
+
+            data = notes array
+        -->
+
+        <% data.forEach(element => { %>
+
+            <!-- =================================== -->
+            <!-- UPDATE NOTE FORM -->
+            <!-- =================================== -->
+
+            <form action="/update" method="post">
+
+                <!-- Hidden Note ID -->
+                <input
+                    type="number"
+                    style="display: none;"
+                    name="noteId"
+                    value="<%= element.noteId %>"
+                >
+
+                <!-- Existing note content -->
+                <textarea
+                    rows="6"
+                    cols="30"
+                    placeholder="Type Here..."
+                    name="noteContent"
+                ><%= element.noteContent %></textarea>
+
+                <br>
+
+                <!-- Update Button -->
+                <button type="submit">
+                    Update
+                </button>
+
+            </form>
+
+
+            <!-- =================================== -->
+            <!-- DELETE NOTE FORM -->
+            <!-- =================================== -->
+
+            <form action="/delete" method="post">
+
+                <!-- Hidden Note ID -->
+                <input
+                    type="number"
+                    style="display: none;"
+                    name="noteId"
+                    value="<%= element.noteId %>"
+                >
+
+                <!-- Delete Button -->
+                <button
+                    type="submit"
+                    style="margin: 0px 4px;"
+                >
+                    &#10005;
+                </button>
+
+            </form>
+
+        <% }) %>
+
+    </div>
+
+
+    <!-- =================================== -->
+    <!-- ADD NOTE SECTION -->
+    <!-- =================================== -->
+
+    <h1>Add Note</h1>
+
+    <form action="/" method="post">
+
+        <!-- Hidden ID -->
+        <input
+            type="number"
+            style="display: none;"
+            name="noteId"
+        >
+
+        <!-- User enters note -->
+        <textarea
+            rows="6"
+            cols="30"
+            placeholder="Type Here..."
+            name="noteContent"
+        ></textarea>
+
+        <br>
+
+        <!-- Add Button -->
+        <button type="submit">
+            Add
+        </button>
+
+    </form>
+
+</body>
+
+</html>

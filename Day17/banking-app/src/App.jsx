@@ -1,27 +1,22 @@
 import { useState } from 'react'
-import './App.css'
-import DashBoard from './Components/DashBoard.jsx'
-function App() {
-  const [count, setCount] = useState(0);
-  const [name, setName] = useState("");
-  function handleClick() {
-    setCount(count + 1);
-  }
+import { BrowserRouter, Routes, Route } from 'react-router-dom'; import './App.css'
+import Home from './pages/Home'
+import About from './pages/About'
+import Account from './pages/Account'
+import Api from './Components/Api'
 
-  const list = [1, 2, 3, 4, 5, 6]
+
+function App() {
   return (
-    <div>
-      <h1>Banking Application</h1>
-      {/* <p>useState</p>
-      <h1>Count: {count}</h1>
-      <button onClick={handleClick}>Click</button>
-      <ul>
-        {list.map((item,index)=><li key={index}>{item}</li>)}
-      </ul>
-      <input type="text" value={name} onChange={(e)=>{setName(e.target.value)}}></input>
-      <h2>{name}</h2> */}
-      <DashBoard data={"PropDrilling practise"}/>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Home />}></Route>
+        <Route path='/About' element={<About />}></Route>
+        <Route path='/Account' element={<Account />}></Route>
+        <Route path='/Api' element={<Api />}></Route>
+      </Routes>
+
+    </BrowserRouter>
   )
 }
 

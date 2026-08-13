@@ -1,0 +1,224 @@
+Task 1:
+Create a common js module in nodejs to do some arithmetic operation.
+9.05 to 9.08
+
+Note: 
+Common Module JS.
+Key features:
+Uses require() to import.
+Uses exports or module.exports to export.
+Each file is wrapped in its own function scope (variables are private).
+Supports caching: once loaded, modules are cached for efficiency.
+File types treated as CommonJS:
+.cjs files
+.js files if package.json has "type": "commonjs" or no type specified.
+
+
+Task 2:
+Create the same task 1 code using ecmascript.
+
+9.09 to 9.12.
+Note:
+ES Modules:
+Key features:
+Uses import and export.
+Supports top-level await.
+Better interoperability with modern tooling.
+File types treated as ES Modules:
+.mjs files
+.js files if package.json has "type": "module".
+Task 3:
+Complete 1 to 5 of home tasks.
+9.13 to 9.23
+
+Home task qn 6
+What is the difference between callbacks, promises, and async/await in Node.js?
+10.34 to 10.38
+
+Task 4:
+Given 2 files app.js and home.ejs
+Can you let me know we are doing in this code.. Give comments for this code in your document.
+
+app.js
+// app.js
+
+
+const express = require('express')
+const bodyParser = require('body-parser')
+const notes = [{
+   noteId: 1,
+   noteContent: "Hey, Prasunamba you can add your important notes here."
+}
+]
+
+
+const app = express()
+
+
+app.set('view engine', 'ejs')
+
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({
+   extended: true
+}))
+
+
+app.get("/", function (req, res) {
+   res.render("home", {
+       data: notes
+   })
+})
+
+
+app.post("/", (req, res) => {
+   const noteContent = req.body.noteContent
+   const noteId = notes.length + 1;
+
+
+   notes.push({
+       noteId: noteId,
+       noteContent: noteContent
+   })
+
+
+   res.render("home", {
+       data: notes
+   })
+})
+
+
+app.post('/update', (req, res) => {
+   var noteId = req.body.noteId;
+   var noteContent = req.body.noteContent;
+
+
+   notes.forEach(note => {
+       if (note.noteId == noteId) {
+           note.noteContent = noteContent;
+       }
+   })
+   res.render("home", {
+       data: notes
+   })
+})
+
+
+app.post('/delete', (req, res) => {
+   var noteId = req.body.noteId;
+
+
+   var j = 0;
+   notes.forEach(note => {
+       j = j + 1;
+       if (note.noteId == noteId) {
+           notes.splice((j - 1), 1)
+       }
+   })
+
+
+   res.render("home", {
+       data: notes
+   })
+})
+
+
+app.listen(3000, (req, res) => {
+   console.log("App is running on port 3000")
+})
+
+
+home.ejs
+
+<!DOCTYPE html>
+<html>
+
+
+<head>
+   <title>Note Keeper</title>
+</head>
+
+
+<body>
+   <h1>Note Keeper</h1>
+
+
+   <div style="display: flex;">
+
+
+       <% data.forEach(element=> { %>
+
+
+           <form action="/update" method="post">
+               <input type="number" style="display: none;"
+                      name="noteId" value="<%= element.noteId %>">
+               <textarea type="text" rows="6" cols="30"
+                         placeholder="Type Here..." name="noteContent"
+                   value="<%= element.noteContent %>">
+                     <%= element.noteContent %></textarea>
+               <br>
+               <button type="submit">Update</button>
+           </form>
+
+
+           <form action="/delete" method="post">
+               <input type="number" style="display: none;"
+                      name="noteId" value="<%= element.noteId %>">
+               <button type="submit"
+                       style="margin: 0px 4px;">&#10005</button>
+           </form>
+           <% }) %>
+   </div>
+
+
+   <h1>Add Note</h1>
+   <form action="/" method="post">
+       <input type="number" style="display: none;"
+              name="noteId">
+       <textarea type="text" rows="6" cols="30"
+                 placeholder="Type Here..."
+                 name="noteContent"></textarea>
+       <br>
+       <button type="submit">Add</button>
+   </form>
+</body>
+
+
+</html>
+
+Expected output:
+
+
+
+Task 5:
+Import all the required modules like express…
+Initialize the express app
+Create a async function for getting weather.
+Use await Fetch for `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${process.env.WEATHER_KEY}&units=metric`
+		And assign to response.	
+Now convert response to json..
+Then return weather info like city , forecast. Temp…etc..
+Iff any error catch it in catch block 
+Next call the web server route.
+Like sample 
+app.get('/weather', async (req, res) => {
+   const city = req.query.city || "Bengaluru"; // default city
+   const weatherData = await getWeather(city); // async call
+   res.json(weatherData); // send JSON response
+});
+
+Finally start the server.
+
+
+Task 6:
+What is Mongoose? What are the key features?why do we use ?
+MMongoose is an ODM library for Node.js and MongoDB. It is used to define schemas, create models, validate data, establish database connections, and perform CRUD operations easily.
+
+Task 7:
+Is this statement true or false?
+Mongoose acts as a bridge between Node.js and MongoDB, giving you a structured way to manage your data. 
+
+True. Mongoose acts as a bridge between Node.js and MongoDB and provides schemas, models, validation, and convenient methods for managing MongoDB data.
+
+
+
