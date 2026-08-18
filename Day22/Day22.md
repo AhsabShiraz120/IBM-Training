@@ -1,3 +1,11 @@
+###### **Brownfield modernization** 
+
+###### 
+
+
+
+###### 
+
 ###### **Task 1:What are Stereotype Annotations?**
 
 ###### 
@@ -1963,170 +1971,6 @@ Without proper documentation:
 In simple words:
 
 Outdated or missing documentation causes confusion, integration problems and bugs.
-
-
-
-
-
-QUICK REVISION
-
-==============
-
-
-
-Model
-
-\-> Transfers data from Controller to View.
-
-
-
-@ModelAttribute
-
-\-> Binds form data to Java objects.
-
-
-
-@RequestParam
-
-\-> Gets data from query parameters.
-
-
-
-@PathVariable
-
-\-> Gets data from URL path.
-
-
-
-MVC + ORM Flow
-
-\-> Controller -> Service -> Repository -> JPA/Hibernate -> Database
-
-
-
-@Transactional
-
-\-> Manages transaction, commit and rollback.
-
-
-
-AOP
-
-\-> Handles cross-cutting concerns.
-
-
-
-@Before
-
-\-> Runs before method.
-
-
-
-@After
-
-\-> Runs after method.
-
-
-
-@Around
-
-\-> Runs around method execution.
-
-
-
-RestTemplate
-
-\-> Traditional blocking REST client.
-
-
-
-WebClient
-
-\-> Modern non-blocking/reactive REST client.
-
-
-
-Profiles
-
-\-> Different configurations for dev, test and prod.
-
-
-
-Logging
-
-\-> Helps monitoring, debugging and error investigation.
-
-
-
-Spring Batch
-
-\-> Large-scale data processing.
-
-
-
-Chunk Processing
-
-\-> Processes large data in smaller groups.
-
-
-
-MockMvc
-
-\-> Tests Spring MVC without a real web server.
-
-
-
-JMS
-
-\-> Reliable asynchronous messaging.
-
-
-
-Point-to-Point
-
-\-> One consumer.
-
-
-
-Publish-Subscribe
-
-\-> Multiple subscribers.
-
-
-
-Swagger/OpenAPI
-
-\-> API documentation and API contract.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
