@@ -1,0 +1,5 @@
+com\example\rabbitmqdemo\service\OrderProducer.class
+com\example\rabbitmqdemo\service\OrderConsumer.class
+com\example\rabbitmqdemo\controller\OrderController.class
+com\example\rabbitmqdemo\RabbitmqdemoApplication.class
+com\example\rabbitmqdemo\config\RabbitConfig.class

@@ -1,0 +1,482 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Event-Driven Microservices — Full Explainer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.7; color: #1f2328;
+    background: #fff; padding: 32px 16px 56px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+
+  /* ── header ── */
+  .hero { border-left: 4px solid #3b82d4; padding: 14px 18px; background: #f0f6ff; border-radius: 0 8px 8px 0; margin-bottom: 32px; }
+  .hero h1 { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+  .hero p  { color: #57606a; font-size: 13px; }
+
+  h2 {
+    font-size: 15px; font-weight: 700;
+    margin: 32px 0 12px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #e5e7eb;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .num {
+    background: #3b82d4; color: #fff;
+    border-radius: 50%; width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  h3 { font-size: 13px; font-weight: 700; margin: 16px 0 6px; }
+  p  { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+
+  code {
+    font-family: "Consolas","Courier New",monospace;
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 3px; padding: 1px 5px; font-size: 12px;
+  }
+  pre {
+    background: #f7f8fa; border: 1px solid #e5e7eb;
+    border-radius: 6px; padding: 12px 14px;
+    font-size: 12px; font-family: "Consolas","Courier New",monospace;
+    line-height: 1.55; overflow-x: auto; margin-bottom: 12px;
+  }
+  .comment { color: #57606a; }
+
+  /* ── cards ── */
+  .card {
+    border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; margin-bottom: 12px; background: #fafbfc;
+  }
+  .card.blue   { border-left: 4px solid #3b82d4; background: #f0f6ff; }
+  .card.green  { border-left: 4px solid #1a7f4b; background: #f0faf4; }
+  .card.orange { border-left: 4px solid #d97706; background: #fffbf0; }
+  .card.purple { border-left: 4px solid #7c3aed; background: #f7f0ff; }
+  .card.red    { border-left: 4px solid #dc2626; background: #fff5f5; }
+
+  /* ── flow diagram ── */
+  .flow {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 6px; background: #f7f8fa;
+    border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 16px 18px; margin-bottom: 14px; font-size: 13px;
+  }
+  .box {
+    background: #fff; border: 1.5px solid #c7d6f7;
+    border-radius: 6px; padding: 8px 14px;
+    font-weight: 600; color: #3b5bdb; text-align: center; line-height: 1.3;
+  }
+  .box small { display: block; font-weight: 400; color: #57606a; font-size: 11px; margin-top: 2px; }
+  .box.green  { border-color: #b2dfcc; color: #1a7f4b; }
+  .box.orange { border-color: #f9d9a7; color: #a85a00; }
+  .box.gray   { border-color: #d0d7de; color: #57606a; }
+  .arrow { color: #57606a; font-size: 18px; font-weight: 300; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
+  th { background: #f7f8fa; border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; font-weight: 600; }
+  td { border: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  .badge {
+    display: inline-block; border-radius: 4px;
+    padding: 1px 7px; font-size: 11px; font-weight: 700;
+    margin-right: 4px;
+  }
+  .badge.blue   { background: #e8f0fe; color: #1a56db; }
+  .badge.green  { background: #e6f4ea; color: #1a7f4b; }
+  .badge.orange { background: #fff3e0; color: #a85a00; }
+  .badge.purple { background: #f3e8ff; color: #6d28d9; }
+  .badge.red    { background: #fee2e2; color: #b91c1c; }
+
+  .step-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .step-num {
+    background: #3b82d4; color: #fff; border-radius: 50%;
+    width: 26px; height: 26px; min-width: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+
+  .highlight-box {
+    background: #fffbf0; border: 1px solid #f9d9a7;
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .footer {
+    margin-top: 48px; padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>Event-Driven Microservices — How It All Works</h1>
+    <p>A plain-English walkthrough you can use to explain this project to anyone.</p>
+  </div>
+
+  
+  <h2><span class="num">1</span> The Real-World Problem This Solves</h2>
+
+  <p>Imagine you are building a <strong>banking app</strong>. When a user transfers money:</p>
+  <ol>
+    <li>The transaction must be recorded</li>
+    <li>The account balance must be updated</li>
+    <li>A notification must be sent</li>
+    <li>A fraud check must run</li>
+  </ol>
+
+  <p>The <strong>old (bad) way</strong> — one service calls all the others directly:</p>
+  <div class="flow">
+    <div class="box gray">Transaction<br />Service<small>does everything</small></div>
+    <span class="arrow">→</span>
+    <div class="box gray">Account<br />Service<small>HTTP call</small></div>
+    <span class="arrow">→</span>
+    <div class="box gray">Notification<br />Service<small>HTTP call</small></div>
+    <span class="arrow">→</span>
+    <div class="box gray">Fraud<br />Service<small>HTTP call</small></div>
+  </div>
+
+  <div class="card red">
+    <h3>Problems with this approach</h3>
+    <ul>
+      <li>If Account Service is down → the whole transaction fails</li>
+      <li>Transaction Service must wait for every reply before it can respond to the user</li>
+      <li>All services are <strong>tightly coupled</strong> — change one, break others</li>
+      <li>You can't scale one service without knowing all its callers</li>
+    </ul>
+  </div>
+
+  <p>The <strong>new (good) way</strong> — event-driven. Transaction Service just shouts <em>"a transaction happened!"</em> and walks away. Everyone else reacts in their own time.</p>
+
+  <div class="flow">
+    <div class="box">Transaction<br />Service<small>just publishes</small></div>
+    <span class="arrow">→</span>
+    <div class="box orange">Message<br />Broker<small>Kafka / RabbitMQ</small></div>
+    <span class="arrow">→</span>
+    <div class="box green">Account Service<br />Notification Service<br />Fraud Service<small>react independently</small></div>
+  </div>
+
+  <div class="card green">
+    <h3>Why this is better</h3>
+    <ul>
+      <li>Transaction Service responds immediately — user sees fast response</li>
+      <li>If Account Service is down, the message waits in the broker and is processed when it comes back</li>
+      <li>Services are <strong>loosely coupled</strong> — add a new consumer without touching the producer</li>
+      <li>Each service scales independently</li>
+    </ul>
+  </div>
+
+  
+  <h2><span class="num">2</span> What Our Project Does — Big Picture</h2>
+
+  <div class="flow">
+    <div class="box gray">curl / Postman<small>sends HTTP POST</small></div>
+    <span class="arrow">→</span>
+    <div class="box">transaction-service<small>port 8080 · Producer</small></div>
+    <span class="arrow">→ Kafka topic</span>
+    <div class="box green">account-service<small>port 8081 · Consumer</small></div>
+  </div>
+  <div class="flow">
+    <div class="box gray">curl / Postman<small>sends HTTP POST</small></div>
+    <span class="arrow">→</span>
+    <div class="box">transaction-service<small>port 8080 · Producer</small></div>
+    <span class="arrow">→ RabbitMQ queue</span>
+    <div class="box green">account-service<small>port 8081 · Consumer</small></div>
+  </div>
+
+  <p>We deliberately used <strong>both Kafka and RabbitMQ</strong> to show two different broker styles in one project. In production you would pick one.</p>
+
+  
+  <h2><span class="num">3</span> Step-by-Step: What Happens When You Run the curl Command</h2>
+
+  <pre>curl -X POST http://localhost:8080/transaction \
+  -H "Content-Type: application/json" \
+  -d '{"id":1,"userId":101,"amount":500}'</pre>
+
+  <div class="step-row">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>HTTP request arrives at transaction-service</strong><br />
+      Spring Boot's <code>@RestController</code> receives the JSON body and deserialises it into a <code>Transaction</code> object with <code>id=1, userId=101, amount=500</code>.
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Event published to Kafka</strong><br />
+      <code>kafkaTemplate.send("transactions", "101", tx.toString())</code><br />
+      The message is written to the <code>transactions</code> topic. The key is <code>userId=101</code>. Kafka immediately acknowledges. Transaction Service returns a response to the user right away — it does <strong>not wait</strong> for account-service.
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Kafka stores the message in a partition</strong><br />
+      Because the key is <code>userId</code>, all transactions from user 101 always land in the <strong>same partition</strong>. This guarantees they are processed <strong>in order</strong> for that user.
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <strong>account-service pulls the message from Kafka</strong><br />
+      The <code>@KafkaListener</code> in account-service is always running in the background. It pulls the message from the topic and calls <code>consume(message)</code>. This happens <em>independently</em> — even if it takes 5 seconds.
+    </div>
+  </div>
+
+  <div class="step-row">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <strong>Consumer logs the event (Notification Pattern)</strong><br />
+      <code>log.info("Received Kafka event: {}", message)</code><br />
+      This is the simplest event-driven pattern — just react to a notification that something happened.
+    </div>
+  </div>
+
+  <p>The <strong>same flow</strong> happens for RabbitMQ when you hit <code>/transaction/rabbit</code>, except the broker routes the message through an exchange before it reaches the queue.</p>
+
+  
+  <h2><span class="num">4</span> Kafka — Topics, Partitions &amp; Consumer Groups Explained Simply</h2>
+
+  <div class="card blue">
+    <h3>Analogy: Kafka is like a newspaper printing press</h3>
+    <p>The press (producer) prints newspapers (events) and sends them to a distribution centre (topic). Subscribers (consumers) pick up their copy. The press doesn't care who reads it or when — it just keeps printing.</p>
+  </div>
+
+  <table>
+    <tr><th>Kafka Concept</th><th>Simple Meaning</th><th>Our Project</th></tr>
+    <tr>
+      <td><strong>Topic</strong></td>
+      <td>A named channel — like a folder where all related events go</td>
+      <td><code>transactions</code> topic</td>
+    </tr>
+    <tr>
+      <td><strong>Partition</strong></td>
+      <td>A topic is split into lanes. More lanes = more parallel consumers. Messages with the same key always go to the same lane</td>
+      <td>Key = <code>userId</code> → all events for user 101 in one lane, in order</td>
+    </tr>
+    <tr>
+      <td><strong>Consumer Group</strong></td>
+      <td>A team of consumers sharing the work. Each partition is handled by exactly one member of the team</td>
+      <td><code>groupId = "account-service"</code> — run 3 instances, work is split automatically</td>
+    </tr>
+    <tr>
+      <td><strong>Offset</strong></td>
+      <td>A bookmark. Kafka remembers where each consumer group last read up to, so no message is missed or double-read</td>
+      <td><code>auto-offset-reset=earliest</code> → start from the beginning if new</td>
+    </tr>
+    <tr>
+      <td><strong>Retention</strong></td>
+      <td>Messages stay on disk even after consumption (default 7 days). You can replay them later</td>
+      <td>Great for audit logs and debugging</td>
+    </tr>
+  </table>
+
+  
+  <h2><span class="num">5</span> RabbitMQ — Exchanges, Queues &amp; Bindings Explained Simply</h2>
+
+  <div class="card orange">
+    <h3>Analogy: RabbitMQ is like a postal sorting office</h3>
+    <p>You drop a parcel (message) at the post office (exchange). The sorting office reads the address label (routing key) and puts it in the right post box (queue). The recipient (consumer) empties their post box when ready.</p>
+  </div>
+
+  <div class="flow">
+    <div class="box">Producer<small>sends to exchange</small></div>
+    <span class="arrow">→</span>
+    <div class="box orange">Exchange<br /><small>"transaction-exchange"<br />DirectExchange</small></div>
+    <span class="arrow">→ routing key<br />"transaction.key"</span>
+    <div class="box orange">Queue<br /><small>"transaction-queue"<br />durable=true</small></div>
+    <span class="arrow">→</span>
+    <div class="box green">Consumer<small>@RabbitListener</small></div>
+  </div>
+
+  <table>
+    <tr><th>RabbitMQ Concept</th><th>Simple Meaning</th><th>Our Project</th></tr>
+    <tr>
+      <td><strong>Exchange</strong></td>
+      <td>Receives message from producer and decides where to send it</td>
+      <td><code>transaction-exchange</code> (Direct type — exact key match)</td>
+    </tr>
+    <tr>
+      <td><strong>Queue</strong></td>
+      <td>A buffer that holds messages until a consumer picks them up. <code>durable=true</code> means it survives broker restart</td>
+      <td><code>transaction-queue</code></td>
+    </tr>
+    <tr>
+      <td><strong>Binding</strong></td>
+      <td>A rule connecting exchange → queue via a routing key</td>
+      <td>Key <code>"transaction.key"</code> routes to <code>transaction-queue</code></td>
+    </tr>
+    <tr>
+      <td><strong>Jackson2JsonMessageConverter</strong></td>
+      <td>Automatically converts Java object ↔ JSON so you send/receive <code>Transaction</code> objects, not raw bytes</td>
+      <td>Configured in <code>RabbitConfig.java</code> for both services</td>
+    </tr>
+  </table>
+
+  
+  <h2><span class="num">6</span> Three Event-Driven Patterns in Our Code</h2>
+
+  <div class="card blue">
+    <h3><span class="badge blue">Pattern 1</span> Notification Pattern</h3>
+    <p><strong>What it is:</strong> The consumer only reacts to the fact that something happened. It does not use the data in the event to change anything.</p>
+    <p><strong>Where in our code:</strong> Kafka consumer in account-service.</p>
+    <pre>@KafkaListener(topics = "transactions", groupId = "account-service")
+public void consume(String message) {
+    log.info("Received Kafka event: {}", message);
+    <span class="comment">// just logs — a pure notification</span>
+}</pre>
+    <p><strong>Real-world use:</strong> Sending an email alert, triggering a dashboard refresh, writing an audit log.</p>
+  </div>
+
+  <div class="card green">
+    <h3><span class="badge green">Pattern 2</span> Event-Carried State Transfer</h3>
+    <p><strong>What it is:</strong> The event itself contains ALL the data the consumer needs to act — no need to call back to the producer for more info. This makes consumers fully independent.</p>
+    <p><strong>Where in our code:</strong> RabbitMQ consumer updates the balance directly from the event object.</p>
+    <pre>@RabbitListener(queues = "transaction-queue")
+public void receive(Transaction tx) {
+    <span class="comment">// tx carries id, userId, amount — everything we need</span>
+    balance -= tx.getAmount();  <span class="comment">// no extra HTTP call needed</span>
+    log.info("newBalance={}", balance);
+}</pre>
+    <p><strong>Real-world use:</strong> Account balance updates, inventory adjustments, order fulfilment.</p>
+  </div>
+
+  <div class="card purple">
+    <h3><span class="badge purple">Pattern 3</span> Saga Pattern (basics)</h3>
+    <p><strong>What it is:</strong> A long business process is split into steps, each handled by a different service. If one step fails, a <em>compensating action</em> undoes the previous steps.</p>
+    <p><strong>Example chain:</strong></p>
+    <div class="flow" style="font-size:12px">
+      <div class="box" style="font-size:12px">Transaction<br />Created ✓</div>
+      <span class="arrow">→ event →</span>
+      <div class="box" style="font-size:12px">Payment<br />Deducted ✓</div>
+      <span class="arrow">→ event →</span>
+      <div class="box" style="font-size:12px">Notification<br />Sent ✓</div>
+    </div>
+    <div class="flow" style="font-size:12px">
+      <div class="box" style="font-size:12px">Transaction<br />Created ✓</div>
+      <span class="arrow">→ event →</span>
+      <div class="box" style="font-size:12px">Payment<br />FAILED ✗</div>
+      <span class="arrow">→ compensate →</span>
+      <div class="box red" style="font-size:12px;border-color:#fca5a5;color:#b91c1c">Refund<br />Transaction</div>
+    </div>
+    <p><strong>Our idempotency check is the foundational guard for Saga:</strong> it prevents a compensating action from being applied twice.</p>
+  </div>
+
+  
+  <h2><span class="num">7</span> Idempotency — Why It Matters</h2>
+
+  <div class="highlight-box">
+    <strong>The problem:</strong> In distributed systems, networks are unreliable. A message can be delivered <strong>more than once</strong> due to retries, broker restarts, or consumer crashes. Without idempotency, a ₹500 deduction could run twice — becoming ₹1000 deducted.
+  </div>
+
+  <div class="card orange">
+    <h3>Analogy: UPI payment confirmation</h3>
+    <p>You tap "Pay ₹500". The app freezes. You tap again. Both requests reach the bank. Without idempotency, ₹1000 is deducted. With idempotency, the bank recognises the duplicate transaction ID and ignores the second one.</p>
+  </div>
+
+  <p><strong>Our implementation in <code>TransactionRabbitConsumer.java</code>:</strong></p>
+  <pre>private final Set&lt;Long&gt; processedTransactions =
+        Collections.synchronizedSet(new HashSet&lt;&gt;());
+
+public void receive(Transaction tx) {
+    if (processedTransactions.contains(tx.getId())) {
+        log.warn("Duplicate transaction ignored: id={}", tx.getId());
+        return;                          <span class="comment">// stop — already handled</span>
+    }
+    balance -= tx.getAmount();           <span class="comment">// runs exactly once</span>
+    processedTransactions.add(tx.getId());
+}</pre>
+
+  <table>
+    <tr><th>Request</th><th>id</th><th>What happens</th></tr>
+    <tr><td>First call</td><td>2</td><td>id not in Set → deduct ₹200, add id to Set. Balance = 800</td></tr>
+    <tr><td>Second call (same id)</td><td>2</td><td>id already in Set → skip. Balance stays 800 ✅</td></tr>
+    <tr><td>New transaction</td><td>3</td><td>id not in Set → deduct ₹100. Balance = 700</td></tr>
+  </table>
+
+  <p><strong>Production note:</strong> The <code>HashSet</code> is in memory — it resets on restart. In production you would store processed IDs in <strong>Redis</strong> or a database table.</p>
+
+  
+  <h2><span class="num">8</span> Kafka vs. RabbitMQ — When to Use Which</h2>
+
+  <table>
+    <tr><th></th><th>Kafka</th><th>RabbitMQ</th></tr>
+    <tr><td><strong>Model</strong></td><td>Pull — consumer reads at its own pace</td><td>Push — broker delivers to consumer</td></tr>
+    <tr><td><strong>Message storage</strong></td><td>Keeps messages on disk for days/weeks — replayable</td><td>Message gone after consumer acknowledges</td></tr>
+    <tr><td><strong>Throughput</strong></td><td>Millions of messages/sec — built for scale</td><td>Thousands/sec — optimised for routing logic</td></tr>
+    <tr><td><strong>Routing</strong></td><td>By topic + partition key</td><td>By exchange type + routing key (very flexible)</td></tr>
+    <tr><td><strong>Best for</strong></td><td>Event logs, analytics, audit trails, stream processing</td><td>Task queues, RPC, complex routing, work distribution</td></tr>
+    <tr><td><strong>Real-world users</strong></td><td>LinkedIn, Uber, Netflix</td><td>Instagram, Reddit, VMware</td></tr>
+  </table>
+
+  
+  <h2><span class="num">9</span> Why Docker Compose?</h2>
+
+  <p>
+    Kafka and RabbitMQ are complex pieces of infrastructure. Installing them manually
+    on Windows involves downloading binaries, setting environment variables, and managing
+    processes. With Docker Compose, one command starts everything:
+  </p>
+  <pre>docker-compose up -d   <span class="comment"># starts Kafka + RabbitMQ in isolated containers</span></pre>
+
+  <div class="card green">
+    <h3>KRaft Mode (no Zookeeper)</h3>
+    <p>
+      Older Kafka versions needed a separate service called <strong>Zookeeper</strong> to manage the cluster.
+      Kafka 3.3+ introduced <strong>KRaft mode</strong> — Kafka manages itself internally.
+      Our <code>docker-compose.yml</code> uses this: only one container needed for Kafka,
+      configured with <code>KAFKA_PROCESS_ROLES: broker,controller</code>.
+    </p>
+  </div>
+
+  
+  <h2><span class="num">10</span> How Every File Fits Together</h2>
+
+  <table>
+    <tr><th>File</th><th>What it does</th></tr>
+    <tr><td><code>docker-compose.yml</code></td><td>Starts Kafka (port 9092) and RabbitMQ (port 5672 + UI 15672)</td></tr>
+    <tr><td><code>TransactionController.java</code></td><td>REST endpoint. Receives HTTP POST, publishes to Kafka and RabbitMQ</td></tr>
+    <tr><td><code>Transaction.java</code></td><td>The data model — id, userId, amount. Implements Serializable for RabbitMQ transport</td></tr>
+    <tr><td><code>RabbitConfig.java</code> (both services)</td><td>Declares exchange, queue, binding, and JSON converter as Spring beans</td></tr>
+    <tr><td><code>TransactionKafkaConsumer.java</code></td><td>Listens on Kafka topic — Notification pattern</td></tr>
+    <tr><td><code>TransactionRabbitConsumer.java</code></td><td>Listens on RabbitMQ queue — Event-Carried State Transfer + Idempotency</td></tr>
+    <tr><td><code>application.properties</code> (tx-service)</td><td>Port 8080, Kafka bootstrap server, RabbitMQ credentials</td></tr>
+    <tr><td><code>application.properties</code> (acct-service)</td><td>Port 8081, Kafka consumer group, deserializers, RabbitMQ credentials</td></tr>
+  </table>
+
+  
+  <h2><span class="num">11</span> The One-Line Summary</h2>
+
+  <div class="card blue">
+    <p style="font-size:15px;font-weight:600;margin:0">
+      Event-driven architecture lets services communicate through a broker instead of calling each other directly —
+      making each service faster, more resilient, and independently scalable.
+    </p>
+  </div>
+
+  <ul>
+    <li><strong>Kafka</strong> = high-throughput event log with ordered, replayable messages</li>
+    <li><strong>RabbitMQ</strong> = flexible message routing with exchanges, queues, and bindings</li>
+    <li><strong>Notification pattern</strong> = react to an event without using its data</li>
+    <li><strong>Event-Carried State Transfer</strong> = the event carries all data needed to act</li>
+    <li><strong>Idempotency</strong> = process each unique event exactly once, no matter how many times it arrives</li>
+    <li><strong>Saga pattern</strong> = chain steps across services with compensating rollback actions</li>
+  </ul>
+
+  <div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>

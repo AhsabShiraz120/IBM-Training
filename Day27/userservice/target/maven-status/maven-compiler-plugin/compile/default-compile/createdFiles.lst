@@ -1,0 +1,5 @@
+com\Microservices\userservice\service\UserService.class
+com\Microservices\userservice\repository\UserRepository.class
+com\Microservices\userservice\controller\UserController.class
+com\Microservices\userservice\UserserviceApplication.class
+com\Microservices\userservice\model\User.class

@@ -1,0 +1,279 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Banking Microservices – Project Summary</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.6;
+    background: #ffffff; color: #1f2328;
+    padding: 32px 16px 48px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 28px; }
+
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase;
+       letter-spacing: .06em; color: #57606a; margin: 28px 0 10px; }
+
+  /* Status badges */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px;
+           font-size: 11px; font-weight: 700; margin-left: 8px; }
+  .pass { background: #dcfce7; color: #166534; }
+
+  /* Architecture */
+  .arch {
+    background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 20px 24px; margin-bottom: 24px;
+  }
+  .arch-flow {
+    display: flex; align-items: stretch; justify-content: center;
+    gap: 0; flex-wrap: wrap;
+  }
+  .a-box {
+    background: #fff; border: 1.5px solid #e5e7eb; border-radius: 6px;
+    padding: 8px 16px; font-size: 12px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-width: 120px; text-align: center;
+  }
+  .a-box.client  { border-color: #57606a; color: #57606a; }
+  .a-box.gw      { border-color: #3b82d4; color: #3b82d4; }
+  .a-box.account { border-color: #7c5cd8; color: #7c5cd8; }
+  .a-box.txn     { border-color: #d97706; color: #d97706; }
+  .a-box .port   { font-size: 11px; font-weight: 400; color: #57606a; margin-top: 2px; }
+  .arrow-col {
+    display: flex; align-items: center; padding: 0 6px;
+    font-size: 18px; color: #57606a;
+  }
+  .arrow-vert {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 8px; padding: 0 16px;
+  }
+
+  /* File tree */
+  .tree {
+    background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 6px;
+    padding: 14px 18px; font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px; line-height: 2;
+  }
+  .dir  { color: #3b82d4; font-weight: 700; }
+  .file { color: #1f2328; }
+  .ann  { color: #57606a; font-style: italic; }
+  .new  { color: #166534; font-weight: 700; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 4px; }
+  th { background: #f7f8fa; text-align: left; padding: 8px 12px;
+       border-bottom: 2px solid #e5e7eb; font-weight: 700;
+       font-size: 11px; color: #57606a; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: 8px 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code { background: #f7f8fa; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  .tag {
+    display: inline-block; padding: 1px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag.blue   { background: #dbeafe; color: #1e40af; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+  .tag.green  { background: #dcfce7; color: #166534; }
+  .tag.orange { background: #ffedd5; color: #9a3412; }
+
+  /* Build results */
+  .build-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .build-card {
+    flex: 1; min-width: 160px;
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 6px; padding: 10px 14px;
+  }
+  .build-card .mod  { font-weight: 700; font-size: 13px; color: #166534; }
+  .build-card .info { font-size: 11px; color: #57606a; margin-top: 2px; }
+
+  /* Run commands */
+  .cmd { background: #1f2328; color: #f0f6ff; border-radius: 6px;
+         padding: 10px 16px; font-family: "Consolas", monospace;
+         font-size: 12px; line-height: 1.8; margin-top: 8px; }
+  .cmd .prompt { color: #7c5cd8; }
+  .cmd .comment { color: #57606a; }
+
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb;
+           text-align: center; font-size: 12px; color: #57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Banking Microservices <span class="badge pass">BUILD SUCCESS ✓</span></h1>
+  <p class="subtitle">Spring Boot 3.4.5 · Spring Cloud 2024.0.1 · Multi-Module Maven · Day28</p>
+
+  
+  <h2>Architecture &amp; Request Flow</h2>
+  <div class="arch">
+    <div class="arch-flow">
+      <div class="a-box client">Client<div class="port">browser / curl</div></div>
+      <div class="arrow-col">→</div>
+      <div class="a-box gw">Gateway Service<div class="port">:8080</div></div>
+      <div class="arrow-vert">
+        <div style="display:flex;align-items:center;gap:4px">
+          <span style="color:#e5e7eb">→</span>
+          <div class="a-box account">Account Service<div class="port">:8082</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <span style="color:#e5e7eb">→</span>
+          <div class="a-box txn">Transaction Service<div class="port">:8083</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#57606a;text-align:center;margin-top:12px">
+      Every request hits the gateway → JWT auth check → routed to the correct service → response returned
+    </p>
+  </div>
+
+  
+  <h2>Project Structure</h2>
+  <div class="tree">
+<span class="new">banking-microservices/</span><br />
+├── <span class="file">pom.xml</span> <span class="ann">← parent POM, declares all 3 modules</span><br />
+├── <span class="dir">account-service/</span><br />
+│   ├── <span class="file">pom.xml</span><br />
+│   └── <span class="dir">src/main/java/com/example/account/</span><br />
+│       ├── <span class="new">AccountApplication.java</span> <span class="ann">← @SpringBootApplication, port 8082</span><br />
+│       └── <span class="dir">controller/</span><br />
+│           └── <span class="new">AccountController.java</span> <span class="ann">← GET /account/{id}/balance, GET /account/{id}</span><br />
+├── <span class="dir">transaction-service/</span><br />
+│   ├── <span class="file">pom.xml</span><br />
+│   └── <span class="dir">src/main/java/com/example/transaction/</span><br />
+│       ├── <span class="new">TransactionApplication.java</span> <span class="ann">← @SpringBootApplication, port 8083</span><br />
+│       └── <span class="dir">controller/</span><br />
+│           └── <span class="new">TransactionController.java</span> <span class="ann">← GET /transaction/{id}, GET /transaction/{id}/latest</span><br />
+└── <span class="dir">gateway-service/</span><br />
+    ├── <span class="file">pom.xml</span><br />
+    └── <span class="dir">src/main/java/com/example/gateway/</span><br />
+        ├── <span class="new">GatewayApplication.java</span> <span class="ann">← @SpringBootApplication, port 8080</span><br />
+        ├── <span class="dir">config/</span><br />
+        │   └── <span class="new">RouteConfig.java</span> <span class="ann">← RouteLocator: account_route + transaction_route</span><br />
+        ├── <span class="dir">filter/</span><br />
+        │   └── <span class="new">JwtAuthFilter.java</span> <span class="ann">← GlobalFilter: JWT validation gatekeeper</span><br />
+        └── <span class="dir">controller/</span><br />
+            └── <span class="new">FallbackController.java</span> <span class="ann">← /fallback/transaction + /fallback/account</span>
+  </div>
+
+  
+  <h2>REST Endpoints</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Path (via Gateway :8080)</th><th>Service</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/account/{id}</code></td><td><span class="tag purple">account</span></td><td>Account summary (type, holder, status, balance)</td></tr>
+      <tr><td>GET</td><td><code>/account/{id}/balance</code></td><td><span class="tag purple">account</span></td><td>Account balance + currency</td></tr>
+      <tr><td>GET</td><td><code>/transaction/{id}</code></td><td><span class="tag orange">transaction</span></td><td>All transactions for account</td></tr>
+      <tr><td>GET</td><td><code>/transaction/{id}/latest</code></td><td><span class="tag orange">transaction</span></td><td>Most recent transaction</td></tr>
+      <tr><td>GET</td><td><code>/fallback/transaction</code></td><td><span class="tag blue">gateway</span></td><td>503 fallback when transactionCB is OPEN</td></tr>
+      <tr><td>GET</td><td><code>/fallback/account</code></td><td><span class="tag blue">gateway</span></td><td>503 fallback when accountCB is OPEN</td></tr>
+      <tr><td>GET</td><td><code>/actuator/health</code></td><td><span class="tag blue">gateway</span></td><td>Health check (no JWT required)</td></tr>
+    </tbody>
+  </table>
+
+  
+  <h2>Gateway Capabilities</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Class</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>JWT Authentication</strong></td>
+        <td><code>JwtAuthFilter</code></td>
+        <td>GlobalFilter · validates Bearer token · injects X-Auth-User · bypasses /actuator &amp; /fallback</td>
+      </tr>
+      <tr>
+        <td><strong>Request Routing</strong></td>
+        <td><code>RouteConfig</code></td>
+        <td>/account/** → :8082 · /transaction/** → :8083 · adds X-Gateway-Source header</td>
+      </tr>
+      <tr>
+        <td><strong>Circuit Breaker</strong></td>
+        <td><code>application.yml</code></td>
+        <td>Resilience4j transactionCB · 50% failure rate · 10s open wait · fallback to /fallback/transaction</td>
+      </tr>
+      <tr>
+        <td><strong>CORS</strong></td>
+        <td><code>application.yml</code></td>
+        <td>Allowed origins: localhost:3000 / 4200 · all standard methods · preflight handled</td>
+      </tr>
+      <tr>
+        <td><strong>Security Headers</strong></td>
+        <td><code>application.yml</code></td>
+        <td>X-Content-Type-Options: nosniff · X-Frame-Options: DENY on every response</td>
+      </tr>
+      <tr>
+        <td><strong>Timeout Control</strong></td>
+        <td><code>application.yml</code></td>
+        <td>Connect: 3 s · Response: 10 s</td>
+      </tr>
+      <tr>
+        <td><strong>Metrics</strong></td>
+        <td><code>application.yml</code></td>
+        <td>Actuator + Prometheus scrape endpoint at /actuator/prometheus</td>
+      </tr>
+    </tbody>
+  </table>
+
+  
+  <h2>Build Results</h2>
+  <div class="build-row">
+    <div class="build-card">
+      <div class="mod">account-service ✓</div>
+      <div class="info">Tests run: 1 · Failures: 0 · Errors: 0</div>
+    </div>
+    <div class="build-card">
+      <div class="mod">transaction-service ✓</div>
+      <div class="info">Tests run: 1 · Failures: 0 · Errors: 0</div>
+    </div>
+    <div class="build-card">
+      <div class="mod">gateway-service ✓</div>
+      <div class="info">Tests run: 1 · Failures: 0 · Errors: 0</div>
+    </div>
+  </div>
+
+  
+  <h2>Starting the Services (Step 08)</h2>
+  <div class="cmd">
+<span class="comment"># Terminal 1 – Account Service (port 8082)</span><br />
+<span class="prompt">$</span> cd banking-microservices/account-service<br />
+<span class="prompt">$</span> mvn spring-boot:run<br />
+<br />
+<span class="comment"># Terminal 2 – Transaction Service (port 8083)</span><br />
+<span class="prompt">$</span> cd banking-microservices/transaction-service<br />
+<span class="prompt">$</span> mvn spring-boot:run<br />
+<br />
+<span class="comment"># Terminal 3 – Gateway Service (port 8080)</span><br />
+<span class="prompt">$</span> $env:JWT_SECRET = "dGhpcy1pcy1hLTMyLWNoYXItc2VjcmV0LWtleS1mb3ItZGV2"<br />
+<span class="prompt">$</span> cd banking-microservices/gateway-service<br />
+<span class="prompt">$</span> mvn spring-boot:run
+  </div>
+
+  
+  <h2>Testing (Step 09)</h2>
+  <div class="cmd">
+<span class="comment"># Get account balance via gateway (JWT required)</span><br />
+<span class="prompt">$</span> curl -H "Authorization: Bearer &lt;token&gt;" http://localhost:8080/account/1/balance<br />
+<br />
+<span class="comment"># Get transactions via gateway</span><br />
+<span class="prompt">$</span> curl -H "Authorization: Bearer &lt;token&gt;" http://localhost:8080/transaction/1<br />
+<br />
+<span class="comment"># Health check (no token needed)</span><br />
+<span class="prompt">$</span> curl http://localhost:8080/actuator/health<br />
+<br />
+<span class="comment"># Direct access to account-service (bypasses gateway)</span><br />
+<span class="prompt">$</span> curl http://localhost:8082/account/1<br />
+<br />
+<span class="comment"># Direct access to transaction-service (bypasses gateway)</span><br />
+<span class="prompt">$</span> curl http://localhost:8083/transaction/1
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

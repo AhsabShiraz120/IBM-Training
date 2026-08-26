@@ -1,0 +1,110 @@
+##############################################################
+#  Gateway Service
+#  Single entry point: http://localhost:8080
+#  Routes:
+#    /auth/**        → auth-service        (http://localhost:8081)  no rate limit
+#    /account/**     → account-service     (http://localhost:8082)  5 req/s
+#    /transaction/** → transaction-service (http://localhost:8083)  3 req/s + CB
+#    /dashboard/**   → DashboardController (gateway itself)         1 req/s
+##############################################################
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  # ── Redis – required by RequestRateLimiter ──────────────────────────
+  # Redis stores token-bucket counters per client key.
+  # Start Redis locally:  docker run -p 6379:6379 redis:7-alpine
+  # If Redis is not running, rate limiting is skipped (requests still pass).
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      connect-timeout: 2s
+
+  cloud:
+    gateway:
+      # ── Routes ──────────────────────────────────────────────────────
+      # NOTE: All route filters (stripPrefix, RequestRateLimiter,
+      # CircuitBreaker) are declared in RouteConfig.java.
+      # Java @Bean routes take precedence over YAML routes with the
+      # same ID — so filters defined here for existing IDs are ignored.
+      # Only auth_route is kept here as documentation reference.
+      routes:
+        - id: auth_route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/auth/**
+          # No rate limiting — login/register must always be reachable
+
+      # ── Global CORS ─────────────────────────────────────────────────
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins:
+              - "http://localhost:3000"
+              - "http://localhost:4200"
+            allowed-methods: [GET, POST, PUT, DELETE, OPTIONS]
+            allowed-headers: "*"
+            allow-credentials: true
+            max-age: 3600
+
+      # ── Default response headers added to every reply ────────────────
+      default-filters:
+        - AddResponseHeader=X-Gateway, gateway-service
+        - AddResponseHeader=X-Content-Type-Options, nosniff
+        - AddResponseHeader=X-Frame-Options, DENY
+
+      # ── HTTP client timeouts ─────────────────────────────────────────
+      httpclient:
+        connect-timeout: 3000   # 3 s
+        response-timeout: 10s
+
+# ── JWT secret ──────────────────────────────────────────────────────
+# Supplied via JWT_SECRET environment variable. NEVER hard-code in source.
+jwt:
+  secret: ${JWT_SECRET:dGhpcy1pcy1hLTMyLWNoYXItc2VjcmV0LWtleS1mb3ItZGV2}
+
+# ── Resilience4j Circuit Breakers ───────────────────────────────────
+resilience4j:
+  circuitbreaker:
+    instances:
+      transactionCB:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+      accountCB:
+        register-health-indicator: true
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+
+# ── Actuator ────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus, gateway
+  endpoint:
+    health:
+      show-details: when-authorized
+    gateway:
+      enabled: true
+
+# ── Logging ─────────────────────────────────────────────────────────
+logging:
+  level:
+    root: INFO
+    com.example.gateway: DEBUG
+    org.springframework.cloud.gateway: INFO
+    org.springframework.data.redis: WARN    # suppress Redis noise unless error
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

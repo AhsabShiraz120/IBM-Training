@@ -1,0 +1,801 @@
+<title>Banking UML</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --ground: #EDEEF0;
+  --surface: #FFFFFF;
+  --ink: #0F1720;
+  --ink-soft: #3F4A5B;
+  --muted: #6B7280;
+  --rule: #D3D6DB;
+  --rule-strong: #B4B9C1;
+  --accent: #0E545C;
+  --accent-soft: rgba(14, 84, 92, 0.09);
+  --flow-public: #4E6E3A;
+  --flow-fallback: #A65326;
+
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0E1520;
+    --surface: #17202E;
+    --ink: #E7EAEE;
+    --ink-soft: #BEC6D2;
+    --muted: #8A93A0;
+    --rule: #263143;
+    --rule-strong: #37455C;
+    --accent: #62BCC5;
+    --accent-soft: rgba(98, 188, 197, 0.10);
+    --flow-public: #9BC482;
+    --flow-fallback: #E28C55;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #0E1520;
+  --surface: #17202E;
+  --ink: #E7EAEE;
+  --ink-soft: #BEC6D2;
+  --muted: #8A93A0;
+  --rule: #263143;
+  --rule-strong: #37455C;
+  --accent: #62BCC5;
+  --accent-soft: rgba(98, 188, 197, 0.10);
+  --flow-public: #9BC482;
+  --flow-fallback: #E28C55;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 32px 96px;
+}
+
+/* Masthead */
+header.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 64px;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+header.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--ink);
+}
+header.masthead h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.meta .k { color: var(--ink-soft); display: inline-block; min-width: 72px; }
+
+/* Sections */
+section { margin: 0 0 80px; }
+section .sublabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+section h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 3vw, 30px);
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+section p.lede {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 64ch;
+  margin: 0 0 28px;
+}
+
+/* Figure */
+figure {
+  margin: 0 0 20px;
+  padding: 28px 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow-x: auto;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 680px;
+  color: var(--ink);
+}
+figcaption {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+figcaption b { color: var(--ink-soft); font-weight: 500; }
+figcaption code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+/* SVG helper classes */
+.dbox { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1.25; }
+.dbox-inner { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.65; }
+.dink { fill: var(--ink); }
+.dmuted { fill: var(--muted); }
+.dsoft { fill: var(--ink-soft); }
+.dlabel { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.02em; }
+.dtitle { font-family: var(--font-body); font-size: 12.5px; font-weight: 500; }
+.dstereo { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; fill: var(--muted); }
+.dcompart-rule { stroke: var(--rule-strong); stroke-width: 0.75; opacity: 0.6; }
+.darrow { stroke: currentColor; stroke-width: 1.35; fill: none; }
+.darrow-dash { stroke: currentColor; stroke-width: 1.35; fill: none; stroke-dasharray: 5 3; }
+.dlifeline { stroke: var(--rule-strong); stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+.dactivation { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1; }
+.flow-primary { color: var(--accent); }
+.flow-public { color: var(--flow-public); }
+.flow-fallback { color: var(--flow-fallback); }
+
+/* Legend chip strip */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 12px 18px;
+  background: var(--accent-soft);
+  border-radius: 3px;
+  margin-bottom: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.legend-item { display: flex; align-items: center; gap: 10px; }
+.legend-line {
+  width: 26px; height: 0; display: inline-block;
+  border-top: 1.5px solid var(--flow-primary, currentColor);
+}
+.legend-line.dashed { border-top-style: dashed; }
+.legend-line.public { border-top-color: var(--flow-public); }
+.legend-line.primary { border-top-color: var(--accent); }
+.legend-line.fallback { border-top-color: var(--flow-fallback); }
+
+/* Endpoint spec strip */
+.spec-strip {
+  margin-top: 4px;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+.spec {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.spec .head {
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+.spec .verb {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 500;
+  min-width: 44px;
+}
+.spec .path { color: var(--ink); }
+.spec .note { color: var(--muted); }
+
+/* Footer */
+footer {
+  margin-top: 96px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  letter-spacing: 0.02em;
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .page { padding: 44px 20px 60px; }
+  header.masthead { grid-template-columns: 1fr; align-items: start; }
+  .meta { text-align: left; }
+  section { margin-bottom: 56px; }
+  figure { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="page">
+
+<header class="masthead">
+  <div>
+    <p class="eyebrow">Banking Microservices · Day 28</p>
+    <h1>Structure &amp; <em>flow</em></h1>
+  </div>
+  <div class="meta">
+    <div><span class="k">Version</span> 0.0.1-SNAPSHOT</div>
+    <div><span class="k">Stack</span> Spring Boot 3.4.5 · Java 21</div>
+    <div><span class="k">Views</span> Component · Sequence · Class</div>
+  </div>
+</header>
+
+<section>
+  <p class="sublabel">Overview</p>
+  <h2>Four services, one gate</h2>
+  <p class="lede">The gateway is the only public door. It verifies every JWT, routes good calls to the right downstream service, and short-circuits into a fallback response when transaction-service falters. Auth issues the token; account and transaction are stateless services that trust the identity the gateway injects.</p>
+
+  <div class="spec-strip">
+    <div class="spec">
+      <div class="head">gateway-service · :8080</div>
+      <div><span class="verb">ROUTE</span> <span class="path">/auth/**  → :8081</span></div>
+      <div><span class="verb">ROUTE</span> <span class="path">/account/**  → :8082</span></div>
+      <div><span class="verb">ROUTE</span> <span class="path">/transaction/**  → :8083</span></div>
+      <div class="note">Spring Cloud Gateway (reactive)</div>
+    </div>
+    <div class="spec">
+      <div class="head">auth-service · :8081</div>
+      <div><span class="verb">POST</span> <span class="path">/auth/register</span></div>
+      <div><span class="verb">POST</span> <span class="path">/auth/login</span></div>
+      <div class="note">H2 in-memory · JJWT HS256</div>
+    </div>
+    <div class="spec">
+      <div class="head">account-service · :8082</div>
+      <div><span class="verb">GET</span> <span class="path">/account/{id}</span></div>
+      <div><span class="verb">GET</span> <span class="path">/account/{id}/balance</span></div>
+      <div class="note">Stateless · demo data</div>
+    </div>
+    <div class="spec">
+      <div class="head">transaction-service · :8083</div>
+      <div><span class="verb">GET</span> <span class="path">/transaction/{id}</span></div>
+      <div><span class="verb">GET</span> <span class="path">/transaction/{id}/latest</span></div>
+      <div class="note">Stateless · CB: transactionCB</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW 1: DEPLOYMENT / COMPONENT ================= -->
+<section>
+  <p class="sublabel">View 1 · Deployment &amp; Component</p>
+  <h2>What runs where</h2>
+  <p class="lede">Four Spring Boot processes on four local ports. The gateway is the only one exposed to clients; the other three listen on loopback and are addressed by their route prefix. Inside the gateway, three ordered components take part in every request.</p>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-line primary"></span>JWT-protected flow</span>
+    <span class="legend-item"><span class="legend-line public"></span>Public / auth bypass</span>
+    <span class="legend-item"><span class="legend-line fallback dashed"></span>Fallback (circuit open)</span>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 620" role="img" aria-label="Deployment diagram. A Client at the top calls the Gateway on port 8080. The gateway contains three components: JwtAuthFilter, RouteLocator, and CircuitBreaker. Three arrows leave the gateway: a public arrow to auth-service on 8081, and two JWT-protected arrows to account-service on 8082 and transaction-service on 8083. A dashed fallback arrow curves back from transaction-service to the gateway. Auth-service is connected to an H2 in-memory database labelled authdb.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Client -->
+      <rect class="dbox" x="380" y="20" width="140" height="54" rx="2"/>
+      <text x="450" y="42" text-anchor="middle" class="dtitle dink">Client</text>
+      <text x="450" y="60" text-anchor="middle" class="dlabel dmuted">Postman · Browser</text>
+
+      <!-- Client → Gateway -->
+      <g class="flow-primary">
+        <line class="darrow" x1="450" y1="76" x2="450" y2="115" marker-end="url(#arr)"/>
+        <text x="460" y="100" class="dlabel" fill="currentColor">HTTPS · :8080</text>
+      </g>
+
+      <!-- Gateway container -->
+      <rect class="dbox" x="60" y="120" width="780" height="164" rx="4"/>
+      <text x="82" y="146" class="dstereo">«api-gateway»</text>
+      <text x="82" y="166" class="dtitle dink">gateway-service :8080</text>
+      <line x1="60" y1="182" x2="840" y2="182" class="dcompart-rule"/>
+
+      <!-- Gateway sub-components -->
+      <rect class="dbox-inner" x="90" y="202" width="210" height="66" rx="2"/>
+      <text x="195" y="228" text-anchor="middle" class="dtitle dink">JwtAuthFilter</text>
+      <text x="195" y="248" text-anchor="middle" class="dlabel dmuted">GlobalFilter</text>
+      <text x="195" y="262" text-anchor="middle" class="dlabel dmuted">HIGHEST_PRECEDENCE</text>
+
+      <rect class="dbox-inner" x="345" y="202" width="210" height="66" rx="2"/>
+      <text x="450" y="228" text-anchor="middle" class="dtitle dink">RouteLocator</text>
+      <text x="450" y="248" text-anchor="middle" class="dlabel dmuted">3 routes · WebFlux</text>
+      <text x="450" y="262" text-anchor="middle" class="dlabel dmuted">predicate: Path</text>
+
+      <rect class="dbox-inner" x="600" y="202" width="210" height="66" rx="2"/>
+      <text x="705" y="228" text-anchor="middle" class="dtitle dink">CircuitBreaker</text>
+      <text x="705" y="248" text-anchor="middle" class="dlabel dmuted">Resilience4j</text>
+      <text x="705" y="262" text-anchor="middle" class="dlabel dmuted">transactionCB</text>
+
+      <!-- Gateway → Services arrows -->
+      <g class="flow-public">
+        <line class="darrow" x1="180" y1="284" x2="180" y2="329" marker-end="url(#arr)"/>
+        <text x="188" y="309" class="dlabel" fill="currentColor">/auth/**</text>
+      </g>
+      <g class="flow-primary">
+        <line class="darrow" x1="450" y1="284" x2="450" y2="329" marker-end="url(#arr)"/>
+        <text x="458" y="309" class="dlabel" fill="currentColor">/account/**</text>
+      </g>
+      <g class="flow-primary">
+        <line class="darrow" x1="720" y1="284" x2="720" y2="329" marker-end="url(#arr)"/>
+        <text x="608" y="309" class="dlabel" fill="currentColor">/transaction/**</text>
+      </g>
+
+      <!-- auth-service -->
+      <rect class="dbox" x="70" y="334" width="220" height="160" rx="2"/>
+      <text x="88" y="358" class="dstereo">«spring-boot»</text>
+      <text x="88" y="376" class="dtitle dink">auth-service :8081</text>
+      <line x1="70" y1="390" x2="290" y2="390" class="dcompart-rule"/>
+      <text x="88" y="410" class="dlabel dsoft">AuthController</text>
+      <text x="88" y="428" class="dlabel dsoft">UserService</text>
+      <text x="88" y="446" class="dlabel dsoft">JwtService</text>
+      <text x="88" y="464" class="dlabel dsoft">UserRepository</text>
+      <text x="88" y="482" class="dlabel dmuted">SecurityConfig · BCrypt</text>
+
+      <!-- account-service -->
+      <rect class="dbox" x="340" y="334" width="220" height="160" rx="2"/>
+      <text x="358" y="358" class="dstereo">«spring-boot»</text>
+      <text x="358" y="376" class="dtitle dink">account-service :8082</text>
+      <line x1="340" y1="390" x2="560" y2="390" class="dcompart-rule"/>
+      <text x="358" y="410" class="dlabel dsoft">AccountController</text>
+      <text x="358" y="428" class="dlabel dmuted">stateless · demo data</text>
+
+      <!-- transaction-service -->
+      <rect class="dbox" x="610" y="334" width="220" height="160" rx="2"/>
+      <text x="628" y="358" class="dstereo">«spring-boot»</text>
+      <text x="628" y="376" class="dtitle dink">transaction-service :8083</text>
+      <line x1="610" y1="390" x2="830" y2="390" class="dcompart-rule"/>
+      <text x="628" y="410" class="dlabel dsoft">TransactionController</text>
+      <text x="628" y="428" class="dlabel dmuted">stateless · demo data</text>
+      <text x="628" y="446" class="dlabel dmuted">wrapped by transactionCB</text>
+
+      <!-- H2 cylinder attached to auth -->
+      <g transform="translate(180 546)">
+        <ellipse class="dbox" cx="0" cy="-24" rx="70" ry="8"/>
+        <path d="M -70 -24 L -70 6 A 70 8 0 0 0 70 6 L 70 -24" fill="var(--surface)" stroke="var(--ink-soft)" stroke-width="1.25"/>
+        <path d="M -70 -24 A 70 8 0 0 0 70 -24" fill="none" stroke="var(--ink-soft)" stroke-width="1" opacity="0.4"/>
+        <text x="0" y="0" text-anchor="middle" class="dlabel dink">H2 · authdb</text>
+        <text x="0" y="16" text-anchor="middle" class="dlabel dmuted">in-memory · ddl create-drop</text>
+      </g>
+
+      <g class="flow-primary">
+        <line class="darrow" x1="180" y1="494" x2="180" y2="518" marker-end="url(#arr)"/>
+        <text x="188" y="512" class="dlabel" fill="currentColor">JPA</text>
+      </g>
+
+      <!-- Fallback loop: transaction-service → gateway -->
+      <g class="flow-fallback">
+        <path class="darrow-dash" d="M 830 400 Q 878 400 878 320 Q 878 235 815 235" marker-end="url(#arr)"/>
+        <text x="835" y="335" class="dlabel" fill="currentColor">forward:</text>
+        <text x="835" y="350" class="dlabel" fill="currentColor">/fallback/</text>
+        <text x="835" y="365" class="dlabel" fill="currentColor">transaction</text>
+      </g>
+    </svg>
+    <figcaption><b>Deployment view.</b> Solid arrows are the request paths; the dashed arc is what happens when <code>transactionCB</code> trips — the gateway forwards to its own <code>/fallback/transaction</code> handler instead of the failing service. <code>/auth/**</code> is drawn in the public tone because <code>JwtAuthFilter</code> bypasses it (as it does <code>/actuator/**</code> and <code>/fallback/**</code>).</figcaption>
+  </figure>
+</section>
+
+<!-- ================= VIEW 2: SEQUENCE (JWT PROTECTED CALL) ================= -->
+<section>
+  <p class="sublabel">View 2 · Sequence</p>
+  <h2>A protected call, from bearer to body</h2>
+  <p class="lede"><code style="font-family:var(--font-mono);color:var(--accent)">GET /account/1</code> is the canonical case. The client already has a JWT from an earlier <code style="font-family:var(--font-mono);color:var(--accent)">POST /auth/login</code>. The path through the gateway is fixed: the filter runs first, and the request never reaches the downstream service until the token is proven valid.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 560" role="img" aria-label="Sequence diagram of a JWT-protected call. The client sends GET /account/1 with a Bearer token to the gateway. The gateway's JwtAuthFilter validates the token's signature and expiry, then the gateway forwards the request to account-service on port 8082, adding an X-Auth-User header. Account-service's AccountController returns a 200 response with a JSON body. The gateway relays the response back to the client, adding security response headers. A separate dashed alt-branch shows that if the token is invalid, the gateway returns 401 immediately without touching account-service.">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Column head boxes -->
+      <g class="dink">
+        <rect class="dbox" x="60"  y="30" width="150" height="52" rx="2"/>
+        <text x="135" y="53" text-anchor="middle" class="dstereo">«actor»</text>
+        <text x="135" y="71" text-anchor="middle" class="dtitle dink">Client</text>
+
+        <rect class="dbox" x="340" y="30" width="180" height="52" rx="2"/>
+        <text x="430" y="53" text-anchor="middle" class="dstereo">«api-gateway»</text>
+        <text x="430" y="71" text-anchor="middle" class="dtitle dink">gateway-service</text>
+
+        <rect class="dbox" x="640" y="30" width="200" height="52" rx="2"/>
+        <text x="740" y="53" text-anchor="middle" class="dstereo">«spring-boot»</text>
+        <text x="740" y="71" text-anchor="middle" class="dtitle dink">account-service :8082</text>
+      </g>
+
+      <!-- Lifelines -->
+      <line class="dlifeline" x1="135" y1="82" x2="135" y2="510"/>
+      <line class="dlifeline" x1="430" y1="82" x2="430" y2="510"/>
+      <line class="dlifeline" x1="740" y1="82" x2="740" y2="510"/>
+
+      <!-- Activation bar: gateway -->
+      <rect class="dactivation" x="425" y="115" width="10" height="290"/>
+      <!-- Activation bar: account -->
+      <rect class="dactivation" x="735" y="220" width="10" height="90"/>
+
+      <!-- Message 1: Client → Gateway -->
+      <g class="flow-primary">
+        <line class="darrow" x1="135" y1="115" x2="425" y2="115" marker-end="url(#arr2)"/>
+        <text x="146" y="107" class="dlabel dink">1. GET /account/1</text>
+        <text x="146" y="121" class="dlabel dmuted">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9…</text>
+      </g>
+
+      <!-- Self-message on Gateway: JwtAuthFilter.validate -->
+      <g class="flow-primary">
+        <path class="darrow" d="M 435 155 L 505 155 L 505 178 L 440 178" marker-end="url(#arr2)"/>
+        <text x="440" y="147" class="dlabel dink">2. JwtAuthFilter.filter()</text>
+        <text x="440" y="196" class="dlabel dmuted">verify signature (HS256) · check expiry</text>
+        <text x="440" y="210" class="dlabel dmuted">inject X-Auth-User = claim.sub</text>
+      </g>
+
+      <!-- Message 3: Gateway → Account -->
+      <g class="flow-primary">
+        <line class="darrow" x1="435" y1="235" x2="735" y2="235" marker-end="url(#arr2)"/>
+        <text x="446" y="227" class="dlabel dink">3. GET /account/1</text>
+        <text x="446" y="241" class="dlabel dmuted">X-Auth-User: john.doe · X-Gateway-Source: gateway-service</text>
+      </g>
+
+      <!-- Self on account: controller -->
+      <g class="flow-primary">
+        <path class="darrow" d="M 745 265 L 805 265 L 805 285 L 750 285" marker-end="url(#arr2)"/>
+        <text x="750" y="257" class="dlabel dink">4. AccountController.getAccount(1)</text>
+      </g>
+
+      <!-- Message 5: Account → Gateway (return) -->
+      <g class="flow-primary">
+        <line class="darrow-dash" x1="735" y1="310" x2="435" y2="310" marker-end="url(#arr2)"/>
+        <text x="446" y="302" class="dlabel dink">5. 200 OK  { accountId: 1, balance: 5000.75, … }</text>
+      </g>
+
+      <!-- Message 6: Gateway → Client (return) -->
+      <g class="flow-primary">
+        <line class="darrow-dash" x1="425" y1="350" x2="135" y2="350" marker-end="url(#arr2)"/>
+        <text x="146" y="342" class="dlabel dink">6. 200 OK  (same body, forwarded)</text>
+        <text x="146" y="364" class="dlabel dmuted">+ X-Gateway · X-Frame-Options: DENY · X-Content-Type-Options: nosniff</text>
+      </g>
+
+      <!-- ALT: token invalid -->
+      <rect x="60" y="410" width="820" height="80" fill="none" stroke="var(--flow-fallback)" stroke-width="1" stroke-dasharray="5 3" rx="3"/>
+      <rect x="60" y="410" width="70" height="20" fill="var(--flow-fallback)"/>
+      <text x="95" y="424" text-anchor="middle" class="dlabel" fill="var(--surface)" style="font-weight:500">alt · invalid</text>
+
+      <g class="flow-fallback">
+        <line class="darrow-dash" x1="425" y1="450" x2="135" y2="450" marker-end="url(#arr2)"/>
+        <text x="146" y="442" class="dlabel" fill="currentColor">401 Unauthorized  (no body)</text>
+        <text x="146" y="472" class="dlabel" fill="currentColor">The request is short-circuited inside JwtAuthFilter; account-service is never touched.</text>
+      </g>
+
+      <!-- X markers at bottom of lifelines -->
+      <g stroke="var(--muted)" stroke-width="1.25" fill="none">
+        <line x1="129" y1="504" x2="141" y2="516"/>
+        <line x1="141" y1="504" x2="129" y2="516"/>
+        <line x1="424" y1="504" x2="436" y2="516"/>
+        <line x1="436" y1="504" x2="424" y2="516"/>
+        <line x1="734" y1="504" x2="746" y2="516"/>
+        <line x1="746" y1="504" x2="734" y2="516"/>
+      </g>
+    </svg>
+    <figcaption><b>Sequence view · happy path + the one rejection branch.</b> The self-message at step 2 is the whole security boundary — signature and expiry must both hold or the flow never reaches step 3. Steps 5 and 6 are dashed because they're returns, not new calls. The <code>alt</code> frame at the bottom is the only path in which the downstream service is never contacted.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= VIEW 3: CLASS DIAGRAM (auth-service) ================= -->
+<section>
+  <p class="sublabel">View 3 · Class · auth-service</p>
+  <h2>Where the token is minted</h2>
+  <p class="lede">Auth-service is the only service that owns state (users, in H2) and the only one that mints tokens. The controller is thin; the service coordinates BCrypt-verify, JPA lookup, and JJWT signing.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 640" role="img" aria-label="Class diagram of the auth-service package. AuthController depends on UserService. UserService depends on UserRepository, JwtService, and PasswordEncoder. UserRepository returns User entities. AuthController receives AuthRequest and returns AuthResponse.">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+        </marker>
+        <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+          <path d="M 0 0 L 12 6 L 0 12 z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        </marker>
+      </defs>
+
+      <!-- AuthController -->
+      <g>
+        <rect class="dbox" x="40" y="40" width="220" height="130" rx="2"/>
+        <text x="150" y="60" text-anchor="middle" class="dstereo">«@RestController»</text>
+        <text x="150" y="80" text-anchor="middle" class="dtitle dink">AuthController</text>
+        <line x1="40" y1="92" x2="260" y2="92" class="dcompart-rule"/>
+        <text x="52" y="110" class="dlabel dsoft">− userService : UserService</text>
+        <line x1="40" y1="120" x2="260" y2="120" class="dcompart-rule"/>
+        <text x="52" y="138" class="dlabel dsoft">+ register(req) : ResponseEntity</text>
+        <text x="52" y="156" class="dlabel dsoft">+ login(req) : ResponseEntity</text>
+      </g>
+
+      <!-- UserService (center) -->
+      <g>
+        <rect class="dbox" x="340" y="40" width="240" height="190" rx="2"/>
+        <text x="460" y="60" text-anchor="middle" class="dstereo">«@Service»</text>
+        <text x="460" y="80" text-anchor="middle" class="dtitle dink">UserService</text>
+        <line x1="340" y1="92" x2="580" y2="92" class="dcompart-rule"/>
+        <text x="352" y="110" class="dlabel dsoft">− userRepo : UserRepository</text>
+        <text x="352" y="126" class="dlabel dsoft">− encoder : PasswordEncoder</text>
+        <text x="352" y="142" class="dlabel dsoft">− jwtService : JwtService</text>
+        <line x1="340" y1="152" x2="580" y2="152" class="dcompart-rule"/>
+        <text x="352" y="170" class="dlabel dsoft">+ register(AuthRequest) : String</text>
+        <text x="352" y="186" class="dlabel dsoft">+ login(AuthRequest) : AuthResponse</text>
+        <text x="352" y="212" class="dlabel dmuted">// BCrypt verify · issue JWT</text>
+      </g>
+
+      <!-- JwtService -->
+      <g>
+        <rect class="dbox" x="660" y="40" width="210" height="130" rx="2"/>
+        <text x="765" y="60" text-anchor="middle" class="dstereo">«@Service»</text>
+        <text x="765" y="80" text-anchor="middle" class="dtitle dink">JwtService</text>
+        <line x1="660" y1="92" x2="870" y2="92" class="dcompart-rule"/>
+        <text x="672" y="110" class="dlabel dsoft">− signingKey : SecretKey</text>
+        <text x="672" y="126" class="dlabel dsoft">− expirationMs : long</text>
+        <line x1="660" y1="136" x2="870" y2="136" class="dcompart-rule"/>
+        <text x="672" y="154" class="dlabel dsoft">+ generateToken(User) : String</text>
+      </g>
+
+      <!-- AuthRequest DTO -->
+      <g>
+        <rect class="dbox" x="40" y="220" width="220" height="100" rx="2"/>
+        <text x="150" y="240" text-anchor="middle" class="dstereo">«dto»</text>
+        <text x="150" y="260" text-anchor="middle" class="dtitle dink">AuthRequest</text>
+        <line x1="40" y1="272" x2="260" y2="272" class="dcompart-rule"/>
+        <text x="52" y="290" class="dlabel dsoft">+ username : String</text>
+        <text x="52" y="308" class="dlabel dsoft">+ password : String</text>
+      </g>
+
+      <!-- AuthResponse DTO -->
+      <g>
+        <rect class="dbox" x="40" y="360" width="220" height="128" rx="2"/>
+        <text x="150" y="380" text-anchor="middle" class="dstereo">«dto»</text>
+        <text x="150" y="400" text-anchor="middle" class="dtitle dink">AuthResponse</text>
+        <line x1="40" y1="412" x2="260" y2="412" class="dcompart-rule"/>
+        <text x="52" y="430" class="dlabel dsoft">+ token : String</text>
+        <text x="52" y="446" class="dlabel dsoft">+ type : String  = "Bearer"</text>
+        <text x="52" y="462" class="dlabel dsoft">+ username : String</text>
+        <text x="52" y="478" class="dlabel dsoft">+ role : String</text>
+      </g>
+
+      <!-- UserRepository -->
+      <g>
+        <rect class="dbox" x="340" y="280" width="240" height="100" rx="2"/>
+        <text x="460" y="300" text-anchor="middle" class="dstereo">«interface» «@Repository»</text>
+        <text x="460" y="320" text-anchor="middle" class="dtitle dink">UserRepository</text>
+        <line x1="340" y1="332" x2="580" y2="332" class="dcompart-rule"/>
+        <text x="352" y="350" class="dlabel dsoft">+ findByUsername(String) : Optional&lt;User&gt;</text>
+        <text x="352" y="368" class="dlabel dmuted">↳ extends JpaRepository&lt;User, Long&gt;</text>
+      </g>
+
+      <!-- User entity -->
+      <g>
+        <rect class="dbox" x="340" y="410" width="240" height="180" rx="2"/>
+        <text x="460" y="430" text-anchor="middle" class="dstereo">«@Entity»</text>
+        <text x="460" y="450" text-anchor="middle" class="dtitle dink">User</text>
+        <line x1="340" y1="462" x2="580" y2="462" class="dcompart-rule"/>
+        <text x="352" y="480" class="dlabel dsoft">− id : Long  «@Id @GeneratedValue»</text>
+        <text x="352" y="496" class="dlabel dsoft">− username : String  «unique»</text>
+        <text x="352" y="512" class="dlabel dsoft">− passwordHash : String  «BCrypt»</text>
+        <text x="352" y="528" class="dlabel dsoft">− role : String  = "ROLE_USER"</text>
+        <line x1="340" y1="540" x2="580" y2="540" class="dcompart-rule"/>
+        <text x="352" y="558" class="dlabel dsoft">+ getters / setters</text>
+      </g>
+
+      <!-- PasswordEncoder / BCryptConfig -->
+      <g>
+        <rect class="dbox" x="660" y="220" width="210" height="106" rx="2"/>
+        <text x="765" y="240" text-anchor="middle" class="dstereo">«@Bean»</text>
+        <text x="765" y="260" text-anchor="middle" class="dtitle dink">PasswordEncoder</text>
+        <line x1="660" y1="272" x2="870" y2="272" class="dcompart-rule"/>
+        <text x="672" y="290" class="dlabel dsoft">+ encode(raw) : String</text>
+        <text x="672" y="306" class="dlabel dsoft">+ matches(raw, hash) : boolean</text>
+        <text x="672" y="322" class="dlabel dmuted">BCryptPasswordEncoder</text>
+      </g>
+
+      <!-- SecurityConfig -->
+      <g>
+        <rect class="dbox" x="660" y="360" width="210" height="88" rx="2"/>
+        <text x="765" y="380" text-anchor="middle" class="dstereo">«@Configuration»</text>
+        <text x="765" y="400" text-anchor="middle" class="dtitle dink">SecurityConfig</text>
+        <line x1="660" y1="412" x2="870" y2="412" class="dcompart-rule"/>
+        <text x="672" y="430" class="dlabel dmuted">SecurityFilterChain: permitAll</text>
+        <text x="672" y="444" class="dlabel dmuted">CSRF disabled · stateless</text>
+      </g>
+
+      <!-- Relationships (arrows with labels) -->
+      <g class="flow-primary">
+        <!-- Controller → Service (uses) -->
+        <line class="darrow" x1="260" y1="105" x2="335" y2="105" marker-end="url(#arr3)"/>
+        <text x="270" y="97" class="dlabel" fill="currentColor">«uses»</text>
+
+        <!-- Service → JwtService -->
+        <line class="darrow" x1="580" y1="140" x2="655" y2="140" marker-end="url(#arr3)"/>
+        <text x="590" y="132" class="dlabel" fill="currentColor">«uses»</text>
+
+        <!-- Service → PasswordEncoder -->
+        <line class="darrow" x1="580" y1="110" x2="655" y2="248" marker-end="url(#arr3)"/>
+        <text x="596" y="188" class="dlabel" fill="currentColor">«uses»</text>
+
+        <!-- Service → Repository -->
+        <line class="darrow" x1="460" y1="230" x2="460" y2="275" marker-end="url(#arr3)"/>
+        <text x="466" y="255" class="dlabel" fill="currentColor">«uses»</text>
+
+        <!-- Repository → User (returns) -->
+        <line class="darrow" x1="460" y1="380" x2="460" y2="405" marker-end="url(#arr3)"/>
+        <text x="466" y="396" class="dlabel" fill="currentColor">returns</text>
+
+        <!-- Controller → AuthRequest (uses) -->
+        <line class="darrow" x1="150" y1="170" x2="150" y2="215" marker-end="url(#arr3)"/>
+        <text x="156" y="196" class="dlabel" fill="currentColor">«uses»</text>
+
+        <!-- Controller → AuthResponse (returns via service) -->
+        <line class="darrow" x1="150" y1="320" x2="150" y2="355" marker-end="url(#arr3)"/>
+        <text x="156" y="342" class="dlabel" fill="currentColor">returns</text>
+      </g>
+
+    </svg>
+    <figcaption><b>Class view · auth-service.</b> Arrows read left-to-right and top-to-bottom; every <code>«uses»</code> edge is Spring dependency injection. <code>UserRepository</code> is an interface — Spring Data supplies the implementation. Password material is never stored raw: <code>User.passwordHash</code> is a BCrypt digest produced by the <code>PasswordEncoder</code> bean.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= VIEW 4: CLASS DIAGRAM (gateway-service) ================= -->
+<section>
+  <p class="sublabel">View 4 · Class · gateway-service</p>
+  <h2>The gate itself</h2>
+  <p class="lede">Gateway is smaller and reactive. Three collaborators do everything: the filter proves identity, the route locator dispatches to a downstream service, and the fallback controller answers when a circuit opens.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 380" role="img" aria-label="Class diagram of the gateway-service package. GatewayApplication bootstraps the app. JwtAuthFilter implements GlobalFilter and Ordered. RouteConfig declares three routes. FallbackController serves 503 responses. All are Spring components.">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- GatewayApplication -->
+      <g>
+        <rect class="dbox" x="40" y="40" width="220" height="120" rx="2"/>
+        <text x="150" y="60" text-anchor="middle" class="dstereo">«@SpringBootApplication»</text>
+        <text x="150" y="80" text-anchor="middle" class="dtitle dink">GatewayApplication</text>
+        <line x1="40" y1="92" x2="260" y2="92" class="dcompart-rule"/>
+        <text x="52" y="112" class="dlabel dsoft">+ main(String[]) : void</text>
+        <text x="52" y="130" class="dlabel dmuted">SpringApplication.run(…)</text>
+      </g>
+
+      <!-- JwtAuthFilter -->
+      <g>
+        <rect class="dbox" x="330" y="40" width="240" height="180" rx="2"/>
+        <text x="450" y="60" text-anchor="middle" class="dstereo">«@Component» «GlobalFilter»</text>
+        <text x="450" y="80" text-anchor="middle" class="dtitle dink">JwtAuthFilter</text>
+        <line x1="330" y1="92" x2="570" y2="92" class="dcompart-rule"/>
+        <text x="342" y="110" class="dlabel dsoft">− signingKey : SecretKey</text>
+        <line x1="330" y1="120" x2="570" y2="120" class="dcompart-rule"/>
+        <text x="342" y="138" class="dlabel dsoft">+ filter(exchange, chain) : Mono</text>
+        <text x="342" y="154" class="dlabel dsoft">+ getOrder() : int  → HIGHEST</text>
+        <text x="342" y="170" class="dlabel dmuted">− isTokenValid(token)</text>
+        <text x="342" y="186" class="dlabel dmuted">− extractSubject(token)</text>
+        <text x="342" y="202" class="dlabel dmuted">− reject(exchange) : 401</text>
+      </g>
+
+      <!-- RouteConfig -->
+      <g>
+        <rect class="dbox" x="640" y="40" width="220" height="120" rx="2"/>
+        <text x="750" y="60" text-anchor="middle" class="dstereo">«@Configuration»</text>
+        <text x="750" y="80" text-anchor="middle" class="dtitle dink">RouteConfig</text>
+        <line x1="640" y1="92" x2="860" y2="92" class="dcompart-rule"/>
+        <text x="652" y="112" class="dlabel dsoft">+ customRouteLocator(…) : RouteLocator</text>
+        <text x="652" y="130" class="dlabel dmuted">auth_route → :8081</text>
+        <text x="652" y="146" class="dlabel dmuted">account_route → :8082</text>
+      </g>
+
+      <!-- FallbackController -->
+      <g>
+        <rect class="dbox" x="330" y="260" width="240" height="110" rx="2"/>
+        <text x="450" y="280" text-anchor="middle" class="dstereo">«@RestController»</text>
+        <text x="450" y="300" text-anchor="middle" class="dtitle dink">FallbackController</text>
+        <line x1="330" y1="312" x2="570" y2="312" class="dcompart-rule"/>
+        <text x="342" y="330" class="dlabel dsoft">+ transactionFallback() : Mono</text>
+        <text x="342" y="346" class="dlabel dsoft">+ accountFallback() : Mono</text>
+        <text x="342" y="362" class="dlabel dsoft">+ defaultFallback() : Mono</text>
+      </g>
+
+      <!-- Relationships -->
+      <g class="flow-primary">
+        <line class="darrow" x1="260" y1="130" x2="325" y2="130" marker-end="url(#arr4)"/>
+        <text x="270" y="122" class="dlabel" fill="currentColor">boots</text>
+
+        <line class="darrow" x1="570" y1="130" x2="635" y2="130" marker-end="url(#arr4)"/>
+        <text x="580" y="122" class="dlabel" fill="currentColor">chains before</text>
+
+        <line class="darrow-dash" x1="450" y1="220" x2="450" y2="255" marker-end="url(#arr4)"/>
+        <text x="458" y="243" class="dlabel" fill="currentColor">CB → forward:/fallback/**</text>
+      </g>
+
+    </svg>
+    <figcaption><b>Class view · gateway-service.</b> <code>JwtAuthFilter</code> runs at <code>HIGHEST_PRECEDENCE</code>, so it sits before route matching for every incoming request. <code>FallbackController</code> is reached only via a Spring Cloud Gateway internal <code>forward:</code> after the circuit breaker opens — clients never call it directly.</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <div>banking-microservices · 0.0.1-SNAPSHOT</div>
+  <div>UML: deployment · sequence · class</div>
+  <div>Spring Boot 3.4.5 · Spring Cloud 2024.0.1</div>
+</footer>
+
+</div>

@@ -1,0 +1,391 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Service – Project Flow</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.6;
+    background: #ffffff; color: #1f2328;
+    padding: 32px 20px 48px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 32px; }
+
+  /* ── Section headings ── */
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase;
+       letter-spacing: .06em; color: #57606a; margin: 32px 0 12px; }
+
+  /* ── Big flow diagram ── */
+  .flow {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden;
+  }
+  .flow-row {
+    display: grid; grid-template-columns: 160px 1fr;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .flow-row:last-child { border-bottom: none; }
+  .flow-label {
+    background: #f7f8fa; padding: 14px 16px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: #57606a;
+    display: flex; align-items: center;
+    border-right: 1px solid #e5e7eb;
+  }
+  .flow-body { padding: 14px 18px; }
+  .flow-body strong { font-size: 14px; display: block; margin-bottom: 4px; }
+  .flow-body p { font-size: 13px; color: #444d56; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 1px 7px; border-radius: 4px; margin-right: 4px; margin-top:4px;
+  }
+  .tag-blue   { background: #dbeafe; color: #1d4ed8; }
+  .tag-green  { background: #dcfce7; color: #15803d; }
+  .tag-purple { background: #ede9fe; color: #6d28d9; }
+  .tag-orange { background: #ffedd5; color: #c2410c; }
+  .tag-gray   { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+  /* ── Arrow connector ── */
+  .arrow {
+    text-align: center; padding: 6px 0; color: #3b82d4;
+    font-size: 20px; line-height: 1; user-select: none;
+  }
+
+  /* ── Request lifecycle ── */
+  .lifecycle {
+    border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden;
+  }
+  .lc-header {
+    background: #f7f8fa; padding: 10px 18px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: #57606a;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .lc-steps { padding: 18px; display: flex; flex-direction: column; gap: 0; }
+  .lc-step {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .lc-num {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: #3b82d4; color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lc-content { padding-top: 2px; }
+  .lc-content strong { font-size: 13px; }
+  .lc-content p { font-size: 12px; color: #57606a; margin-top: 2px; }
+  .lc-connector {
+    width: 24px; display: flex; justify-content: center;
+    flex-shrink: 0;
+  }
+  .lc-line { width: 2px; height: 20px; background: #e5e7eb; margin: 2px 0; }
+
+  /* ── Endpoint table ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: #f7f8fa; }
+  th { padding: 9px 14px; text-align: left; font-size: 11px; font-weight: 700;
+       text-transform: uppercase; letter-spacing: .05em; color: #57606a;
+       border-bottom: 1px solid #e5e7eb; }
+  td { padding: 9px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .method {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; min-width: 60px; text-align: center;
+  }
+  .GET    { background: #dcfce7; color: #15803d; }
+  .POST   { background: #dbeafe; color: #1d4ed8; }
+  .DELETE { background: #fee2e2; color: #b91c1c; }
+  code {
+    font-family: "Cascadia Code", "Fira Code", monospace;
+    font-size: 12px; background: #f7f8fa;
+    padding: 1px 5px; border-radius: 4px; border: 1px solid #e5e7eb;
+  }
+
+  /* ── Two-col grid ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;
+  }
+  .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase;
+                letter-spacing: .05em; color: #57606a; margin-bottom: 8px; }
+  .card ul { padding-left: 16px; font-size: 13px; color: #444d56; }
+  .card li { margin-bottom: 3px; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px; padding-top: 14px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center; font-size: 12px; color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>User Service — Project Flow</h1>
+  <p class="subtitle">Spring Boot 3.4.5 · Spring Data JPA · H2 In-Memory · Port 8080</p>
+
+  
+  <h2>Architecture Layers</h2>
+  <div class="flow">
+
+    <div class="flow-row">
+      <div class="flow-label">Client</div>
+      <div class="flow-body">
+        <strong>Postman / Browser / Any HTTP Client</strong>
+        <p>Sends HTTP requests (GET, POST, DELETE) to <code>http://localhost:8080/users</code></p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0;background:#fff;border-bottom:1px solid #e5e7eb">
+      <span style="color:#3b82d4;font-size:18px">↕ HTTP / JSON</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-label">Layer 1<br />Controller</div>
+      <div class="flow-body">
+        <strong>UserController.java</strong>
+        <span class="tag tag-blue">@RestController</span>
+        <span class="tag tag-gray">@RequestMapping("/users")</span>
+        <p>The front door. Receives HTTP requests, reads JSON body or path variables, calls the Service layer, returns JSON response.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0;background:#fff;border-bottom:1px solid #e5e7eb">
+      <span style="color:#3b82d4;font-size:18px">↕ Java method calls</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-label">Layer 2<br />Service</div>
+      <div class="flow-body">
+        <strong>UserService.java</strong>
+        <span class="tag tag-green">@Service</span>
+        <p>Business logic hub. Decides <em>what</em> to do — get all, get one, save, delete. Calls the Repository to do the actual DB work.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0;background:#fff;border-bottom:1px solid #e5e7eb">
+      <span style="color:#3b82d4;font-size:18px">↕ Spring Data JPA</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-label">Layer 3<br />Repository</div>
+      <div class="flow-body">
+        <strong>UserRepository.java</strong>
+        <span class="tag tag-purple">JpaRepository&lt;User, Long&gt;</span>
+        <p>Data access layer. Extends JpaRepository — Spring auto-generates SQL for <code>findAll()</code>, <code>findById()</code>, <code>save()</code>, <code>deleteById()</code>. No SQL written by hand.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0;background:#fff;border-bottom:1px solid #e5e7eb">
+      <span style="color:#3b82d4;font-size:18px">↕ JDBC / Hibernate ORM</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-label">Layer 4<br />Database</div>
+      <div class="flow-body">
+        <strong>H2 In-Memory Database</strong>
+        <span class="tag tag-orange">jdbc:h2:mem:testdb</span>
+        <p>Table <code>APP_USER</code> auto-created by Hibernate on startup. Stores id, name, email. Data is lost when app stops (in-memory).</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0;background:#fff;border-bottom:1px solid #e5e7eb">
+      <span style="color:#3b82d4;font-size:18px">↕ maps to</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-label">Model</div>
+      <div class="flow-body">
+        <strong>User.java</strong>
+        <span class="tag tag-blue">@Entity</span>
+        <span class="tag tag-gray">@Table("app_user")</span>
+        <p>Java class that maps to the DB table. Fields: <code>id</code> (auto-generated PK), <code>name</code>, <code>email</code>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <h2>Request Lifecycle — POST /users Example</h2>
+  <div class="lifecycle">
+    <div class="lc-header">Trace of a single request from client to database and back</div>
+    <div class="lc-steps">
+
+      <div class="lc-step">
+        <div class="lc-num">1</div>
+        <div class="lc-content">
+          <strong>Client sends POST request</strong>
+          <p><code>POST http://localhost:8080/users</code> with body <code>{"name":"Alice","email":"alice@example.com"}</code></p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">2</div>
+        <div class="lc-content">
+          <strong>Tomcat receives the request</strong>
+          <p>Embedded Apache Tomcat (port 8080) receives the HTTP call and routes it to Spring's DispatcherServlet.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">3</div>
+        <div class="lc-content">
+          <strong>UserController.createUser() is called</strong>
+          <p><code>@PostMapping</code> matches the URL. <code>@RequestBody</code> deserialises the JSON into a <code>User</code> Java object.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">4</div>
+        <div class="lc-content">
+          <strong>UserService.createUser() is called</strong>
+          <p>Controller delegates to the service. This is where you'd add validation, email checks, business rules, etc.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">5</div>
+        <div class="lc-content">
+          <strong>UserRepository.save() is called</strong>
+          <p>Spring Data JPA generates SQL: <code>INSERT INTO app_user (name, email) VALUES (?, ?)</code> and executes it via Hibernate.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">6</div>
+        <div class="lc-content">
+          <strong>H2 stores the row, returns generated id</strong>
+          <p>The auto-incremented <code>id</code> (e.g. 1) is set back on the User object by Hibernate.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+
+      <div class="lc-step">
+        <div class="lc-num">7</div>
+        <div class="lc-content">
+          <strong>Response travels back up the chain</strong>
+          <p>Repository → Service → Controller. Spring serialises the User object to JSON and sends <code>200 OK</code> with body <code>{"id":1,"name":"Alice","email":"alice@example.com"}</code>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <h2>All REST Endpoints</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>URL</th>
+        <th>Action</th>
+        <th>Returns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method GET">GET</span></td>
+        <td><code>/users</code></td>
+        <td>Get all users</td>
+        <td>JSON array of users</td>
+      </tr>
+      <tr>
+        <td><span class="method GET">GET</span></td>
+        <td><code>/users/{id}</code></td>
+        <td>Get one user by ID</td>
+        <td>Single user JSON</td>
+      </tr>
+      <tr>
+        <td><span class="method POST">POST</span></td>
+        <td><code>/users</code></td>
+        <td>Create a new user</td>
+        <td>Created user with id</td>
+      </tr>
+      <tr>
+        <td><span class="method DELETE">DELETE</span></td>
+        <td><code>/users/{id}</code></td>
+        <td>Delete user by ID</td>
+        <td>Empty 200 OK</td>
+      </tr>
+    </tbody>
+  </table>
+
+  
+  <h2>Key Concepts Used</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Spring Boot Annotations</div>
+      <ul>
+        <li><code>@SpringBootApplication</code> — boots everything</li>
+        <li><code>@RestController</code> — handles HTTP + JSON</li>
+        <li><code>@Service</code> — marks business logic</li>
+        <li><code>@Entity</code> — maps class to DB table</li>
+        <li><code>@Id</code> + <code>@GeneratedValue</code> — auto PK</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Spring Data JPA Magic</div>
+      <ul>
+        <li>No SQL written — JPA generates it</li>
+        <li><code>findAll()</code> → SELECT *</li>
+        <li><code>findById(id)</code> → SELECT WHERE id=?</li>
+        <li><code>save(user)</code> → INSERT / UPDATE</li>
+        <li><code>deleteById(id)</code> → DELETE WHERE id=?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Dependency Injection</div>
+      <ul>
+        <li>Spring creates and wires all objects</li>
+        <li>Controller gets Service injected</li>
+        <li>Service gets Repository injected</li>
+        <li>No <code>new</code> keyword needed</li>
+        <li>Done via constructor injection</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">H2 In-Memory DB</div>
+      <ul>
+        <li>No installation needed</li>
+        <li>Table auto-created on startup</li>
+        <li>Data lost on app restart</li>
+        <li>Web console at <code>/h2-console</code></li>
+        <li>Perfect for dev &amp; learning</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <h2>What Happens on Startup</h2>
+  <div class="lifecycle">
+    <div class="lc-header">Spring Boot startup sequence</div>
+    <div class="lc-steps">
+      <div class="lc-step"><div class="lc-num">1</div><div class="lc-content"><strong>JVM starts, main() runs</strong><p>SpringApplication.run() begins the Spring context</p></div></div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+      <div class="lc-step"><div class="lc-num">2</div><div class="lc-content"><strong>Component scan</strong><p>Spring finds all @RestController, @Service, @Repository beans and wires them together</p></div></div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+      <div class="lc-step"><div class="lc-num">3</div><div class="lc-content"><strong>H2 + HikariCP connection pool starts</strong><p>In-memory database initialised, connection pool ready</p></div></div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+      <div class="lc-step"><div class="lc-num">4</div><div class="lc-content"><strong>Hibernate creates table</strong><p><code>CREATE TABLE app_user (...)</code> — because ddl-auto=update</p></div></div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+      <div class="lc-step"><div class="lc-num">5</div><div class="lc-content"><strong>Tomcat starts on port 8080</strong><p>Embedded web server ready to accept requests</p></div></div>
+      <div style="display:flex;gap:14px"><div class="lc-connector"><div class="lc-line"></div></div></div>
+      <div class="lc-step"><div class="lc-num">6</div><div class="lc-content"><strong>App is live ✅</strong><p>"Started UserserviceApplication in ~5.5 seconds"</p></div></div>
+    </div>
+  </div>
+
+  <div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>

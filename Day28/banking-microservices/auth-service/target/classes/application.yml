@@ -1,0 +1,56 @@
+##############################################################
+#  Auth Service
+#  Runs on port 8081
+#  Reachable via gateway: http://localhost:8080/auth/**
+#  (no JWT required — these endpoints issue tokens)
+##############################################################
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  # ── H2 in-memory database ──────────────────────────────────
+  datasource:
+    url: jdbc:h2:mem:authdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+# ── JWT ──────────────────────────────────────────────────────
+# MUST match the jwt.secret in gateway-service application.yml
+# so the gateway can verify tokens issued here.
+# Supply via JWT_SECRET environment variable in production.
+jwt:
+  secret: ${JWT_SECRET:dGhpcy1pcy1hLTMyLWNoYXItc2VjcmV0LWtleS1mb3ItZGV2}
+  expiration-ms: 86400000   # 24 hours
+
+# ── Actuator ──────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.example.auth: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

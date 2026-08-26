@@ -1,0 +1,29 @@
+##############################################################
+#  Account Service
+#  Runs on port 8082
+#  Reachable via gateway: http://localhost:8080/account/**
+##############################################################
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: account-service
+
+# Actuator – health check used by gateway and monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.example.account: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
