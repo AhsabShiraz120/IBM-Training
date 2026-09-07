@@ -1,0 +1,122 @@
+1. Application Security Fundamentals & OWASP Top 10
+
+Q: How do the principles of least privilege and defense in depth complement each other in mitigating OWASP Top 10 vulnerabilities, and can you illustrate with a real‑world example (e.g., SQL injection or broken access control)?
+
+Answer:
+Least privilege means giving a user or application only the permissions it really needs. Defense in depth means using multiple security layers instead of depending on only one protection. Together, they reduce the damage caused by attacks. For example, if SQL injection happens, input validation and prepared statements can block the attack, while least privilege ensures the database user cannot delete important tables. So, even if one security layer fails, other layers can still protect the application.
+
+2. Authentication vs. Authorization
+
+Q: Why is it dangerous to conflate authentication with authorization in application design, and how might this oversight lead to privilege escalation in a Spring Boot application?
+
+Answer:
+Authentication checks who the user is, while authorization checks what the user is allowed to do. Mixing them can allow a normal user to access admin functions. For example, in a Spring Boot application, a user may successfully log in, but that does not mean they should be allowed to access /admin. If authorization is not properly checked, the user could gain higher privileges. Therefore, authentication and authorization must be handled separately.
+
+3. Spring Security Filter Chain & Token-Based Auth
+
+Q: Explain how the Spring Security filter chain processes a request carrying a JWT. Which filters are involved, and how does the chain differ when handling form‑based login versus token‑based authentication?
+
+Answer:
+When a request contains a JWT, Spring Security's filter chain examines the request. A JWT authentication filter usually reads the token, validates it, and creates an authenticated user in the SecurityContext. Later filters check whether the user has permission to access the requested resource. In form login, the user sends a username and password, and Spring Security authenticates them and usually creates a session. In JWT authentication, the client sends the token with each request, so the server can authenticate the request without depending on a login session.
+
+Simple difference:
+
+Form login → Username/password + session
+JWT → Token sent with requests
+4. Secure Coding Practices & Input Validation
+
+Q: What is the difference between input validation and output encoding in secure coding practices, and why must both be applied together to prevent injection and XSS attacks?
+
+Answer:
+Input validation checks whether the data coming from the user is safe and follows the expected format. Output encoding changes data before displaying it so that it cannot be interpreted as harmful code. Both are important because validation protects the application from bad input, while encoding protects the user when data is displayed. For example, validation can reject unexpected input, and HTML encoding can prevent <script> code from running in a webpage. Together, they help prevent injection and XSS attacks.
+
+5. Secrets Management & Dependency Scanning
+
+Q: How does improper secrets management (e.g., hardcoding API keys) interact with dependency vulnerabilities to amplify risk in modern applications, and what strategies can be used to mitigate both simultaneously? ans the qeustion in simpe words
+
+Answer:
+Hardcoding secrets such as passwords, API keys, or JWT keys is dangerous because attackers may find them in source code or Git repositories. At the same time, vulnerable dependencies can give attackers another way into the application. If both problems exist, the risk becomes even higher. To reduce the risk, store secrets in environment variables or a secrets manager, never commit them to Git, and regularly scan dependencies for known vulnerabilities. Tools such as dependency scanners and secret scanners can help find these problems early.
+
+
+☁️ Q1. Cloud Computing vs Traditional IT
+
+Answer:
+In traditional IT, companies buy and maintain their own servers and hardware. Scaling usually requires buying more hardware, which costs more time and money. In cloud computing, resources can be increased or decreased as needed. You usually pay only for the resources you use, making cloud computing more flexible and cost-effective.
+
+🌍 Q2. AWS Regions and Availability Zones
+
+Answer:
+Deploying an application across multiple Availability Zones (AZs) improves availability and fault tolerance. If one AZ has a hardware or network failure, the application can continue running in another AZ. This reduces downtime.
+
+Remember:
+Multiple AZs = Higher availability + Better fault tolerance
+
+🔐 Q3. IAM Roles vs IAM Users
+
+Answer:
+An IAM user represents a specific person or long-term identity that needs access to AWS resources. An IAM role provides temporary permissions that can be assumed by users, applications, or AWS services.
+
+Example:
+
+Employee → IAM User
+EC2 application needing access to S3 → IAM Role
+
+Remember:
+User = Identity
+Role = Temporary permissions
+
+💻 Q4. EC2 Elasticity and Auto Scaling
+
+Answer:
+Amazon EC2 allows you to create and remove virtual servers based on your application's needs. This is called elasticity. Auto Scaling automatically increases the number of EC2 instances when demand increases and decreases them when demand falls.
+
+Example:
+During heavy traffic → Add more servers
+During low traffic → Remove extra servers
+
+📦 Q5. S3 Object Storage and Durability
+
+Answer:
+Amazon S3 is object storage because it stores data as objects inside buckets. Each object contains the actual data and information about it. S3 provides very high durability by storing data redundantly across multiple systems and automatically handling hardware failures.
+
+Remember:
+S3 = Objects + Buckets + High durability
+
+🌐 Q6. Database in a Private Subnet
+
+Answer:
+A database should usually be placed in a private subnet so that it cannot be directly accessed from the public internet. Only authorized application servers can communicate with it. This improves security and reduces the chance of unauthorized access.
+
+Simple architecture:
+
+Internet → Application Server → Database
+
+Not:
+
+Internet → Database
+
+🗄️ Q7. Amazon RDS vs Database on EC2
+
+Answer:
+Amazon RDS is a managed database service. AWS handles many administrative tasks such as backups, software patching, monitoring, and maintenance. With a database installed on EC2, you have to manage these tasks yourself.
+
+Remember:
+RDS = AWS manages much of the database infrastructure for you.
+
+🔒 Q8. Security Groups and Least Privilege
+
+Answer:
+A security group acts like a virtual firewall for AWS resources such as EC2 instances. It controls which incoming and outgoing traffic is allowed using rules such as port, protocol, and source/destination.
+
+Least privilege means allowing only the traffic that is actually required.
+
+Example:
+If an application only needs HTTP traffic, allow port 80 rather than opening unnecessary ports.
+
+🖥️ Q9. AWS CLI vs AWS Console
+
+Answer:
+The AWS Console provides a graphical interface and is easy for beginners. The AWS CLI allows you to manage AWS resources using commands.
+
+The CLI is useful because commands can be automated, repeated, scripted, and used quickly without manually navigating through the console.
+

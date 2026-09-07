@@ -1,0 +1,64 @@
+1. Cluster Architecture
+Control Plane and Worker Nodes
+
+A Kubernetes cluster is mainly divided into the control plane and worker nodes. The control plane is responsible for managing the cluster and making decisions about what should happen. It maintains the desired state of the applications, schedules Pods, monitors the cluster, and responds when something changes. Worker nodes are the machines that actually run the application workloads. They contain the Pods and provide the computing resources such as CPU and memory needed to run applications.
+
+The separation is important because it separates cluster management from application execution. The control plane can manage many worker nodes and continuously make sure that the desired state of the cluster is maintained. For example, if an application requires three Pods and one fails, the control plane detects the difference and ensures that a replacement is created.
+
+2. Pods and Containers
+
+A Pod is the smallest deployable unit in Kubernetes. A Pod provides an environment in which one or more containers can run. Most commonly, a Pod contains a single application container, but multiple closely related containers can also exist in the same Pod. Containers inside the same Pod share the same network and can share storage.
+
+A container is used to package and run an application, whereas a Pod is the Kubernetes abstraction that manages one or more containers. Kubernetes does not normally manage individual containers directly; instead, it manages them through Pods.
+
+Pods are considered ephemeral, meaning they are temporary and can be created and destroyed during the lifetime of an application. If a Pod crashes or a node fails, Kubernetes may create a new Pod to replace it. The new Pod is considered a different instance and may receive a different IP address. This is why applications should not depend on the permanent existence or IP address of a particular Pod.
+
+3. Networking and Services
+
+Pods in Kubernetes have their own IP addresses, but Pods are ephemeral, so their IP addresses can change when Pods are recreated. A Service provides a stable network endpoint through which other applications can communicate with a group of Pods. Instead of communicating directly with a Pod, clients communicate with the Service, and the Service forwards the request to an appropriate Pod.
+
+A ClusterIP Service is mainly used for communication inside the Kubernetes cluster. It is the default Service type and is commonly used when one microservice needs to communicate with another microservice internally.
+
+A NodePort Service exposes an application through a specific port on each worker node. It allows clients outside the cluster to access the application using the node's IP address and the assigned port.
+
+A LoadBalancer Service is mainly used in cloud environments to expose an application externally through a cloud-provided load balancer. It is commonly used when an application needs to be accessible from outside the Kubernetes cluster.
+
+4. Deployments and Scaling
+
+A Deployment is a Kubernetes resource used to manage the lifecycle of application Pods. Instead of manually creating and replacing Pods, a Deployment allows you to specify the desired number of replicas and Kubernetes works to maintain that number. Deployments also support controlled application updates, rolling updates, and rollbacks.
+
+For example, if a Deployment specifies three replicas, Kubernetes attempts to keep three healthy Pod instances running. If one Pod fails, Kubernetes creates a replacement. This provides reliability without requiring the developer to manually monitor individual Pods.
+
+Kubernetes supports scaling by changing the desired number of replicas. When the number is increased, Kubernetes creates additional Pods. When it is decreased, Kubernetes removes unnecessary Pods. Scaling can be performed manually or automatically using mechanisms such as the Horizontal Pod Autoscaler, which can adjust the number of Pods based on resource usage or other metrics.
+
+5. Storage and Persistence
+
+A Persistent Volume (PV) represents storage that is available to a Kubernetes cluster. A Persistent Volume Claim (PVC) is a request made by an application for a particular amount or type of storage. Kubernetes connects the PVC to a suitable PV, and the Pod can then use that storage.
+
+This abstraction is important because Pods are ephemeral, while data used by applications such as databases needs to survive Pod replacement. The application does not need to know exactly where the physical storage is located. Instead, it requests storage through a PVC, while Kubernetes and the infrastructure handle the underlying storage.
+
+For example, if a database Pod is deleted and recreated, the database can reconnect to the same persistent storage through its PVC rather than losing its data with the old Pod.
+
+6. Configuration Management
+
+A ConfigMap is used to store non-sensitive configuration information separately from application code. Examples include application settings, environment names, URLs, ports, or feature flags. This allows the same application image to be used in different environments while changing only the configuration.
+
+A Secret is intended for sensitive configuration such as passwords, API keys, tokens, and certificates. The main purpose is to keep sensitive configuration separate from application code and make it possible to provide it to applications at runtime.
+
+Sensitive data should not be hard-coded into source code or committed to Git repositories. Access to Kubernetes Secrets should be restricted using RBAC, and production environments should use appropriate encryption and, where possible, dedicated external secret-management systems. It is also important to understand that Kubernetes Secrets should not automatically be treated as fully encrypted simply because they use the Secret resource.
+
+7. Scheduling and Resource Management
+
+The Kubernetes Scheduler is responsible for deciding which worker node should run a newly created Pod. It examines the requirements of the Pod and the available nodes and selects a suitable node.
+
+Scheduling decisions can be influenced by several factors, including CPU and memory requirements, node availability, node labels, taints and tolerations, node affinity, pod affinity and anti-affinity, and topology constraints. For example, if a Pod requires a certain amount of memory, the scheduler should select a node that has enough available resources.
+
+The scheduler therefore helps distribute workloads across the cluster while respecting the requirements and constraints defined for Pods.
+
+8. Self-Healing and Automation
+
+One of Kubernetes' most important features is self-healing. Kubernetes continuously compares the actual state of the cluster with the desired state specified by the user. If there is a difference, Kubernetes takes corrective action to bring the system back to the desired state.
+
+For example, if a Deployment requires three Pods and one Pod crashes, Kubernetes detects that only two Pods are running and creates another Pod. If a worker node fails, Kubernetes can reschedule suitable workloads onto healthy nodes when the workload is managed by a controller and sufficient resources are available.
+
+Kubernetes also provides health probes to determine whether containers are healthy and ready to receive traffic. Deployments and ReplicaSets maintain the required number of replicas, while the scheduler places Pods on suitable nodes. Together, these mechanisms provide automation and improve high availability, because applications do not depend on a single Pod or a single failure-prone workload instance.
